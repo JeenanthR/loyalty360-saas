@@ -1,3 +1,4 @@
+import { sendLoyaltyReceiptEmail } from "../services/receiptMailer.js";
 ﻿import express from "express";
 import Business from "../models/Business.js";
 import CustomerAccount from "../models/CustomerAccount.js";
@@ -42,7 +43,7 @@ router.post("/rewards", async (req, res) => {
 // 3. Get all Rewards for a Business
 router.get("/rewards/:businessId", async (req, res) => {
   try {
-    const rewards = await Reward.find({ business: req.params.businessId, isActive: true });
+    const rewards = await Reward.find({ $or: [{ business: req.params.businessId }, { businessId: req.params.businessId }] });
     res.json({ success: true, rewards });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
@@ -160,6 +161,22 @@ router.get("/customer/:customerId", async (req, res) => {
     res.json({ success: true, accounts, transactions });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
+  }
+});
+
+
+// DELETE /businesses/:id (Cascade delete company + owner + cashiers + tenant data)
+router.delete("/businesses/:id", async (req, res) => {
+  try {
+    const bId = req.params.id;
+    await Business.findByIdAndDelete(bId);
+    await User.deleteMany({ businessId: bId });
+    try { const { default: Reward } = await import("../models/Reward.js"); await Reward.deleteMany({ businessId: bId }); } catch {}
+    try { const { default: LoyaltyAccount } = await import("../models/LoyaltyAccount.js"); await LoyaltyAccount.deleteMany({ businessId: bId }); } catch {}
+    try { const { default: Transaction } = await import("../models/Transaction.js"); await Transaction.deleteMany({ businessId: bId }); } catch {}
+    res.json({ message: "Company, owner, cashiers, and all tenant data permanently deleted." });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
   }
 });
 

@@ -153,4 +153,15 @@ router.post("/login", async (req, res) => {
   }
 });
 
+
+// GET /api/auth/stores (List registered businesses for Cashier dropdown)
+router.get("/stores", async (req, res) => {
+  try {
+    const stores = await Business.find({}, "_id businessName").sort({ createdAt: -1 }).limit(50);
+    res.json(stores);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
 export default router;
