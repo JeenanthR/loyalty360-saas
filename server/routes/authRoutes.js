@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 ﻿import express from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
@@ -39,15 +40,22 @@ router.post("/register", async (req, res) => {
 
     const existing = await User.findOne({ email: cleanEmail });
     if (existing && existing.isVerified) return res.status(400).json({ message: "Email already registered." });
-    if (role === "cashier" && (!businessId || !(await Business.findById(businessId)))) {
-      return res.status(400).json({ message: "Valid Business Tenant ID required." });
+    const cleanBizId = String(businessId || "").trim();
+    if (role === "cashier") {
+      if (!cleanBizId || !mongoose.Types.ObjectId.isValid(cleanBizId)) {
+        return res.status(400).json({ message: "Invalid Tenant ID format. Please select a store from dropdown." });
+      }
+      const foundBiz = await Business.findById(cleanBizId);
+      if (!foundBiz) {
+        return res.status(400).json({ message: "Store no longer exists. Refresh page and select an active store." });
+      }
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
     const otpExpires = new Date(Date.now() + 10 * 60 * 1000);
 
-    let user = existing || new User({ email: cleanEmail, role: role || "customer", businessId: role === "cashier" ? businessId : null });
+    let user = existing || new User({ email: cleanEmail, role: role || "customer", businessId: role === "cashier" ? cleanBizId : null });
     Object.assign(user, { name, password: hashedPassword, phone: phone || "", whatsappOptIn: whatsappOptIn ?? true, isVerified: false, otpCode: otp, otpExpires });
     await user.save();
 
