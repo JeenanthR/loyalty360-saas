@@ -29,6 +29,7 @@ export default function App() {
   }, []);
   const [business, setBusiness] = useState(() => JSON.parse(localStorage.getItem("loyalty360_business") || "null"));
   const [isRegister, setIsRegister] = useState(false);
+  const [authView, setAuthView] = useState("landing");
   const [pendingOtpEmail, setPendingOtpEmail] = useState("");
   const [otpInput, setOtpInput] = useState("");
   const [authLoading, setAuthLoading] = useState(false);
@@ -378,185 +379,328 @@ export default function App() {
   const nextTierTarget = customerPoints >= 3000 ? 5000 : customerPoints >= 1500 ? 3000 : customerPoints >= 500 ? 1500 : 500;
   const tierProgress = Math.min(100, Math.round((customerPoints / nextTierTarget) * 100));
 
-  // ==================== 1. AURORA GLASS ENTERPRISE AUTH STUDIO ====================
+  // ==================== 1. EDITORIAL EMERALD-NOIR LANDING & SPLIT AUTH ====================
   if (!user) {
+    const ContourWaveBg = () => (
+      <svg viewBox="0 0 1440 800" fill="none" xmlns="http://www.w3.org/2000/svg"
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: 0.34, pointerEvents: "none" }}>
+        <path d="M-100 180 C 260 90, 520 290, 880 190 C 1180 110, 1340 230, 1560 160" stroke="#10b981" strokeWidth="1.2" strokeOpacity="0.38" />
+        <path d="M-100 260 C 280 170, 540 370, 900 270 C 1200 190, 1360 310, 1560 240" stroke="#10b981" strokeWidth="1" strokeOpacity="0.28" />
+        <path d="M-100 350 C 240 260, 560 450, 920 350 C 1220 270, 1350 390, 1560 320" stroke="#34d399" strokeWidth="1" strokeOpacity="0.22" />
+        <path d="M-100 460 C 300 370, 580 560, 940 460 C 1240 380, 1370 500, 1560 430" stroke="#10b981" strokeWidth="1.2" strokeOpacity="0.3" />
+        <path d="M-100 580 C 260 490, 520 670, 880 570 C 1180 490, 1340 610, 1560 540" stroke="#059669" strokeWidth="1" strokeOpacity="0.25" />
+      </svg>
+    );
+
+    const GuillocheCardPreview = ({ storeName = "Your Flagship Shop", points = "1,250", holder = "A. VIP MEMBER" }) => (
+      <div className="vip-card-3d" style={{ maxWidth: "410px", width: "100%", padding: "1.75rem" }}>
+        <svg viewBox="0 0 200 200" style={{ position: "absolute", right: "-28px", top: "-24px", width: "185px", height: "185px", opacity: 0.24, pointerEvents: "none" }}>
+          <circle cx="100" cy="100" r="82" stroke="#6ee7b7" strokeWidth="1" fill="none" strokeDasharray="4 4" />
+          <circle cx="100" cy="100" r="64" stroke="#a7f3d0" strokeWidth="1.2" fill="none" />
+          <circle cx="100" cy="100" r="46" stroke="#34d399" strokeWidth="1" fill="none" strokeDasharray="2 3" />
+          <circle cx="100" cy="100" r="26" stroke="#ecfdf5" strokeWidth="1.4" fill="none" />
+          <circle cx="100" cy="100" r="6" fill="#6ee7b7" />
+        </svg>
+
+        <div style={{ fontSize: "0.66rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#a7f3d0", fontWeight: 700 }}>
+          Loyalty Digital Card
+        </div>
+        <div className="font-editorial" style={{ fontSize: "1.6rem", color: "#ffffff", marginTop: "0.15rem" }}>
+          {storeName}
+        </div>
+
+        <div style={{ marginTop: "1.75rem" }}>
+          <div style={{ fontSize: "0.65rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "#6ee7b7", fontWeight: 700 }}>
+            Available Points
+          </div>
+          <div style={{ display: "flex", alignItems: "baseline", gap: "0.45rem", marginTop: "0.15rem" }}>
+            <span className="font-editorial" style={{ fontSize: "3rem", lineHeight: 1, color: "#ffffff" }}>{points}</span>
+            <span className="mono" style={{ fontSize: "0.78rem", color: "#a7f3d0", fontWeight: 700 }}>PTS</span>
+          </div>
+        </div>
+
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "1.6rem", paddingTop: "0.85rem", borderTop: "1px solid rgba(255,255,255,0.14)", fontSize: "0.72rem", color: "#d1fae5" }}>
+          <span className="mono" style={{ letterSpacing: "0.08em" }}>{holder}</span>
+          <span className="mono" style={{ opacity: 0.85 }}>•••• 0360 2026</span>
+        </div>
+      </div>
+    );
+
+    if (authView === "landing" && !pendingOtpEmail) {
+      return (
+        <div style={{
+          minHeight: "100vh",
+          background: "radial-gradient(circle at 75% 30%, rgba(16, 185, 129, 0.14) 0%, transparent 48%), #061018",
+          color: "#f8fafc",
+          position: "relative",
+          overflow: "hidden",
+          display: "flex",
+          flexDirection: "column"
+        }}>
+          <ContourWaveBg />
+
+          <header style={{
+            width: "100%", maxWidth: "1220px", margin: "0 auto",
+            padding: "1.45rem 1.75rem", display: "flex", alignItems: "center", justifyContent: "space-between",
+            position: "relative", zIndex: 2
+          }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.65rem" }}>
+              <div style={{
+                width: 34, height: 34, borderRadius: "50%",
+                border: "1.5px solid #34d399", background: "rgba(16, 185, 129, 0.14)",
+                display: "grid", placeItems: "center", color: "#34d399"
+              }}>
+                <Sparkles size={16} />
+              </div>
+              <span className="font-editorial" style={{ fontSize: "1.55rem", color: "#ffffff" }}>
+                Loyalty<sup style={{ fontSize: "0.7rem", color: "#34d399", fontFamily: "JetBrains Mono" }}>360</sup>
+              </span>
+            </div>
+
+            <div style={{ display: "flex", alignItems: "center", gap: "1.35rem" }}>
+              <button
+                type="button"
+                onClick={() => { setIsRegister(false); setFormData({ ...formData, role: "customer" }); setAuthView("auth"); }}
+                style={{ background: "none", border: "none", color: "#cbd5e1", fontSize: "0.86rem", fontWeight: 600, cursor: "pointer" }}
+              >
+                Customer portal
+              </button>
+              <button
+                type="button"
+                onClick={() => { setIsRegister(false); setAuthView("auth"); }}
+                style={{ background: "none", border: "none", color: "#cbd5e1", fontSize: "0.86rem", fontWeight: 600, cursor: "pointer" }}
+              >
+                Sign in
+              </button>
+              <button
+                type="button"
+                onClick={() => { setIsRegister(true); setAuthView("auth"); }}
+                className="btn btn-emerald"
+                style={{ padding: "0.55rem 1.1rem", borderRadius: "9px", fontSize: "0.84rem" }}
+              >
+                Start free
+              </button>
+            </div>
+          </header>
+
+          <main style={{
+            flex: 1, width: "100%", maxWidth: "1220px", margin: "0 auto",
+            padding: "2.5rem 1.75rem 4rem",
+            display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
+            gap: "3.5rem", alignItems: "center", position: "relative", zIndex: 2
+          }}>
+            <div>
+              <div className="mono" style={{ fontSize: "0.72rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#34d399", fontWeight: 700 }}>
+                Customer Loyalty for Growing Businesses
+              </div>
+
+              <h1 className="font-editorial" style={{
+                fontSize: "clamp(3rem, 5.4vw, 4.65rem)",
+                lineHeight: 1.03,
+                fontWeight: 400,
+                marginTop: "1rem",
+                color: "#f8fafc"
+              }}>
+                Replace the paper card with a{" "}
+                <span style={{ color: "#34d399", fontStyle: "italic" }}>ledger</span>{" "}
+                customers love.
+              </h1>
+
+              <p style={{ color: "#94a3b8", fontSize: "1.02rem", lineHeight: 1.68, marginTop: "1.35rem", maxWidth: "500px" }}>
+                Loyalty360 gives every shop its own points engine, instant QR wallets, automated Gmail e-receipts, and Polar SaaS billing on one secure multi-tenant platform.
+              </p>
+
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.9rem", marginTop: "2.1rem" }}>
+                <button
+                  type="button"
+                  onClick={() => { setIsRegister(true); setFormData({ ...formData, role: "business" }); setAuthView("auth"); }}
+                  className="btn btn-emerald"
+                  style={{ padding: "0.88rem 1.45rem", fontSize: "0.9rem" }}
+                >
+                  Create a business account <ArrowRight size={16} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setIsRegister(false); setAuthView("auth"); }}
+                  className="btn btn-outline"
+                  style={{ padding: "0.88rem 1.4rem", fontSize: "0.9rem" }}
+                >
+                  Sign in to dashboard
+                </button>
+              </div>
+            </div>
+
+            <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center" }}>
+              <GuillocheCardPreview storeName="Your Flagship Shop" points="1,250" holder="VIP WALLET PASS" />
+
+              <div style={{
+                width: "100%", maxWidth: "365px",
+                background: "rgba(9, 19, 29, 0.96)",
+                border: "1px solid rgba(52, 211, 153, 0.28)",
+                borderRadius: "16px",
+                padding: "1.1rem 1.35rem",
+                marginTop: "-1.35rem",
+                marginLeft: "2.2rem",
+                boxShadow: "0 24px 48px rgba(0, 0, 0, 0.65)",
+                display: "flex", alignItems: "center", justifyContent: "space-between",
+                position: "relative", zIndex: 3
+              }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "0.85rem" }}>
+                  <div style={{ width: 38, height: 38, borderRadius: "11px", background: "rgba(16, 185, 129, 0.14)", border: "1px solid rgba(52, 211, 153, 0.3)", display: "grid", placeItems: "center", color: "#34d399" }}>
+                    <Gift size={18} />
+                  </div>
+                  <div>
+                    <div className="font-editorial" style={{ fontSize: "1.25rem", color: "#ffffff" }}>Free artisan coffee</div>
+                    <div style={{ fontSize: "0.76rem", color: "#8fa3b8" }}>Instant catalog reward</div>
+                  </div>
+                </div>
+                <div style={{ textAlign: "right" }}>
+                  <div className="font-editorial" style={{ fontSize: "1.55rem", color: "#34d399", lineHeight: 1 }}>300</div>
+                  <div className="mono" style={{ fontSize: "0.64rem", color: "#6ee7b7", letterSpacing: "0.08em" }}>POINTS</div>
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+      );
+    }
+
     return (
       <div style={{
         minHeight: "100vh",
-        background: "radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.18) 0%, transparent 40%), radial-gradient(circle at 85% 80%, rgba(99, 102, 241, 0.22) 0%, transparent 45%), #050816",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "2rem 1.25rem",
-        position: "relative",
-        overflow: "hidden"
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fit, minmax(360px, 1fr))",
+        background: "#060e15",
+        color: "#f8fafc"
       }}>
-        {/* Subtle Architectural Grid Overlay */}
         <div style={{
-          position: "absolute",
-          inset: 0,
-          backgroundImage: "linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)",
-          backgroundSize: "44px 44px",
-          pointerEvents: "none"
-        }} />
-
-        <div style={{
-          width: "100%",
-          maxWidth: "1080px",
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
-          gap: "2.5rem",
-          alignItems: "center",
+          background: "radial-gradient(circle at 30% 40%, rgba(16, 185, 129, 0.16) 0%, transparent 55%), #08151f",
+          borderRight: "1px solid rgba(148, 163, 184, 0.12)",
+          padding: "2.5rem clamp(1.5rem, 4vw, 3.5rem)",
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
           position: "relative",
-          zIndex: 1
+          overflow: "hidden"
         }}>
-          {/* Left Hero Showcase */}
-          <div style={{ color: "#ffffff", padding: "1rem" }}>
-            <div style={{
-              display: "inline-flex", alignItems: "center", gap: "0.55rem",
-              background: "rgba(16, 185, 129, 0.14)", border: "1px solid rgba(52, 211, 153, 0.35)",
-              color: "#34d399", padding: "0.45rem 1rem", borderRadius: "999px",
-              fontSize: "0.75rem", fontWeight: 800, letterSpacing: "0.05em"
-            }}>
-              <Sparkles size={14} /> LOYALTY360 • NEXT-GEN RETAIL CLOUD
+          <ContourWaveBg />
+
+          <div style={{ position: "relative", zIndex: 2, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+            <div
+              onClick={() => { setAuthView("landing"); setPendingOtpEmail(""); }}
+              style={{ display: "flex", alignItems: "center", gap: "0.6rem", cursor: "pointer" }}
+            >
+              <div style={{ width: 32, height: 32, borderRadius: "50%", border: "1.5px solid #34d399", background: "rgba(16,185,129,0.14)", display: "grid", placeItems: "center", color: "#34d399" }}>
+                <Sparkles size={15} />
+              </div>
+              <span className="font-editorial" style={{ fontSize: "1.45rem", color: "#ffffff" }}>
+                Loyalty<sup style={{ fontSize: "0.68rem", color: "#34d399", fontFamily: "JetBrains Mono" }}>360</sup>
+              </span>
             </div>
 
-            <h1 style={{
-              fontSize: "clamp(2.2rem, 4vw, 3.15rem)",
-              fontWeight: 800,
-              lineHeight: 1.1,
-              marginTop: "1.4rem",
-              letterSpacing: "-0.035em"
-            }}>
-              Turn every checkout into a{" "}
-              <span style={{
-                background: "linear-gradient(90deg, #34d399 0%, #38bdf8 50%, #818cf8 100%)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent"
-              }}>
-                lifelong VIP member.
-              </span>
+            <button
+              type="button"
+              onClick={() => { setAuthView("landing"); setPendingOtpEmail(""); }}
+              style={{ background: "none", border: "none", color: "#8fa3b8", fontSize: "0.8rem", cursor: "pointer" }}
+            >
+              ← Overview
+            </button>
+          </div>
+
+          <div style={{ position: "relative", zIndex: 2, margin: "2.5rem 0" }}>
+            <div className="mono" style={{ fontSize: "0.7rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#34d399", fontWeight: 700 }}>
+              For Shops, Cafés & Multi-Branch Retail
+            </div>
+            <h1 className="font-editorial" style={{ fontSize: "clamp(2.5rem, 4vw, 3.45rem)", lineHeight: 1.06, fontWeight: 400, marginTop: "0.75rem" }}>
+              Every purchase,{" "}
+              <span style={{ color: "#34d399", fontStyle: "italic" }}>remembered.</span>
             </h1>
 
-            <p style={{ color: "#94a3b8", marginTop: "1.1rem", fontSize: "1.02rem", lineHeight: 1.65, maxWidth: "470px" }}>
-              Unified multi-tenant loyalty engine with instant QR digital wallets, automated Gmail HTML e-receipts, real-time POS terminals, and Polar SaaS billing.
-            </p>
-
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem", marginTop: "2.25rem" }}>
-              <div style={{
-                background: "rgba(255, 255, 255, 0.04)",
-                backdropFilter: "blur(12px)",
-                border: "1px solid rgba(255, 255, 255, 0.1)",
-                padding: "1.2rem",
-                borderRadius: "18px"
-              }}>
-                <div style={{ color: "#34d399", fontWeight: 800, fontSize: "1.15rem" }}>⚡ Instant POS & QR</div>
-                <div style={{ color: "#cbd5e1", fontSize: "0.8rem", marginTop: "0.25rem" }}>Zero-latency point accrual & branded email invoices</div>
-              </div>
-              <div style={{
-                background: "rgba(255, 255, 255, 0.04)",
-                backdropFilter: "blur(12px)",
-                border: "1px solid rgba(255, 255, 255, 0.1)",
-                padding: "1.2rem",
-                borderRadius: "18px"
-              }}>
-                <div style={{ color: "#818cf8", fontWeight: 800, fontSize: "1.15rem" }}>🛡️ Multi-Tenant Isolation</div>
-                <div style={{ color: "#cbd5e1", fontSize: "0.8rem", marginTop: "0.25rem" }}>Role-scoped portals for Owners, Cashiers & VIPs</div>
-              </div>
+            <div style={{ marginTop: "2rem" }}>
+              <GuillocheCardPreview storeName="Sample Flagship Café" points="1,250" holder="A. CUSTOMER" />
             </div>
           </div>
 
-          {/* Right Elevated Glass Auth Card */}
-          <div style={{
-            width: "100%",
-            maxWidth: "440px",
-            justifySelf: "center",
-            background: "rgba(255, 255, 255, 0.98)",
-            padding: "2.35rem",
-            borderRadius: "26px",
-            border: "1px solid rgba(255, 255, 255, 0.25)",
-            boxShadow: "0 30px 60px -15px rgba(0, 0, 0, 0.55)"
-          }}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "1.5rem" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "0.7rem" }}>
-                <div style={{
-                  width: 42, height: 42, borderRadius: "13px",
-                  background: "linear-gradient(135deg, #10b981 0%, #4f46e5 100%)",
-                  color: "#fff", display: "grid", placeItems: "center", fontWeight: 800, fontSize: "1rem",
-                  boxShadow: "0 8px 18px rgba(16, 185, 129, 0.3)"
-                }}>L3</div>
-                <div>
-                  <div style={{ fontWeight: 800, fontSize: "1.15rem", color: "#0f172a" }}>Loyalty360</div>
-                  <div style={{ fontSize: "0.74rem", color: "#64748b", fontWeight: 600 }}>Enterprise SaaS Platform</div>
-                </div>
-              </div>
+          <div style={{ position: "relative", zIndex: 2, display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "1.1rem", paddingTop: "1.25rem", borderTop: "1px solid rgba(148,163,184,0.12)" }}>
+            <div>
+              <div className="mono" style={{ fontSize: "0.7rem", color: "#34d399", fontWeight: 700 }}>01</div>
+              <div style={{ fontSize: "0.84rem", fontWeight: 700, marginTop: "0.2rem" }}>Points at the till</div>
+              <div style={{ fontSize: "0.74rem", color: "#8fa3b8", marginTop: "0.15rem" }}>Instant POS calculation on every bill.</div>
+            </div>
+            <div>
+              <div className="mono" style={{ fontSize: "0.7rem", color: "#34d399", fontWeight: 700 }}>02</div>
+              <div style={{ fontSize: "0.84rem", fontWeight: 700, marginTop: "0.2rem" }}>Rewards on demand</div>
+              <div style={{ fontSize: "0.74rem", color: "#8fa3b8", marginTop: "0.15rem" }}>Atomic balance validation at redemption.</div>
+            </div>
+            <div>
+              <div className="mono" style={{ fontSize: "0.7rem", color: "#34d399", fontWeight: 700 }}>03</div>
+              <div style={{ fontSize: "0.84rem", fontWeight: 700, marginTop: "0.2rem" }}>Branded E-Receipts</div>
+              <div style={{ fontSize: "0.74rem", color: "#8fa3b8", marginTop: "0.15rem" }}>Automated Gmail & QR ledger updates.</div>
+            </div>
+          </div>
+        </div>
 
-              {!pendingOtpEmail && (
-                <div style={{ display: "flex", background: "#f1f5f9", padding: "0.25rem", borderRadius: "11px" }}>
-                  <button
-                    type="button"
-                    onClick={() => { setIsRegister(false); setError(""); }}
-                    style={{
-                      padding: "0.38rem 0.75rem", borderRadius: "9px", border: "none", fontSize: "0.76rem", fontWeight: 700, cursor: "pointer",
-                      background: !isRegister ? "#ffffff" : "transparent",
-                      color: !isRegister ? "#0f172a" : "#64748b",
-                      boxShadow: !isRegister ? "0 2px 6px rgba(15,23,42,0.08)" : "none"
-                    }}
-                  >
-                    Sign In
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => { setIsRegister(true); setError(""); }}
-                    style={{
-                      padding: "0.38rem 0.75rem", borderRadius: "9px", border: "none", fontSize: "0.76rem", fontWeight: 700, cursor: "pointer",
-                      background: isRegister ? "#ffffff" : "transparent",
-                      color: isRegister ? "#0f172a" : "#64748b",
-                      boxShadow: isRegister ? "0 2px 6px rgba(15,23,42,0.08)" : "none"
-                    }}
-                  >
-                    Register
-                  </button>
-                </div>
-              )}
+        <div style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: "2.5rem 1.75rem",
+          background: "#050b11"
+        }}>
+          <div style={{ width: "100%", maxWidth: "415px" }}>
+            <div className="mono" style={{ fontSize: "0.7rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#34d399", fontWeight: 700 }}>
+              {pendingOtpEmail ? "Security Verification" : isRegister ? "Workspace Onboarding" : "Workspace Sign In"}
             </div>
 
-            <h2 style={{ fontSize: "1.45rem", fontWeight: 800, color: "#0f172a", marginBottom: "0.25rem" }}>
-              {pendingOtpEmail ? "Verify your inbox" : isRegister ? "Create workspace account" : "Welcome back"}
+            <h2 className="font-editorial" style={{ fontSize: "2.35rem", fontWeight: 400, color: "#ffffff", marginTop: "0.3rem" }}>
+              {pendingOtpEmail ? "Verify your inbox" : isRegister ? "Create your ledger" : "Open your ledger"}
             </h2>
-            <p style={{ color: "#64748b", fontSize: "0.85rem", marginBottom: "1.35rem" }}>
-              {pendingOtpEmail ? `Enter the 6-digit code sent to ${pendingOtpEmail}` : isRegister ? "Set up your role portal with verified email security." : "Sign in to launch your role command center."}
+            <p style={{ color: "#8fa3b8", fontSize: "0.86rem", marginTop: "0.3rem", marginBottom: "1.65rem" }}>
+              {pendingOtpEmail
+                ? `Enter the 6-digit verification code sent to ${pendingOtpEmail}`
+                : isRegister
+                ? "Set up your role workspace with verified Gmail OTP protection."
+                : "Customers, points, POS terminals, and rewards for your business."}
             </p>
 
             {pendingOtpEmail ? (
-              <form onSubmit={handleVerifyOtp} style={{ display: "flex", flexDirection: "column", gap: "0.95rem" }}>
+              <form onSubmit={handleVerifyOtp} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
                 <input
                   type="text" maxLength={6} placeholder="000000" value={otpInput}
                   onChange={(e) => setOtpInput(e.target.value.replace(/\D/g, ""))}
                   className="mono"
-                  style={{ textAlign: "center", fontSize: "1.55rem", fontWeight: 700, letterSpacing: "0.4em", background: "#f8fafc" }}
+                  style={{ textAlign: "center", fontSize: "1.6rem", fontWeight: 700, letterSpacing: "0.4em" }}
                   required
                 />
-                <button type="submit" disabled={authLoading} className="btn btn-emerald" style={{ width: "100%", padding: "0.88rem" }}>
+                <button type="submit" disabled={authLoading} className="btn btn-emerald" style={{ width: "100%", padding: "0.9rem" }}>
                   {authLoading ? "Verifying..." : "Verify & Activate Account"} <Check size={17} />
                 </button>
                 <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.82rem" }}>
-                  <span onClick={async () => { const r = await apiRequest("/auth/resend-otp", "POST", { email: pendingOtpEmail }); setMessage(r.message); }} style={{ color: "#059669", fontWeight: 700, cursor: "pointer" }}>Resend OTP</span>
-                  <span onClick={() => { setPendingOtpEmail(""); setOtpInput(""); }} style={{ color: "#64748b", cursor: "pointer" }}>Change Email</span>
+                  <span onClick={async () => { const r = await apiRequest("/auth/resend-otp", "POST", { email: pendingOtpEmail }); setMessage(r.message); }} style={{ color: "#34d399", fontWeight: 700, cursor: "pointer" }}>Resend OTP</span>
+                  <span onClick={() => { setPendingOtpEmail(""); setOtpInput(""); }} style={{ color: "#8fa3b8", cursor: "pointer" }}>Change Email</span>
                 </div>
               </form>
             ) : (
-              <form onSubmit={handleAuthSubmit} style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
+              <form onSubmit={handleAuthSubmit} style={{ display: "flex", flexDirection: "column", gap: "0.95rem" }}>
                 {isRegister && (
                   <>
-                    <input type="text" placeholder="Full Name" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} required />
-                    <select value={formData.role} onChange={(e) => setFormData({ ...formData, role: e.target.value })}>
-                      <option value="business">Business Owner (Tenant Admin)</option>
-                      <option value="cashier">Cashier (Store POS Terminal)</option>
-                      <option value="customer">Customer (VIP Member Wallet)</option>
-                    </select>
+                    <div>
+                      <label style={{ display: "block", fontSize: "0.76rem", fontWeight: 600, color: "#cbd5e1", marginBottom: "0.35rem" }}>Full Name</label>
+                      <input type="text" placeholder="Ramesh Jeenanth" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} required />
+                    </div>
+                    <div>
+                      <label style={{ display: "block", fontSize: "0.76rem", fontWeight: 600, color: "#cbd5e1", marginBottom: "0.35rem" }}>Portal Role</label>
+                      <select value={formData.role} onChange={(e) => setFormData({ ...formData, role: e.target.value })}>
+                        <option value="business">Business Owner (Tenant Admin)</option>
+                        <option value="cashier">Cashier (Store POS Terminal)</option>
+                        <option value="customer">Customer (VIP Member Wallet)</option>
+                      </select>
+                    </div>
                     {formData.role === "business" && (
-                      <input type="text" placeholder="Store / Brand Name" value={formData.businessName} onChange={(e) => setFormData({ ...formData, businessName: e.target.value })} required />
+                      <div>
+                        <label style={{ display: "block", fontSize: "0.76rem", fontWeight: 600, color: "#cbd5e1", marginBottom: "0.35rem" }}>Store / Brand Name</label>
+                        <input type="text" placeholder="e.g. PizzaHut Colombo" value={formData.businessName} onChange={(e) => setFormData({ ...formData, businessName: e.target.value })} required />
+                      </div>
                     )}
                     {formData.role === "cashier" && (
                       <div style={{ display: "grid", gap: "0.65rem" }}>
@@ -577,39 +721,72 @@ export default function App() {
                           placeholder="Auto-filled Unique Tenant ID"
                           value={formData.businessId}
                           onChange={(e) => setFormData({ ...formData, businessId: e.target.value })}
-                          style={{ fontFamily: "monospace", fontSize: "0.8rem", background: "#f8fafc" }}
+                          className="mono"
+                          style={{ fontSize: "0.8rem" }}
                           required
                         />
                       </div>
                     )}
                     {formData.role === "customer" && (
-                      <input type="text" placeholder="WhatsApp Number (+94771234567)" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} />
+                      <div>
+                        <label style={{ display: "block", fontSize: "0.76rem", fontWeight: 600, color: "#cbd5e1", marginBottom: "0.35rem" }}>WhatsApp Number</label>
+                        <input type="text" placeholder="+94771234567" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} />
+                      </div>
                     )}
                   </>
                 )}
-                <input type="email" placeholder="Work or Personal Email (e.g. name@gmail.com)" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} required />
-                <input type="password" placeholder="Password" value={formData.password} onChange={(e) => setFormData({ ...formData, password: e.target.value })} required />
+
+                <div>
+                  <label style={{ display: "block", fontSize: "0.76rem", fontWeight: 600, color: "#cbd5e1", marginBottom: "0.35rem" }}>Email</label>
+                  <input type="email" placeholder="you@business.lk" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} required />
+                </div>
+
+                <div>
+                  <label style={{ display: "block", fontSize: "0.76rem", fontWeight: 600, color: "#cbd5e1", marginBottom: "0.35rem" }}>Password</label>
+                  <input type="password" placeholder="••••••••" value={formData.password} onChange={(e) => setFormData({ ...formData, password: e.target.value })} required />
+                </div>
 
                 {isRegister && (
-                  <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "12px", padding: "0.7rem 0.85rem", fontSize: "0.75rem", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.32rem" }}>
-                    <span style={{ color: pwChecks.length ? "#059669" : "#64748b", fontWeight: 600 }}>{pwChecks.length ? "✓" : "○"} 8+ Characters</span>
-                    <span style={{ color: pwChecks.upper ? "#059669" : "#64748b", fontWeight: 600 }}>{pwChecks.upper ? "✓" : "○"} 1 Capital (A-Z)</span>
-                    <span style={{ color: pwChecks.lower ? "#059669" : "#64748b", fontWeight: 600 }}>{pwChecks.lower ? "✓" : "○"} 1 Small (a-z)</span>
-                    <span style={{ color: pwChecks.number ? "#059669" : "#64748b", fontWeight: 600 }}>{pwChecks.number ? "✓" : "○"} 1 Number (0-9)</span>
-                    <span style={{ color: pwChecks.special ? "#059669" : "#64748b", fontWeight: 600, gridColumn: "span 2" }}>{pwChecks.special ? "✓" : "○"} 1 Symbol (@$!%*?&#)</span>
+                  <div style={{ background: "#08131d", border: "1px solid rgba(148,163,184,0.16)", borderRadius: "12px", padding: "0.75rem 0.9rem", fontSize: "0.75rem", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.35rem" }}>
+                    <span style={{ color: pwChecks.length ? "#34d399" : "#64748b", fontWeight: 600 }}>{pwChecks.length ? "✓" : "○"} 8+ Characters</span>
+                    <span style={{ color: pwChecks.upper ? "#34d399" : "#64748b", fontWeight: 600 }}>{pwChecks.upper ? "✓" : "○"} 1 Capital (A-Z)</span>
+                    <span style={{ color: pwChecks.lower ? "#34d399" : "#64748b", fontWeight: 600 }}>{pwChecks.lower ? "✓" : "○"} 1 Small (a-z)</span>
+                    <span style={{ color: pwChecks.number ? "#34d399" : "#64748b", fontWeight: 600 }}>{pwChecks.number ? "✓" : "○"} 1 Number (0-9)</span>
+                    <span style={{ color: pwChecks.special ? "#34d399" : "#64748b", fontWeight: 600, gridColumn: "span 2" }}>{pwChecks.special ? "✓" : "○"} 1 Symbol (@$!%*?&#)</span>
                   </div>
                 )}
 
-                <button type="submit" disabled={authLoading || (isRegister && !isPasswordValid)} className="btn btn-emerald" style={{ width: "100%", padding: "0.9rem", marginTop: "0.35rem", fontSize: "0.92rem", opacity: authLoading || (isRegister && !isPasswordValid) ? 0.55 : 1 }}>
-                  {authLoading ? "Please wait..." : isRegister ? "Send Verification OTP" : "Launch Workspace"} <ArrowRight size={16} />
+                <button type="submit" disabled={authLoading || (isRegister && !isPasswordValid)} className="btn btn-emerald" style={{ width: "100%", padding: "0.92rem", marginTop: "0.35rem", fontSize: "0.9rem" }}>
+                  {authLoading ? "Please wait..." : isRegister ? "Send Verification OTP" : "Sign in"} <ArrowRight size={16} />
                 </button>
+
+                <div style={{ marginTop: "0.75rem", paddingTop: "1rem", borderTop: "1px solid rgba(148,163,184,0.12)", fontSize: "0.82rem", color: "#8fa3b8", display: "flex", flexDirection: "column", gap: "0.45rem" }}>
+                  <div>
+                    {isRegister ? "Already have a workspace? " : "New to Loyalty360? "}
+                    <span
+                      onClick={() => { setIsRegister(!isRegister); setError(""); }}
+                      style={{ color: "#f8fafc", fontWeight: 700, textDecoration: "underline", cursor: "pointer" }}
+                    >
+                      {isRegister ? "Sign in" : "Create a business account"}
+                    </span>
+                  </div>
+                  <div>
+                    Shopping with us?{" "}
+                    <span
+                      onClick={() => { setIsRegister(true); setFormData({ ...formData, role: "customer" }); setError(""); }}
+                      style={{ color: "#34d399", fontWeight: 700, textDecoration: "underline", cursor: "pointer" }}
+                    >
+                      Open the customer wallet
+                    </span>
+                  </div>
+                </div>
               </form>
             )}
           </div>
         </div>
 
-        {error && <div className="toast-box" style={{ background: "#fef2f2", color: "#991b1b", border: "1px solid #fecaca" }}><AlertCircle size={17} /> {error}</div>}
-        {message && <div className="toast-box" style={{ background: "#ecfdf5", color: "#065f46", border: "1px solid #a7f3d0" }}><CheckCircle2 size={17} /> {message}</div>}
+        {error && <div className="toast-box" style={{ background: "rgba(127, 29, 29, 0.92)", color: "#fecaca", border: "1px solid #ef4444" }}><AlertCircle size={17} /> {error}</div>}
+        {message && <div className="toast-box" style={{ background: "rgba(6, 78, 59, 0.92)", color: "#a7f3d0", border: "1px solid #10b981" }}><CheckCircle2 size={17} /> {message}</div>}
       </div>
     );
   }
@@ -742,7 +919,7 @@ export default function App() {
             <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
               <span style={{
                 padding: "0.28rem 0.72rem", borderRadius: "999px", fontSize: "0.72rem", fontWeight: 800,
-                background: "linear-gradient(135deg, #ecfdf5 0%, #eef2ff 100%)",
+                background: "rgba(16, 185, 129, 0.14)",
                 color: "#059669", border: "1px solid #a7f3d0", textTransform: "uppercase", letterSpacing: "0.05em"
               }}>
                 {user.role} Workspace
@@ -859,7 +1036,7 @@ export default function App() {
                     ) : (
                       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "0.85rem" }}>
                         {rewards.map((r) => (
-                          <div key={r._id} style={{ border: "1px solid #e2e8f0", borderRadius: "14px", padding: "1rem", background: "#f8fafc" }}>
+                          <div key={r._id} style={{ border: "1px solid #e2e8f0", borderRadius: "14px", padding: "1rem", background: "#08131d" }}>
                             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                               <Gift size={17} color="#059669" />
                               <span style={{ background: "#ecfdf5", color: "#059669", fontWeight: 800, fontSize: "0.74rem", padding: "0.2rem 0.6rem", borderRadius: "999px" }}>{r.pointsRequired} PTS</span>
@@ -903,7 +1080,7 @@ export default function App() {
                     {rewards.length === 0 ? (
                       <p style={{ color: "#64748b" }}>No rewards created yet.</p>
                     ) : rewards.map((r) => (
-                      <div key={r._id} style={{ border: "1px solid #e2e8f0", borderRadius: "16px", padding: "1.2rem", background: "#f8fafc" }}>
+                      <div key={r._id} style={{ border: "1px solid #e2e8f0", borderRadius: "16px", padding: "1.2rem", background: "#08131d" }}>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                           <Gift size={20} color="#059669" />
                           <span style={{ background: "#ecfdf5", color: "#059669", fontWeight: 800, fontSize: "0.78rem", padding: "0.25rem 0.65rem", borderRadius: "999px" }}>{r.pointsRequired} PTS</span>
@@ -1098,7 +1275,7 @@ export default function App() {
                     <Ticket size={16} /> INSTANT REWARD VOUCHER GENERATOR
                   </div>
                   <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginTop: "0.35rem" }}>Claim In-Store Rewards</h2>
-                  <p style={{ fontSize: "0.82rem", color: "#475569", marginTop: "0.25rem", marginBottom: "1.1rem" }}>
+                  <p style={{ fontSize: "0.82rem", color: "#94a3b8", marginTop: "0.25rem", marginBottom: "1.1rem" }}>
                     Generate a one-time cashier claim code and present it with your registered email at any partner POS counter.
                   </p>
 
@@ -1112,7 +1289,7 @@ export default function App() {
                   </button>
 
                   {generatedVoucher && (
-                    <div style={{ background: "#ffffff", border: "2px dashed #059669", borderRadius: "14px", padding: "1rem", marginTop: "1rem", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <div style={{ background: "#0b1722", border: "2px dashed #059669", borderRadius: "14px", padding: "1rem", marginTop: "1rem", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                       <div>
                         <div style={{ fontSize: "0.72rem", color: "#047857", fontWeight: 800 }}>ACTIVE VOUCHER CODE • SHOW AT POS</div>
                         <div className="mono" style={{ fontSize: "1.35rem", fontWeight: 800, color: "#065f46", marginTop: "0.15rem" }}>{generatedVoucher}</div>
@@ -1165,7 +1342,7 @@ export default function App() {
                       {customerPoints} <span style={{ fontSize: "1rem", fontWeight: 600, color: "#a7f3d0" }}>PTS</span>
                     </div>
                   </div>
-                  <div style={{ background: "#ffffff", padding: "0.45rem", borderRadius: "12px" }}>
+                  <div style={{ background: "#0b1722", padding: "0.45rem", borderRadius: "12px" }}>
                     <img
                       src={`https://api.qrserver.com/v1/create-qr-code/?size=92x92&data=${encodeURIComponent(user.email)}`}
                       alt="Member QR"
@@ -1320,7 +1497,7 @@ export default function App() {
                               {isHighPriv ? "Super Admin Access" : u.role === "cashier" ? "POS Terminal Binding" : u.role === "business" ? "Tenant Owner Provisioned" : "Customer Wallet Enrolled"}
                             </td>
                             <td className="mono" style={{ fontSize: "0.8rem" }}>{u.email}</td>
-                            <td className="mono" style={{ fontSize: "0.78rem", color: "#475569" }}>
+                            <td className="mono" style={{ fontSize: "0.78rem", color: "#94a3b8" }}>
                               {(u.role || "USER").toUpperCase()} {u.businessId ? `• ${String(u.businessId).slice(-6)}` : "• GLOBAL"}
                             </td>
                             <td>{u.isVerified ? "✅ OTP Verified" : "⏳ Pending OTP"}</td>
@@ -1340,7 +1517,7 @@ export default function App() {
                           </td>
                           <td style={{ fontWeight: 700, fontSize: "0.84rem" }}>Tenant Workspace Registry</td>
                           <td style={{ fontWeight: 700, fontSize: "0.84rem" }}>{b.businessName}</td>
-                          <td className="mono" style={{ fontSize: "0.78rem", color: "#475569" }}>
+                          <td className="mono" style={{ fontSize: "0.78rem", color: "#94a3b8" }}>
                             ID: {String(b._id).slice(-6)} • {(b.plan || "FREE").toUpperCase()}
                           </td>
                           <td>{b.isActive ? "✅ Operational" : "⛔ Suspended"}</td>
@@ -1423,7 +1600,7 @@ export default function App() {
               </div>
 
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(360px, 1fr))", gap: "1.25rem" }}>
-                <div className="bento" style={{ background: "linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%)", borderColor: "#bbf7d0" }}>
+                <div className="bento" style={{ background: "linear-gradient(135deg, #0d1d2b 0%, #09221d 100%)", borderColor: "rgba(52, 211, 153, 0.3)" }}>
                   <h3 style={{ fontSize: "1rem", fontWeight: 800 }}>Promote Registered Gmail to Super Admin</h3>
                   <p style={{ fontSize: "0.8rem", color: "#64748b", marginTop: "0.2rem", marginBottom: "0.85rem" }}>
                     Grant full platform control to another verified Gmail account.
@@ -1637,7 +1814,7 @@ export default function App() {
         </main>
       </div>
 
-      {error && <div className="toast-box" style={{ background: "#fef2f2", color: "#991b1b", border: "1px solid #fecaca" }}><AlertCircle size={17} /> {error}</div>}
+      {error && <div className="toast-box" style={{ background: "rgba(239, 68, 68, 0.14)", color: "#991b1b", border: "1px solid #fecaca" }}><AlertCircle size={17} /> {error}</div>}
       {message && <div className="toast-box" style={{ background: "#ecfdf5", color: "#065f46", border: "1px solid #a7f3d0" }}><CheckCircle2 size={17} /> {message}</div>}
     </div>
   );
