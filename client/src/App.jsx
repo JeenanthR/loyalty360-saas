@@ -30,6 +30,7 @@ export default function App() {
   const [business, setBusiness] = useState(() => JSON.parse(localStorage.getItem("loyalty360_business") || "null"));
   const [isRegister, setIsRegister] = useState(false);
   const [authView, setAuthView] = useState("landing");
+  const [portalMode, setPortalMode] = useState("general");
   const [demoBill, setDemoBill] = useState(4500);
   const [demoStoreIdx, setDemoStoreIdx] = useState(0);
   const [activeNode, setActiveNode] = useState(0);
@@ -463,21 +464,21 @@ export default function App() {
             <div style={{ display: "flex", alignItems: "center", gap: "1.35rem" }}>
               <button
                 type="button"
-                onClick={() => { setIsRegister(false); setFormData({ ...formData, role: "customer" }); setAuthView("auth"); }}
+                onClick={() => { setPortalMode("customer"); setIsRegister(false); setFormData({ ...formData, role: "customer" }); setAuthView("auth"); setError(""); }}
                 style={{ background: "none", border: "none", color: "#cbd5e1", fontSize: "0.86rem", fontWeight: 600, cursor: "pointer" }}
               >
                 Customer portal
               </button>
               <button
                 type="button"
-                onClick={() => { setIsRegister(false); setAuthView("auth"); }}
+                onClick={() => { setPortalMode("general"); setIsRegister(false); setAuthView("auth"); setError(""); }}
                 style={{ background: "none", border: "none", color: "#cbd5e1", fontSize: "0.86rem", fontWeight: 600, cursor: "pointer" }}
               >
                 Sign in
               </button>
               <button
                 type="button"
-                onClick={() => { setIsRegister(true); setAuthView("auth"); }}
+                onClick={() => { setPortalMode("general"); setIsRegister(true); setAuthView("auth"); setError(""); }}
                 className="btn btn-emerald"
                 style={{ padding: "0.55rem 1.1rem", borderRadius: "9px", fontSize: "0.84rem" }}
               >
@@ -516,7 +517,7 @@ export default function App() {
               <div style={{ display: "flex", flexWrap: "wrap", gap: "0.9rem", marginTop: "2.1rem" }}>
                 <button
                   type="button"
-                  onClick={() => { setIsRegister(true); setFormData({ ...formData, role: "business" }); setAuthView("auth"); }}
+                  onClick={() => { setPortalMode("general"); setIsRegister(true); setFormData({ ...formData, role: "business" }); setAuthView("auth"); setError(""); }}
                   className="btn btn-emerald"
                   style={{ padding: "0.88rem 1.45rem", fontSize: "0.9rem" }}
                 >
@@ -524,7 +525,7 @@ export default function App() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => { setIsRegister(false); setAuthView("auth"); }}
+                  onClick={() => { setPortalMode("general"); setIsRegister(false); setAuthView("auth"); setError(""); }}
                   className="btn btn-outline"
                   style={{ padding: "0.88rem 1.4rem", fontSize: "0.9rem" }}
                 >
@@ -870,18 +871,18 @@ export default function App() {
         }}>
           <div style={{ width: "100%", maxWidth: "415px" }}>
             <div className="mono" style={{ fontSize: "0.7rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#34d399", fontWeight: 700 }}>
-              {pendingOtpEmail ? "Security Verification" : isRegister ? "Workspace Onboarding" : "Workspace Sign In"}
+              {pendingOtpEmail ? "Security Verification" : portalMode === "customer" ? "VIP Member Portal • Customers Only" : isRegister ? "Workspace Onboarding" : "Business & Staff Sign In"}
             </div>
 
             <h2 className="font-editorial" style={{ fontSize: "2.35rem", fontWeight: 400, color: "#ffffff", marginTop: "0.3rem" }}>
-              {pendingOtpEmail ? "Verify your inbox" : isRegister ? "Create your ledger" : "Open your ledger"}
+              {pendingOtpEmail ? "Verify your inbox" : portalMode === "customer" ? (isRegister ? "Join VIP Rewards" : "Customer Sign In") : isRegister ? "Create your ledger" : "Open your ledger"}
             </h2>
             <p style={{ color: "#8fa3b8", fontSize: "0.86rem", marginTop: "0.3rem", marginBottom: "1.65rem" }}>
               {pendingOtpEmail
                 ? `Enter the 6-digit verification code sent to ${pendingOtpEmail}`
                 : isRegister
                 ? "Set up your role workspace with verified Gmail OTP protection."
-                : "Customers, points, POS terminals, and rewards for your business."}
+                : portalMode === "customer" ? "Sign in with your Customer account to view your QR pass, points & rewards." : "Business owners, cashiers, and admins — sign in to your workspace."}
             </p>
 
             {pendingOtpEmail ? (
@@ -909,14 +910,20 @@ export default function App() {
                       <label style={{ display: "block", fontSize: "0.76rem", fontWeight: 600, color: "#cbd5e1", marginBottom: "0.35rem" }}>Full Name</label>
                       <input type="text" placeholder="Ramesh Jeenanth" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} required />
                     </div>
-                    <div>
-                      <label style={{ display: "block", fontSize: "0.76rem", fontWeight: 600, color: "#cbd5e1", marginBottom: "0.35rem" }}>Portal Role</label>
-                      <select value={formData.role} onChange={(e) => setFormData({ ...formData, role: e.target.value })}>
-                        <option value="business">Business Owner (Tenant Admin)</option>
-                        <option value="cashier">Cashier (Store POS Terminal)</option>
-                        <option value="customer">Customer (VIP Member Wallet)</option>
-                      </select>
-                    </div>
+                    {portalMode === "customer" ? (
+                      <div style={{ background: "rgba(16, 185, 129, 0.14)", border: "1px solid rgba(52, 211, 153, 0.35)", borderRadius: "10px", padding: "0.65rem 0.85rem", fontSize: "0.78rem", color: "#34d399", fontWeight: 700 }}>
+                        ✓ Registering as VIP Customer Member
+                      </div>
+                    ) : (
+                      <div>
+                        <label style={{ display: "block", fontSize: "0.76rem", fontWeight: 600, color: "#cbd5e1", marginBottom: "0.35rem" }}>Portal Role</label>
+                        <select value={formData.role} onChange={(e) => setFormData({ ...formData, role: e.target.value })}>
+                          <option value="business">Business Owner (Tenant Admin)</option>
+                          <option value="cashier">Cashier (Store POS Terminal)</option>
+                          <option value="customer">Customer (VIP Member Wallet)</option>
+                        </select>
+                      </div>
+                    )}
                     {formData.role === "business" && (
                       <div>
                         <label style={{ display: "block", fontSize: "0.76rem", fontWeight: 600, color: "#cbd5e1", marginBottom: "0.35rem" }}>Store / Brand Name</label>
@@ -981,25 +988,50 @@ export default function App() {
                   {authLoading ? "Please wait..." : isRegister ? "Send Verification OTP" : "Sign in"} <ArrowRight size={16} />
                 </button>
 
-                <div style={{ marginTop: "0.75rem", paddingTop: "1rem", borderTop: "1px solid rgba(148,163,184,0.12)", fontSize: "0.82rem", color: "#8fa3b8", display: "flex", flexDirection: "column", gap: "0.45rem" }}>
-                  <div>
-                    {isRegister ? "Already have a workspace? " : "New to Loyalty360? "}
-                    <span
-                      onClick={() => { setIsRegister(!isRegister); setError(""); }}
-                      style={{ color: "#f8fafc", fontWeight: 700, textDecoration: "underline", cursor: "pointer" }}
-                    >
-                      {isRegister ? "Sign in" : "Create a business account"}
-                    </span>
-                  </div>
-                  <div>
-                    Shopping with us?{" "}
-                    <span
-                      onClick={() => { setIsRegister(true); setFormData({ ...formData, role: "customer" }); setError(""); }}
-                      style={{ color: "#34d399", fontWeight: 700, textDecoration: "underline", cursor: "pointer" }}
-                    >
-                      Open the customer wallet
-                    </span>
-                  </div>
+                <div style={{ marginTop: "0.75rem", paddingTop: "1rem", borderTop: "1px solid rgba(148,163,184,0.12)", fontSize: "0.82rem", color: "#94a3b8", display: "flex", flexDirection: "column", gap: "0.45rem" }}>
+                  {portalMode === "customer" ? (
+                    <>
+                      <div>
+                        {isRegister ? "Already have a Customer account? " : "New customer? "}
+                        <span
+                          onClick={() => { setIsRegister(!isRegister); setFormData({ ...formData, role: "customer" }); setError(""); }}
+                          style={{ color: "#34d399", fontWeight: 700, textDecoration: "underline", cursor: "pointer" }}
+                        >
+                          {isRegister ? "Customer Sign In" : "Create a Customer VIP account"}
+                        </span>
+                      </div>
+                      <div>
+                        Store owner or cashier?{" "}
+                        <span
+                          onClick={() => { setPortalMode("general"); setIsRegister(false); setError(""); }}
+                          style={{ color: "#f8fafc", fontWeight: 700, textDecoration: "underline", cursor: "pointer" }}
+                        >
+                          Switch to Business / Staff Sign In
+                        </span>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <div>
+                        {isRegister ? "Already have a workspace? " : "New to Loyalty360? "}
+                        <span
+                          onClick={() => { setIsRegister(!isRegister); setError(""); }}
+                          style={{ color: "#f8fafc", fontWeight: 700, textDecoration: "underline", cursor: "pointer" }}
+                        >
+                          {isRegister ? "Sign in" : "Create a business account"}
+                        </span>
+                      </div>
+                      <div>
+                        Shopping with us?{" "}
+                        <span
+                          onClick={() => { setPortalMode("customer"); setIsRegister(false); setFormData({ ...formData, role: "customer" }); setError(""); }}
+                          style={{ color: "#34d399", fontWeight: 700, textDecoration: "underline", cursor: "pointer" }}
+                        >
+                          Open Customer-Only Sign In
+                        </span>
+                      </div>
+                    </>
+                  )}
                 </div>
               </form>
             )}
