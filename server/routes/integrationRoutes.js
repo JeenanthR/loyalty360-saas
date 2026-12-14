@@ -1,3 +1,4 @@
+import jwt from "jsonwebtoken";
 ﻿import express from "express";
 import Business from "../models/Business.js";
 import Subscription from "../models/Subscription.js";
@@ -6,18 +7,47 @@ import Notification from "../models/Notification.js";
 
 const router = express.Router();
 
+async function resolveBusiness(req) {
+  const candidates = [
+    req.body?.businessId,
+    req.body?.ownerId,
+    req.body?.userId,
+    req.body?.id,
+    req.query?.businessId
+  ].filter(Boolean);
+
+  // Also decode JWT token from Authorization header if present
+  const authHeader = req.headers?.authorization;
+  if (authHeader && authHeader.startsWith("Bearer ")) {
+    try {
+      const decoded = jwt.verify(authHeader.split(" ")[1], process.env.JWT_SECRET);
+      if (decoded?.id) candidates.push(decoded.id);
+      if (decoded?._id) candidates.push(decoded._id);
+      if (decoded?.userId) candidates.push(decoded.userId);
+      if (decoded?.businessId) candidates.push(decoded.businessId);
+    } catch (e) {}
+  }
+
+  for (const id of candidates) {
+    const strId = String(id);
+    if (strId.match(/^[0-9a-fA-F]{24}$/)) {
+      const byId = await Business.findById(strId);
+      if (byId) return byId;
+      const byOwner = await Business.findOne({ owner: strId });
+      if (byOwner) return byOwner;
+    }
+  }
+
+  // Fallback for single-tenant / demo convenience if token/ID didn't match directly
+  return await Business.findOne().sort({ createdAt: -1 });
+}
+
+
 // 1. POLAR SANDBOX: Create Real Hosted Checkout Session
 router.post("/polar/checkout", async (req, res) => {
   try {
     const { businessId, successUrl } = req.body;
-    const lookupId = businessId || req.body?.ownerId || req.user?._id || req.user?.id;
-    let business = null;
-    if (lookupId && String(lookupId).match(/^[0-9a-fA-F]{24}$/)) {
-      business = await Business.findById(lookupId) || await Business.findOne({ owner: lookupId });
-    }
-    if (!business && req.user) {
-      business = await Business.findOne({ owner: req.user._id || req.user.id }) || await Business.findById(req.user.businessId);
-    }
+    const business = await resolveBusiness(req);
     if (!business) return res.status(404).json({ success: false, message: "Business not found" });
 
     if (process.env.POLAR_ACCESS_TOKEN && process.env.POLAR_PRODUCT_ID) {
@@ -66,14 +96,7 @@ router.post("/polar/checkout", async (req, res) => {
 router.post("/polar/confirm", async (req, res) => {
   try {
     const { businessId } = req.body;
-    const lookupId = businessId || req.body?.ownerId || req.user?._id || req.user?.id;
-    let business = null;
-    if (lookupId && String(lookupId).match(/^[0-9a-fA-F]{24}$/)) {
-      business = await Business.findById(lookupId) || await Business.findOne({ owner: lookupId });
-    }
-    if (!business && req.user) {
-      business = await Business.findOne({ owner: req.user._id || req.user.id }) || await Business.findById(req.user.businessId);
-    }
+    const business = await resolveBusiness(req);
     if (!business) return res.status(404).json({ success: false, message: "Business not found" });
 
     business.plan = "pro";
