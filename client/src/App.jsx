@@ -393,10 +393,10 @@ export default function App() {
     const ContourWaveBg = () => (
       <svg viewBox="0 0 1440 800" fill="none" xmlns="http://www.w3.org/2000/svg"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: 0.34, pointerEvents: "none" }}>
-        <path d="M-100 180 C 260 90, 520 290, 880 190 C 1180 110, 1340 230, 1560 160" stroke="#34d399" strokeWidth="1.2" strokeOpacity="0.38" />
-        <path d="M-100 260 C 280 170, 540 370, 900 270 C 1200 190, 1360 310, 1560 240" stroke="#34d399" strokeWidth="1" strokeOpacity="0.28" />
-        <path d="M-100 350 C 240 260, 560 450, 920 350 C 1220 270, 1350 390, 1560 320" stroke="#34d399" strokeWidth="1" strokeOpacity="0.22" />
-        <path d="M-100 460 C 300 370, 580 560, 940 460 C 1240 380, 1370 500, 1560 430" stroke="#34d399" strokeWidth="1.2" strokeOpacity="0.3" />
+        <path d="M-100 180 C 260 90, 520 290, 880 190 C 1180 110, 1340 230, 1560 160" stroke="#38bdf8" strokeWidth="1.2" strokeOpacity="0.38" />
+        <path d="M-100 260 C 280 170, 540 370, 900 270 C 1200 190, 1360 310, 1560 240" stroke="#38bdf8" strokeWidth="1" strokeOpacity="0.28" />
+        <path d="M-100 350 C 240 260, 560 450, 920 350 C 1220 270, 1350 390, 1560 320" stroke="#38bdf8" strokeWidth="1" strokeOpacity="0.22" />
+        <path d="M-100 460 C 300 370, 580 560, 940 460 C 1240 380, 1370 500, 1560 430" stroke="#38bdf8" strokeWidth="1.2" strokeOpacity="0.3" />
         <path d="M-100 580 C 260 490, 520 670, 880 570 C 1180 490, 1340 610, 1560 540" stroke="#94a3b8" strokeWidth="1" strokeOpacity="0.25" />
       </svg>
     );
@@ -406,8 +406,8 @@ export default function App() {
         <svg viewBox="0 0 200 200" style={{ position: "absolute", right: "-28px", top: "-24px", width: "185px", height: "185px", opacity: 0.24, pointerEvents: "none" }}>
           <circle cx="100" cy="100" r="82" stroke="#94a3b8" strokeWidth="1" fill="none" strokeDasharray="4 4" />
           <circle cx="100" cy="100" r="64" stroke="#94a3b8" strokeWidth="1.2" fill="none" />
-          <circle cx="100" cy="100" r="46" stroke="#34d399" strokeWidth="1" fill="none" strokeDasharray="2 3" />
-          <circle cx="100" cy="100" r="26" stroke="rgba(16, 185, 129, 0.14)" strokeWidth="1.4" fill="none" />
+          <circle cx="100" cy="100" r="46" stroke="#38bdf8" strokeWidth="1" fill="none" strokeDasharray="2 3" />
+          <circle cx="100" cy="100" r="26" stroke="rgba(6, 182, 212, 0.14)" strokeWidth="1.4" fill="none" />
           <circle cx="100" cy="100" r="6" fill="#94a3b8" />
         </svg>
 
@@ -439,7 +439,7 @@ export default function App() {
       return (
         <div style={{
           minHeight: "100vh",
-          background: "radial-gradient(circle at 75% 30%, rgba(16, 185, 129, 0.16) 0%, transparent 48%), #070b14",
+          background: "radial-gradient(circle at 75% 30%, rgba(6, 182, 212, 0.16) 0%, transparent 48%), #06070a",
           color: "#f8fafc",
           position: "relative",
           overflow: "hidden",
@@ -456,13 +456,13 @@ export default function App() {
             <div style={{ display: "flex", alignItems: "center", gap: "0.65rem" }}>
               <div style={{
                 width: 34, height: 34, borderRadius: "50%",
-                border: "1.5px solid #34d399", background: "rgba(16, 185, 129, 0.16)",
-                display: "grid", placeItems: "center", color: "#34d399"
+                border: "1.5px solid #38bdf8", background: "rgba(6, 182, 212, 0.16)",
+                display: "grid", placeItems: "center", color: "#38bdf8"
               }}>
                 <Sparkles size={16} />
               </div>
               <span className="font-editorial" style={{ fontSize: "1.55rem", color: "#ffffff" }}>
-                Loyalty<sup style={{ fontSize: "0.7rem", color: "#34d399", fontFamily: "JetBrains Mono" }}>360</sup>
+                Loyalty<sup style={{ fontSize: "0.7rem", color: "#38bdf8", fontFamily: "JetBrains Mono" }}>360</sup>
               </span>
             </div>
 
@@ -499,7 +499,7 @@ export default function App() {
             gap: "3.5rem", alignItems: "center", position: "relative", zIndex: 2
           }}>
             <div>
-              <div className="mono" style={{ fontSize: "0.72rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#34d399", fontWeight: 700 }}>
+              <div className="mono" style={{ fontSize: "0.72rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#38bdf8", fontWeight: 700 }}>
                 Customer Loyalty for Growing Businesses
               </div>
 
@@ -511,7 +511,7 @@ export default function App() {
                 color: "#f8fafc"
               }}>
                 Replace the paper card with a{" "}
-                <span style={{ color: "#34d399", fontStyle: "italic" }}>ledger</span>{" "}
+                <span style={{ color: "#38bdf8", fontStyle: "italic" }}>ledger</span>{" "}
                 customers love.
               </h1>
 
@@ -550,7 +550,7 @@ export default function App() {
                     metric: "1 PT / Rs. 100",
                     endpoint: "POST /api/loyalty/earn",
                     detail: "Atomic bill calculation & instant tenant ledger write in < 45ms.",
-                    color: "#34d399"
+                    color: "#38bdf8"
                   },
                   {
                     id: 1,
@@ -568,7 +568,7 @@ export default function App() {
                     metric: "$29/mo Verified",
                     endpoint: "POST /api/integrations/polar",
                     detail: "Automated checkout sessions, webhook verification & tenant plan unlocks.",
-                    color: "#818cf8"
+                    color: "#a78bfa"
                   },
                   {
                     id: 3,
@@ -577,7 +577,7 @@ export default function App() {
                     metric: "HTML + OTP",
                     endpoint: "SMTP / TLS 1.3 Verified",
                     detail: "Branded transaction invoices & 6-digit security OTPs delivered instantly.",
-                    color: "#34d399"
+                    color: "#38bdf8"
                   }
                 ];
                 const current = nodes[activeNode] || nodes[0];
@@ -597,7 +597,7 @@ export default function App() {
                       <span className="mono" style={{ fontSize: "0.68rem", color: "#94a3b8", letterSpacing: "0.12em", textTransform: "uppercase" }}>
                         MULTI-TENANT EVENT TOPOLOGY
                       </span>
-                      <span className="mono" style={{ fontSize: "0.66rem", color: "#34d399", background: "rgba(251,191,36,0.12)", border: "1px solid rgba(251,191,36,0.3)", padding: "0.22rem 0.6rem", borderRadius: "999px", fontWeight: 700 }}>
+                      <span className="mono" style={{ fontSize: "0.66rem", color: "#38bdf8", background: "rgba(251,191,36,0.12)", border: "1px solid rgba(251,191,36,0.3)", padding: "0.22rem 0.6rem", borderRadius: "999px", fontWeight: 700 }}>
                         ● {availableStores.length || 1} ACTIVE TENANTS
                       </span>
                     </div>
@@ -606,10 +606,10 @@ export default function App() {
                     <div style={{ position: "relative", padding: "0.5rem 0" }}>
                       {/* Connecting SVG Circuit Lines */}
                       <svg viewBox="0 0 440 230" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }}>
-                        <line x1="110" y1="55" x2="220" y2="115" stroke={activeNode === 0 ? "#34d399" : "rgba(148,163,184,0.18)"} strokeWidth={activeNode === 0 ? "2" : "1"} strokeDasharray={activeNode === 0 ? "none" : "4 4"} />
+                        <line x1="110" y1="55" x2="220" y2="115" stroke={activeNode === 0 ? "#38bdf8" : "rgba(148,163,184,0.18)"} strokeWidth={activeNode === 0 ? "2" : "1"} strokeDasharray={activeNode === 0 ? "none" : "4 4"} />
                         <line x1="330" y1="55" x2="220" y2="115" stroke={activeNode === 1 ? "#94a3b8" : "rgba(148,163,184,0.18)"} strokeWidth={activeNode === 1 ? "2" : "1"} strokeDasharray={activeNode === 1 ? "none" : "4 4"} />
-                        <line x1="110" y1="175" x2="220" y2="115" stroke={activeNode === 2 ? "#818cf8" : "rgba(148,163,184,0.18)"} strokeWidth={activeNode === 2 ? "2" : "1"} strokeDasharray={activeNode === 2 ? "none" : "4 4"} />
-                        <line x1="330" y1="175" x2="220" y2="115" stroke={activeNode === 3 ? "#34d399" : "rgba(148,163,184,0.18)"} strokeWidth={activeNode === 3 ? "2" : "1"} strokeDasharray={activeNode === 3 ? "none" : "4 4"} />
+                        <line x1="110" y1="175" x2="220" y2="115" stroke={activeNode === 2 ? "#a78bfa" : "rgba(148,163,184,0.18)"} strokeWidth={activeNode === 2 ? "2" : "1"} strokeDasharray={activeNode === 2 ? "none" : "4 4"} />
+                        <line x1="330" y1="175" x2="220" y2="115" stroke={activeNode === 3 ? "#38bdf8" : "rgba(148,163,184,0.18)"} strokeWidth={activeNode === 3 ? "2" : "1"} strokeDasharray={activeNode === 3 ? "none" : "4 4"} />
                         <circle cx="220" cy="115" r="38" fill="none" stroke={current.color} strokeOpacity="0.28" strokeWidth="1" strokeDasharray="3 3" />
                       </svg>
 
@@ -687,7 +687,7 @@ export default function App() {
                     {/* Bottom Live API Inspector Bar */}
                     <div style={{
                       marginTop: "1.15rem",
-                      background: "#0b1120",
+                      background: "#0b0d13",
                       border: "1px solid rgba(148,163,184,0.14)",
                       borderRadius: "14px",
                       padding: "0.9rem 1rem"
@@ -716,11 +716,11 @@ export default function App() {
         minHeight: "100vh",
         display: "grid",
         gridTemplateColumns: "repeat(auto-fit, minmax(360px, 1fr))",
-        background: "#070b14",
+        background: "#06070a",
         color: "#f8fafc"
       }}>
         <div style={{
-          background: "radial-gradient(circle at 30% 40%, rgba(99, 102, 241, 0.16) 0%, transparent 55%), #111827",
+          background: "radial-gradient(circle at 30% 40%, rgba(139, 92, 246, 0.16) 0%, transparent 55%), #141824",
           borderRight: "1px solid rgba(148, 163, 184, 0.12)",
           padding: "2.5rem clamp(1.5rem, 4vw, 3.5rem)",
           display: "flex",
@@ -736,11 +736,11 @@ export default function App() {
               onClick={() => { setAuthView("landing"); setPendingOtpEmail(""); }}
               style={{ display: "flex", alignItems: "center", gap: "0.6rem", cursor: "pointer" }}
             >
-              <div style={{ width: 32, height: 32, borderRadius: "50%", border: "1.5px solid #34d399", background: "rgba(16,185,129,0.14)", display: "grid", placeItems: "center", color: "#34d399" }}>
+              <div style={{ width: 32, height: 32, borderRadius: "50%", border: "1.5px solid #38bdf8", background: "rgba(6, 182, 212,0.14)", display: "grid", placeItems: "center", color: "#38bdf8" }}>
                 <Sparkles size={15} />
               </div>
               <span className="font-editorial" style={{ fontSize: "1.45rem", color: "#ffffff" }}>
-                Loyalty<sup style={{ fontSize: "0.68rem", color: "#34d399", fontFamily: "JetBrains Mono" }}>360</sup>
+                Loyalty<sup style={{ fontSize: "0.68rem", color: "#38bdf8", fontFamily: "JetBrains Mono" }}>360</sup>
               </span>
             </div>
 
@@ -754,12 +754,12 @@ export default function App() {
           </div>
 
           <div style={{ position: "relative", zIndex: 2, margin: "2.5rem 0" }}>
-            <div className="mono" style={{ fontSize: "0.7rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#34d399", fontWeight: 700 }}>
+            <div className="mono" style={{ fontSize: "0.7rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#38bdf8", fontWeight: 700 }}>
               For Shops, Cafés & Multi-Branch Retail
             </div>
             <h1 className="font-editorial" style={{ fontSize: "clamp(2.5rem, 4vw, 3.45rem)", lineHeight: 1.06, fontWeight: 400, marginTop: "0.75rem" }}>
               Every purchase,{" "}
-              <span style={{ color: "#34d399", fontStyle: "italic" }}>remembered.</span>
+              <span style={{ color: "#38bdf8", fontStyle: "italic" }}>remembered.</span>
             </h1>
 
             {/* Live Multi-Tenant Activity Stream + Role Matrix (No Card) */}
@@ -772,7 +772,7 @@ export default function App() {
                 boxShadow: "0 20px 45px -12px rgba(0, 0, 0, 0.65)"
               }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "0.75rem" }}>
-                  <span className="mono" style={{ fontSize: "0.66rem", color: "#34d399", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" }}>
+                  <span className="mono" style={{ fontSize: "0.66rem", color: "#38bdf8", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" }}>
                     ● LIVE LEDGER TELEMETRY
                   </span>
                   <span className="mono" style={{ fontSize: "0.64rem", color: "#94a3b8" }}>
@@ -782,9 +782,9 @@ export default function App() {
 
                 <div style={{ display: "flex", flexDirection: "column", gap: "0.55rem" }}>
                   {[
-                    { badge: "POS TILL", color: "#34d399", title: "Bill Rs. 4,500 • Instant Point Accrual", meta: "+45 PTS credited & HTML E-Receipt sent" },
+                    { badge: "POS TILL", color: "#38bdf8", title: "Bill Rs. 4,500 • Instant Point Accrual", meta: "+45 PTS credited & HTML E-Receipt sent" },
                     { badge: "VIP CLAIM", color: "#94a3b8", title: "Reward Redeemed • Atomic Balance Lock", meta: "Zero double-spend verification passed" },
-                    { badge: "POLAR PRO", color: "#818cf8", title: "Merchant SaaS Tier • Webhook Verified", meta: "Unlimited rewards & multi-cashier active" }
+                    { badge: "POLAR PRO", color: "#a78bfa", title: "Merchant SaaS Tier • Webhook Verified", meta: "Unlimited rewards & multi-cashier active" }
                   ].map((row, idx) => (
                     <div key={idx} style={{
                       background: "#090f1d",
@@ -815,10 +815,10 @@ export default function App() {
               {portalMode !== "customer" && (
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.55rem" }}>
                 {[
-                  { role: "business", label: "Business Owner", desc: "Store analytics & Polar Pro", accent: "#34d399" },
+                  { role: "business", label: "Business Owner", desc: "Store analytics & Polar Pro", accent: "#38bdf8" },
                   { role: "cashier", label: "Cashier POS", desc: "Till billing & redemptions", accent: "#94a3b8" },
-                  { role: "customer", label: "VIP Customer", desc: "QR pass & tier rewards", accent: "#34d399" },
-                  { role: "admin", label: "Super Admin", desc: "Global tenants & audit feed", accent: "#818cf8" }
+                  { role: "customer", label: "VIP Customer", desc: "QR pass & tier rewards", accent: "#38bdf8" },
+                  { role: "admin", label: "Super Admin", desc: "Global tenants & audit feed", accent: "#a78bfa" }
                 ].map((p) => (
                   <button
                     key={p.role}
@@ -852,17 +852,17 @@ export default function App() {
 
           <div style={{ position: "relative", zIndex: 2, display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "1.1rem", paddingTop: "1.25rem", borderTop: "1px solid rgba(148,163,184,0.12)" }}>
             <div>
-              <div className="mono" style={{ fontSize: "0.7rem", color: "#34d399", fontWeight: 700 }}>01</div>
+              <div className="mono" style={{ fontSize: "0.7rem", color: "#38bdf8", fontWeight: 700 }}>01</div>
               <div style={{ fontSize: "0.84rem", fontWeight: 700, marginTop: "0.2rem" }}>Points at the till</div>
               <div style={{ fontSize: "0.74rem", color: "#8fa3b8", marginTop: "0.15rem" }}>Instant POS calculation on every bill.</div>
             </div>
             <div>
-              <div className="mono" style={{ fontSize: "0.7rem", color: "#34d399", fontWeight: 700 }}>02</div>
+              <div className="mono" style={{ fontSize: "0.7rem", color: "#38bdf8", fontWeight: 700 }}>02</div>
               <div style={{ fontSize: "0.84rem", fontWeight: 700, marginTop: "0.2rem" }}>Rewards on demand</div>
               <div style={{ fontSize: "0.74rem", color: "#8fa3b8", marginTop: "0.15rem" }}>Atomic balance validation at redemption.</div>
             </div>
             <div>
-              <div className="mono" style={{ fontSize: "0.7rem", color: "#34d399", fontWeight: 700 }}>03</div>
+              <div className="mono" style={{ fontSize: "0.7rem", color: "#38bdf8", fontWeight: 700 }}>03</div>
               <div style={{ fontSize: "0.84rem", fontWeight: 700, marginTop: "0.2rem" }}>Branded E-Receipts</div>
               <div style={{ fontSize: "0.74rem", color: "#8fa3b8", marginTop: "0.15rem" }}>Automated Gmail & QR ledger updates.</div>
             </div>
@@ -874,10 +874,10 @@ export default function App() {
           alignItems: "center",
           justifyContent: "center",
           padding: "2.5rem 1.75rem",
-          background: "#0b1120"
+          background: "#0b0d13"
         }}>
           <div style={{ width: "100%", maxWidth: "415px" }}>
-            <div className="mono" style={{ fontSize: "0.7rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#34d399", fontWeight: 700 }}>
+            <div className="mono" style={{ fontSize: "0.7rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#38bdf8", fontWeight: 700 }}>
               {pendingOtpEmail ? "Security Verification" : portalMode === "customer" ? "VIP Member Portal • Customers Only" : isRegister ? "Workspace Onboarding" : "Business & Staff Sign In"}
             </div>
 
@@ -905,7 +905,7 @@ export default function App() {
                   {authLoading ? "Verifying..." : "Verify & Activate Account"} <Check size={17} />
                 </button>
                 <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.82rem" }}>
-                  <span onClick={async () => { const r = await apiRequest("/auth/resend-otp", "POST", { email: pendingOtpEmail }); setMessage(r.message); }} style={{ color: "#34d399", fontWeight: 700, cursor: "pointer" }}>Resend OTP</span>
+                  <span onClick={async () => { const r = await apiRequest("/auth/resend-otp", "POST", { email: pendingOtpEmail }); setMessage(r.message); }} style={{ color: "#38bdf8", fontWeight: 700, cursor: "pointer" }}>Resend OTP</span>
                   <span onClick={() => { setPendingOtpEmail(""); setOtpInput(""); }} style={{ color: "#8fa3b8", cursor: "pointer" }}>Change Email</span>
                 </div>
               </form>
@@ -918,7 +918,7 @@ export default function App() {
                       <input type="text" placeholder="Ramesh Jeenanth" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} required />
                     </div>
                     {portalMode === "customer" ? (
-                      <div style={{ background: "rgba(16, 185, 129, 0.14)", border: "1px solid rgba(52, 211, 153, 0.35)", borderRadius: "10px", padding: "0.65rem 0.85rem", fontSize: "0.78rem", color: "#34d399", fontWeight: 700 }}>
+                      <div style={{ background: "rgba(6, 182, 212, 0.14)", border: "1px solid rgba(56, 189, 248, 0.35)", borderRadius: "10px", padding: "0.65rem 0.85rem", fontSize: "0.78rem", color: "#38bdf8", fontWeight: 700 }}>
                         ✓ Registering as VIP Customer Member
                       </div>
                     ) : (
@@ -983,11 +983,11 @@ export default function App() {
 
                 {isRegister && (
                   <div style={{ background: "#0c1324", border: "1px solid rgba(148,163,184,0.16)", borderRadius: "12px", padding: "0.75rem 0.9rem", fontSize: "0.75rem", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.35rem" }}>
-                    <span style={{ color: pwChecks.length ? "#34d399" : "#64748b", fontWeight: 600 }}>{pwChecks.length ? "✓" : "○"} 8+ Characters</span>
-                    <span style={{ color: pwChecks.upper ? "#34d399" : "#64748b", fontWeight: 600 }}>{pwChecks.upper ? "✓" : "○"} 1 Capital (A-Z)</span>
-                    <span style={{ color: pwChecks.lower ? "#34d399" : "#64748b", fontWeight: 600 }}>{pwChecks.lower ? "✓" : "○"} 1 Small (a-z)</span>
-                    <span style={{ color: pwChecks.number ? "#34d399" : "#64748b", fontWeight: 600 }}>{pwChecks.number ? "✓" : "○"} 1 Number (0-9)</span>
-                    <span style={{ color: pwChecks.special ? "#34d399" : "#64748b", fontWeight: 600, gridColumn: "span 2" }}>{pwChecks.special ? "✓" : "○"} 1 Symbol (@$!%*?&#)</span>
+                    <span style={{ color: pwChecks.length ? "#38bdf8" : "#64748b", fontWeight: 600 }}>{pwChecks.length ? "✓" : "○"} 8+ Characters</span>
+                    <span style={{ color: pwChecks.upper ? "#38bdf8" : "#64748b", fontWeight: 600 }}>{pwChecks.upper ? "✓" : "○"} 1 Capital (A-Z)</span>
+                    <span style={{ color: pwChecks.lower ? "#38bdf8" : "#64748b", fontWeight: 600 }}>{pwChecks.lower ? "✓" : "○"} 1 Small (a-z)</span>
+                    <span style={{ color: pwChecks.number ? "#38bdf8" : "#64748b", fontWeight: 600 }}>{pwChecks.number ? "✓" : "○"} 1 Number (0-9)</span>
+                    <span style={{ color: pwChecks.special ? "#38bdf8" : "#64748b", fontWeight: 600, gridColumn: "span 2" }}>{pwChecks.special ? "✓" : "○"} 1 Symbol (@$!%*?&#)</span>
                   </div>
                 )}
 
@@ -1020,7 +1020,7 @@ export default function App() {
                         {isRegister ? "Already have a Customer account? " : "New customer? "}
                         <span
                           onClick={() => { setIsRegister(!isRegister); setFormData({ ...formData, role: "customer" }); setError(""); }}
-                          style={{ color: "#34d399", fontWeight: 700, textDecoration: "underline", cursor: "pointer" }}
+                          style={{ color: "#38bdf8", fontWeight: 700, textDecoration: "underline", cursor: "pointer" }}
                         >
                           {isRegister ? "Customer Sign In" : "Create a Customer VIP account"}
                         </span>
@@ -1050,7 +1050,7 @@ export default function App() {
                         Shopping with us?{" "}
                         <span
                           onClick={() => { setPortalMode("customer"); setIsRegister(false); setFormData({ ...formData, role: "customer" }); setError(""); }}
-                          style={{ color: "#34d399", fontWeight: 700, textDecoration: "underline", cursor: "pointer" }}
+                          style={{ color: "#38bdf8", fontWeight: 700, textDecoration: "underline", cursor: "pointer" }}
                         >
                           Open Customer-Only Sign In
                         </span>
@@ -1064,7 +1064,7 @@ export default function App() {
         </div>
 
         {error && <div className="toast-box" style={{ background: "rgba(127, 29, 29, 0.92)", color: "#fecaca", border: "1px solid #ef4444" }}><AlertCircle size={17} /> {error}</div>}
-        {message && <div className="toast-box" style={{ background: "rgba(6, 78, 59, 0.92)", color: "#94a3b8", border: "1px solid #10b981" }}><CheckCircle2 size={17} /> {message}</div>}
+        {message && <div className="toast-box" style={{ background: "rgba(6, 78, 59, 0.92)", color: "#94a3b8", border: "1px solid #06b6d4" }}><CheckCircle2 size={17} /> {message}</div>}
       </div>
     );
   }
@@ -1093,7 +1093,7 @@ export default function App() {
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       {globalBanner?.active && globalBanner?.message && (
-        <div style={{ background: "linear-gradient(90deg, #059669, #34d399)", color: "#ffffff", padding: "0.55rem 1.5rem", fontSize: "0.84rem", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem" }}>
+        <div style={{ background: "linear-gradient(90deg, #0284c7, #38bdf8)", color: "#ffffff", padding: "0.55rem 1.5rem", fontSize: "0.84rem", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem" }}>
           <Megaphone size={15} /> {globalBanner.message}
         </div>
       )}
@@ -1117,13 +1117,13 @@ export default function App() {
             <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", padding: "0 0.45rem 1.35rem", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
               <div style={{
                 width: 40, height: 40, borderRadius: "12px",
-                background: "linear-gradient(135deg, #34d399 0%, #6366f1 100%)",
+                background: "linear-gradient(135deg, #38bdf8 0%, #8b5cf6 100%)",
                 display: "grid", placeItems: "center", fontWeight: 800, fontSize: "0.98rem",
-                boxShadow: "0 8px 18px rgba(16, 185, 129, 0.35)"
+                boxShadow: "0 8px 18px rgba(6, 182, 212, 0.35)"
               }}>L3</div>
               <div>
                 <div style={{ fontWeight: 800, fontSize: "1.08rem", letterSpacing: "-0.02em" }}>Loyalty360</div>
-                <div style={{ fontSize: "0.68rem", color: "#34d399", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em" }}>{user.role} PORTAL</div>
+                <div style={{ fontSize: "0.68rem", color: "#38bdf8", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em" }}>{user.role} PORTAL</div>
               </div>
             </div>
 
@@ -1156,7 +1156,7 @@ export default function App() {
             <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", marginBottom: "0.65rem" }}>
               <div style={{
                 width: 32, height: 32, borderRadius: "10px",
-                background: "linear-gradient(135deg, #059669, #0284c7)",
+                background: "linear-gradient(135deg, #0284c7, #0284c7)",
                 display: "grid", placeItems: "center", fontWeight: 800, fontSize: "0.82rem", flexShrink: 0
               }}>
                 {(user.name || "U").charAt(0).toUpperCase()}
@@ -1197,12 +1197,12 @@ export default function App() {
             <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
               <span style={{
                 padding: "0.28rem 0.72rem", borderRadius: "999px", fontSize: "0.72rem", fontWeight: 800,
-                background: "rgba(16, 185, 129, 0.16)",
-                color: "#059669", border: "1px solid #94a3b8", textTransform: "uppercase", letterSpacing: "0.05em"
+                background: "rgba(6, 182, 212, 0.16)",
+                color: "#0284c7", border: "1px solid #94a3b8", textTransform: "uppercase", letterSpacing: "0.05em"
               }}>
                 {user.role} Workspace
               </span>
-              <span style={{ fontWeight: 800, fontSize: "1.02rem", color: "#0f172a" }}>
+              <span style={{ fontWeight: 800, fontSize: "1.02rem", color: "#11141d" }}>
                 {navItems.find((n) => n.id === activeTab)?.label || "Dashboard"}
               </span>
             </div>
@@ -1210,10 +1210,10 @@ export default function App() {
             <div style={{ display: "flex", alignItems: "center", gap: "0.65rem" }}>
               <span style={{
                 display: "inline-flex", alignItems: "center", gap: "0.4rem",
-                fontSize: "0.75rem", fontWeight: 700, color: "#059669",
-                background: "rgba(16, 185, 129, 0.14)", padding: "0.32rem 0.75rem", borderRadius: "999px"
+                fontSize: "0.75rem", fontWeight: 700, color: "#0284c7",
+                background: "rgba(6, 182, 212, 0.14)", padding: "0.32rem 0.75rem", borderRadius: "999px"
               }}>
-                <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#10b981" }} /> Cloud Synced
+                <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#06b6d4" }} /> Cloud Synced
               </span>
               <button type="button" onClick={loadRoleData} className="btn btn-outline" style={{ padding: "0.42rem 0.8rem", fontSize: "0.76rem" }}>
                 <RefreshCw size={13} /> Refresh
@@ -1234,11 +1234,11 @@ export default function App() {
                   <div style={{ background: "#f1f5f9", padding: "0.52rem 0.85rem", borderRadius: "10px", fontSize: "0.8rem", display: "flex", alignItems: "center", gap: "0.5rem" }}>
                     <span style={{ color: "#64748b" }}>Tenant ID:</span>
                     <code className="mono" style={{ fontWeight: 700 }}>{user.businessId}</code>
-                    <Copy size={14} style={{ cursor: "pointer", color: "#059669" }} onClick={() => { navigator.clipboard.writeText(user.businessId); setMessage("Tenant ID copied for Cashier signup!"); }} />
+                    <Copy size={14} style={{ cursor: "pointer", color: "#0284c7" }} onClick={() => { navigator.clipboard.writeText(user.businessId); setMessage("Tenant ID copied for Cashier signup!"); }} />
                   </div>
 
                   {business?.plan === "pro" ? (
-                    <span style={{ background: "rgba(16, 185, 129, 0.14)", color: "#059669", border: "1px solid #94a3b8", padding: "0.52rem 0.9rem", borderRadius: "10px", fontWeight: 800, fontSize: "0.82rem" }}>
+                    <span style={{ background: "rgba(6, 182, 212, 0.14)", color: "#0284c7", border: "1px solid #94a3b8", padding: "0.52rem 0.9rem", borderRadius: "10px", fontWeight: 800, fontSize: "0.82rem" }}>
                       ★ PRO SAAS ACTIVE
                     </span>
                   ) : (
@@ -1255,16 +1255,16 @@ export default function App() {
                     <div className="kpi-glass">
                       <div style={{ color: "#64748b", fontSize: "0.8rem", fontWeight: 600 }}>Enrolled Members</div>
                       <div style={{ fontSize: "1.9rem", fontWeight: 800, marginTop: "0.35rem" }}>{analytics?.totalCustomers ?? 0}</div>
-                      <div style={{ color: "#059669", fontSize: "0.76rem", fontWeight: 600, marginTop: "0.25rem" }}>Active tenant wallets</div>
+                      <div style={{ color: "#0284c7", fontSize: "0.76rem", fontWeight: 600, marginTop: "0.25rem" }}>Active tenant wallets</div>
                     </div>
                     <div className="kpi-glass">
                       <div style={{ color: "#64748b", fontSize: "0.8rem", fontWeight: 600 }}>Points Issued</div>
-                      <div style={{ fontSize: "1.9rem", fontWeight: 800, marginTop: "0.35rem", color: "#059669" }}>{analytics?.totalPointsIssued ?? 0}</div>
+                      <div style={{ fontSize: "1.9rem", fontWeight: 800, marginTop: "0.35rem", color: "#0284c7" }}>{analytics?.totalPointsIssued ?? 0}</div>
                       <div style={{ color: "#64748b", fontSize: "0.76rem", marginTop: "0.25rem" }}>1 pt per Rs. 100 spent</div>
                     </div>
                     <div className="kpi-glass">
                       <div style={{ color: "#64748b", fontSize: "0.8rem", fontWeight: 600 }}>Points Redeemed</div>
-                      <div style={{ fontSize: "1.9rem", fontWeight: 800, marginTop: "0.35rem", color: "#818cf8" }}>{analytics?.totalPointsRedeemed ?? 0}</div>
+                      <div style={{ fontSize: "1.9rem", fontWeight: 800, marginTop: "0.35rem", color: "#a78bfa" }}>{analytics?.totalPointsRedeemed ?? 0}</div>
                       <div style={{ color: "#64748b", fontSize: "0.76rem", marginTop: "0.25rem" }}>Rewards claimed in-store</div>
                     </div>
                     <div className="kpi-glass">
@@ -1278,7 +1278,7 @@ export default function App() {
                     <div className="bento">
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
                         <h3 style={{ fontSize: "1rem", fontWeight: 800 }}>Points & Engagement Velocity</h3>
-                        <span style={{ fontSize: "0.75rem", color: "#059669", fontWeight: 700 }}>Live MongoDB Metrics</span>
+                        <span style={{ fontSize: "0.75rem", color: "#0284c7", fontWeight: 700 }}>Live MongoDB Metrics</span>
                       </div>
                       <div style={{ height: 230 }}>
                         <ResponsiveContainer width="100%" height="100%">
@@ -1316,8 +1316,8 @@ export default function App() {
                         {rewards.map((r) => (
                           <div key={r._id} style={{ border: "1px solid #e2e8f0", borderRadius: "14px", padding: "1rem", background: "#0c1324" }}>
                             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                              <Gift size={17} color="#059669" />
-                              <span style={{ background: "rgba(16, 185, 129, 0.14)", color: "#059669", fontWeight: 800, fontSize: "0.74rem", padding: "0.2rem 0.6rem", borderRadius: "999px" }}>{r.pointsRequired} PTS</span>
+                              <Gift size={17} color="#0284c7" />
+                              <span style={{ background: "rgba(6, 182, 212, 0.14)", color: "#0284c7", fontWeight: 800, fontSize: "0.74rem", padding: "0.2rem 0.6rem", borderRadius: "999px" }}>{r.pointsRequired} PTS</span>
                             </div>
                             <div style={{ fontWeight: 800, fontSize: "0.95rem", marginTop: "0.55rem" }}>{r.title || r.name || r.rewardTitle || "Store Reward"}</div>
                             <div style={{ fontSize: "0.78rem", color: "#64748b", marginTop: "0.2rem" }}>{r.description || "Redeemable in-store"}</div>
@@ -1339,7 +1339,7 @@ export default function App() {
                         ) : transactions.map((tx) => (
                           <tr key={tx._id}>
                             <td>{tx.customer?.email || "Member"}</td>
-                            <td><span style={{ padding: "0.22rem 0.65rem", borderRadius: "999px", fontSize: "0.74rem", fontWeight: 700, background: tx.type === "earn" ? "rgba(16, 185, 129, 0.14)" : "rgba(16, 185, 129, 0.14)", color: tx.type === "earn" ? "#059669" : "#818cf8" }}>{tx.type.toUpperCase()}</span></td>
+                            <td><span style={{ padding: "0.22rem 0.65rem", borderRadius: "999px", fontSize: "0.74rem", fontWeight: 700, background: tx.type === "earn" ? "rgba(6, 182, 212, 0.14)" : "rgba(6, 182, 212, 0.14)", color: tx.type === "earn" ? "#0284c7" : "#a78bfa" }}>{tx.type.toUpperCase()}</span></td>
                             <td className="mono" style={{ fontWeight: 700 }}>{tx.type === "earn" ? `+${tx.points}` : `-${tx.points}`}</td>
                             <td>{tx.amountSpent ? `Rs. ${tx.amountSpent}` : "-"}</td>
                             <td style={{ color: "#64748b" }}>{new Date(tx.createdAt).toLocaleDateString()}</td>
@@ -1360,8 +1360,8 @@ export default function App() {
                     ) : rewards.map((r) => (
                       <div key={r._id} style={{ border: "1px solid #e2e8f0", borderRadius: "16px", padding: "1.2rem", background: "#0c1324" }}>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                          <Gift size={20} color="#059669" />
-                          <span style={{ background: "rgba(16, 185, 129, 0.14)", color: "#059669", fontWeight: 800, fontSize: "0.78rem", padding: "0.25rem 0.65rem", borderRadius: "999px" }}>{r.pointsRequired} PTS</span>
+                          <Gift size={20} color="#0284c7" />
+                          <span style={{ background: "rgba(6, 182, 212, 0.14)", color: "#0284c7", fontWeight: 800, fontSize: "0.78rem", padding: "0.25rem 0.65rem", borderRadius: "999px" }}>{r.pointsRequired} PTS</span>
                         </div>
                         <div style={{ fontWeight: 800, fontSize: "1.02rem", marginTop: "0.75rem" }}>{r.title || r.name || r.rewardTitle || "Store Reward"}</div>
                         <div style={{ fontSize: "0.82rem", color: "#64748b", marginTop: "0.25rem" }}>{r.description || "Redeemable in-store at POS"}</div>
@@ -1385,7 +1385,7 @@ export default function App() {
                           <td style={{ fontWeight: 700 }}>{m.name}</td>
                           <td className="mono" style={{ fontSize: "0.82rem" }}>{m.email}</td>
                           <td>{m.visits}</td>
-                          <td className="mono" style={{ fontWeight: 800, color: "#059669" }}>{m.earned} PTS</td>
+                          <td className="mono" style={{ fontWeight: 800, color: "#0284c7" }}>{m.earned} PTS</td>
                         </tr>
                       ))}
                     </tbody>
@@ -1430,15 +1430,15 @@ export default function App() {
                         <td>
                           <span style={{
                             padding: "0.2rem 0.6rem", borderRadius: "999px", fontSize: "0.72rem", fontWeight: 800,
-                            background: tx.type === "earn" ? "rgba(16, 185, 129, 0.14)" : "rgba(16, 185, 129, 0.14)",
-                            color: tx.type === "earn" ? "#059669" : "#818cf8"
+                            background: tx.type === "earn" ? "rgba(6, 182, 212, 0.14)" : "rgba(6, 182, 212, 0.14)",
+                            color: tx.type === "earn" ? "#0284c7" : "#a78bfa"
                           }}>
                             {(tx.type || "EARN").toUpperCase()}
                           </span>
                         </td>
                         <td className="mono" style={{ fontSize: "0.8rem" }}>{tx.customer?.email || tx.customerEmail || "Member"}</td>
                         <td className="mono">Rs. {Number(tx.amountSpent || tx.amount || 0).toLocaleString()}</td>
-                        <td className="mono" style={{ fontWeight: 800, color: tx.type === "earn" ? "#059669" : "#34d399" }}>
+                        <td className="mono" style={{ fontWeight: 800, color: tx.type === "earn" ? "#0284c7" : "#38bdf8" }}>
                           {tx.type === "earn" ? `+${tx.points}` : `-${tx.points}`} pts
                         </td>
                         <td style={{ color: "#64748b", fontSize: "0.8rem" }}>
@@ -1496,7 +1496,7 @@ export default function App() {
               <div className="bento">
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "0.9rem" }}>
                   <h3 style={{ fontSize: "1rem", fontWeight: 800 }}>Digital POS Receipt Preview</h3>
-                  <span style={{ fontSize: "0.74rem", color: "#059669", fontWeight: 700 }}>● SMTP Auto-Mail Ready</span>
+                  <span style={{ fontSize: "0.74rem", color: "#0284c7", fontWeight: 700 }}>● SMTP Auto-Mail Ready</span>
                 </div>
 
                 <div className="thermal-receipt">
@@ -1524,7 +1524,7 @@ export default function App() {
                     )}
                     <div style={{ display: "flex", justifyContent: "space-between", borderTop: "1px dashed #94a3b8", paddingTop: "0.55rem", marginTop: "0.3rem", fontSize: "0.92rem" }}>
                       <span>POINTS DELTA:</span>
-                      <strong style={{ color: "#059669" }}>
+                      <strong style={{ color: "#0284c7" }}>
                         {lastPosReceipt
                           ? (lastPosReceipt.type === "EARN" ? `+${lastPosReceipt.points} PTS` : `-${lastPosReceipt.points} PTS`)
                           : `+${Math.floor((posForm.amountSpent || 0) / 100)} PTS`}
@@ -1548,8 +1548,8 @@ export default function App() {
           {user.role === "customer" && (
             activeTab === "vouchers" ? (
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: "1.4rem", alignItems: "start" }}>
-                <div className="bento" style={{ background: "linear-gradient(135deg, #0f172a 0%, #111827 100%)", borderColor: "#94a3b8" }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "#059669", fontWeight: 800, fontSize: "0.82rem" }}>
+                <div className="bento" style={{ background: "linear-gradient(135deg, #11141d 0%, #141824 100%)", borderColor: "#94a3b8" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "#0284c7", fontWeight: 800, fontSize: "0.82rem" }}>
                     <Ticket size={16} /> INSTANT REWARD VOUCHER GENERATOR
                   </div>
                   <h2 style={{ fontSize: "1.25rem", fontWeight: 800, marginTop: "0.35rem" }}>Claim In-Store Rewards</h2>
@@ -1567,9 +1567,9 @@ export default function App() {
                   </button>
 
                   {generatedVoucher && (
-                    <div style={{ background: "#0b1722", border: "2px dashed #059669", borderRadius: "14px", padding: "1rem", marginTop: "1rem", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <div style={{ background: "#0b1722", border: "2px dashed #0284c7", borderRadius: "14px", padding: "1rem", marginTop: "1rem", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                       <div>
-                        <div style={{ fontSize: "0.72rem", color: "#34d399", fontWeight: 800 }}>ACTIVE VOUCHER CODE • SHOW AT POS</div>
+                        <div style={{ fontSize: "0.72rem", color: "#38bdf8", fontWeight: 800 }}>ACTIVE VOUCHER CODE • SHOW AT POS</div>
                         <div className="mono" style={{ fontSize: "1.35rem", fontWeight: 800, color: "#94a3b8", marginTop: "0.15rem" }}>{generatedVoucher}</div>
                       </div>
                       <button
@@ -1601,7 +1601,7 @@ export default function App() {
                             <div style={{ fontWeight: 800 }}>{acc.business?.businessName || "Partner Store"}</div>
                             <div style={{ fontSize: "0.76rem", color: "#64748b" }}>Tier: {acc.tier || currentTier}</div>
                           </div>
-                          <div style={{ fontWeight: 800, color: "#059669", fontSize: "1.1rem" }}>{acc.pointsBalance} pts</div>
+                          <div style={{ fontWeight: 800, color: "#0284c7", fontSize: "1.1rem" }}>{acc.pointsBalance} pts</div>
                         </div>
                       ))}
                     </div>
@@ -1636,7 +1636,7 @@ export default function App() {
                     <span>{customerPoints} / {nextTierTarget} PTS</span>
                   </div>
                   <div style={{ height: "7px", background: "rgba(255,255,255,0.14)", borderRadius: "999px", overflow: "hidden" }}>
-                    <div style={{ width: `${tierProgress}%`, height: "100%", background: "linear-gradient(90deg, #34d399, #34d399)" }} />
+                    <div style={{ width: `${tierProgress}%`, height: "100%", background: "linear-gradient(90deg, #38bdf8, #38bdf8)" }} />
                   </div>
                 </div>
 
@@ -1664,12 +1664,12 @@ export default function App() {
                 </div>
 
                 {generatedVoucher && (
-                  <div style={{ background: "rgba(16, 185, 129, 0.14)", border: "1px dashed #059669", borderRadius: "12px", padding: "0.85rem", marginBottom: "1rem", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <div style={{ background: "rgba(6, 182, 212, 0.14)", border: "1px dashed #0284c7", borderRadius: "12px", padding: "0.85rem", marginBottom: "1rem", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                     <div>
-                      <div style={{ fontSize: "0.72rem", color: "#34d399", fontWeight: 700 }}>SHOW AT CASHIER COUNTER</div>
+                      <div style={{ fontSize: "0.72rem", color: "#38bdf8", fontWeight: 700 }}>SHOW AT CASHIER COUNTER</div>
                       <div className="mono" style={{ fontSize: "1.15rem", fontWeight: 800, color: "#94a3b8" }}>{generatedVoucher}</div>
                     </div>
-                    <Copy size={16} style={{ cursor: "pointer", color: "#059669" }} onClick={() => { navigator.clipboard.writeText(generatedVoucher); setMessage("Voucher code copied!"); }} />
+                    <Copy size={16} style={{ cursor: "pointer", color: "#0284c7" }} onClick={() => { navigator.clipboard.writeText(generatedVoucher); setMessage("Voucher code copied!"); }} />
                   </div>
                 )}
 
@@ -1683,7 +1683,7 @@ export default function App() {
                           <div style={{ fontWeight: 800 }}>{acc.business?.businessName || "Partner Store"}</div>
                           <div style={{ fontSize: "0.76rem", color: "#64748b" }}>Member Tier: {acc.tier || currentTier}</div>
                         </div>
-                        <div style={{ fontWeight: 800, color: "#059669", fontSize: "1.1rem" }}>{acc.pointsBalance} pts</div>
+                        <div style={{ fontWeight: 800, color: "#0284c7", fontSize: "1.1rem" }}>{acc.pointsBalance} pts</div>
                       </div>
                     ))}
                   </div>
@@ -1699,10 +1699,10 @@ export default function App() {
               activeTab === "audit" ? (
 
               <div style={{ display: "grid", gap: "1.25rem" }}>
-                <div className="bento" style={{ background: "#070b14", color: "#ffffff", borderColor: "#1e293b" }}>
+                <div className="bento" style={{ background: "#06070a", color: "#ffffff", borderColor: "#1e2433" }}>
                   <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "0.75rem" }}>
                     <div>
-                      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "#34d399", fontWeight: 800, fontSize: "0.85rem" }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "#38bdf8", fontWeight: 800, fontSize: "0.85rem" }}>
                         <Activity size={16} /> LIVE SECURITY & FRAUD AUDIT MONITOR
                       </div>
                       <p style={{ color: "#94a3b8", fontSize: "0.82rem", marginTop: "0.25rem" }}>
@@ -1718,12 +1718,12 @@ export default function App() {
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: "1rem" }}>
                   <div className="kpi-glass">
                     <div style={{ color: "#64748b", fontSize: "0.8rem" }}>Tenant Isolation</div>
-                    <div style={{ fontSize: "1.45rem", fontWeight: 800, color: "#059669", marginTop: "0.2rem" }}>ENFORCED</div>
+                    <div style={{ fontSize: "1.45rem", fontWeight: 800, color: "#0284c7", marginTop: "0.2rem" }}>ENFORCED</div>
                     <div style={{ fontSize: "0.74rem", color: "#64748b", marginTop: "0.2rem" }}>Strict businessId scoping</div>
                   </div>
                   <div className="kpi-glass">
                     <div style={{ color: "#64748b", fontSize: "0.8rem" }}>Unverified / Pending Accounts</div>
-                    <div style={{ fontSize: "1.45rem", fontWeight: 800, color: (platformUsers || []).filter(u => !u.isVerified).length > 0 ? "#d97706" : "#059669", marginTop: "0.2rem" }}>
+                    <div style={{ fontSize: "1.45rem", fontWeight: 800, color: (platformUsers || []).filter(u => !u.isVerified).length > 0 ? "#d97706" : "#0284c7", marginTop: "0.2rem" }}>
                       {(platformUsers || []).filter(u => !u.isVerified).length}
                     </div>
                     <div style={{ fontSize: "0.74rem", color: "#64748b", marginTop: "0.2rem" }}>Awaiting Gmail OTP check</div>
@@ -1737,7 +1737,7 @@ export default function App() {
                   </div>
                   <div className="kpi-glass">
                     <div style={{ color: "#64748b", fontSize: "0.8rem" }}>Suspended Tenants</div>
-                    <div style={{ fontSize: "1.45rem", fontWeight: 800, color: (adminOverview?.businesses || []).filter(b => !b.isActive).length > 0 ? "#34d399" : "#059669", marginTop: "0.2rem" }}>
+                    <div style={{ fontSize: "1.45rem", fontWeight: 800, color: (adminOverview?.businesses || []).filter(b => !b.isActive).length > 0 ? "#38bdf8" : "#0284c7", marginTop: "0.2rem" }}>
                       {(adminOverview?.businesses || []).filter(b => !b.isActive).length}
                     </div>
                     <div style={{ fontSize: "0.74rem", color: "#64748b", marginTop: "0.2rem" }}>Zero fraud flags detected</div>
@@ -1765,8 +1765,8 @@ export default function App() {
                             <td>
                               <span style={{
                                 padding: "0.22rem 0.6rem", borderRadius: "999px", fontSize: "0.72rem", fontWeight: 800,
-                                background: isPending ? "#94a3b8" : isHighPriv ? "rgba(16, 185, 129, 0.14)" : "rgba(16, 185, 129, 0.14)",
-                                color: isPending ? "#b45309" : isHighPriv ? "#818cf8" : "#059669"
+                                background: isPending ? "#94a3b8" : isHighPriv ? "rgba(6, 182, 212, 0.14)" : "rgba(6, 182, 212, 0.14)",
+                                color: isPending ? "#b45309" : isHighPriv ? "#a78bfa" : "#0284c7"
                               }}>
                                 {isPending ? "WARN" : isHighPriv ? "PRIVILEGED" : "CLEAR"}
                               </span>
@@ -1787,8 +1787,8 @@ export default function App() {
                           <td>
                             <span style={{
                               padding: "0.22rem 0.6rem", borderRadius: "999px", fontSize: "0.72rem", fontWeight: 800,
-                              background: b.isActive ? "rgba(16, 185, 129, 0.14)" : "#fee2e2",
-                              color: b.isActive ? "#059669" : "#34d399"
+                              background: b.isActive ? "rgba(6, 182, 212, 0.14)" : "#fee2e2",
+                              color: b.isActive ? "#0284c7" : "#38bdf8"
                             }}>
                               {b.isActive ? "ACTIVE" : "LOCKED"}
                             </span>
@@ -1834,8 +1834,8 @@ export default function App() {
                             <td>
                               <span style={{
                                 padding: "0.2rem 0.6rem", borderRadius: "999px", fontSize: "0.72rem", fontWeight: 800,
-                                background: isFlagged ? "#fee2e2" : "rgba(16, 185, 129, 0.14)",
-                                color: isFlagged ? "#34d399" : "#059669"
+                                background: isFlagged ? "#fee2e2" : "rgba(6, 182, 212, 0.14)",
+                                color: isFlagged ? "#38bdf8" : "#0284c7"
                               }}>
                                 {isFlagged ? "FLAGGED (≥500)" : "NORMAL"}
                               </span>
@@ -1853,18 +1853,18 @@ export default function App() {
               </div>
               ) : (
 <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
-              <div className="bento" style={{ padding: "0.95rem 1.25rem", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "0.75rem", background: "#070b14", color: "#ffffff" }}>
-                <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.82rem", fontWeight: 700, color: "#34d399" }}>
+              <div className="bento" style={{ padding: "0.95rem 1.25rem", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "0.75rem", background: "#06070a", color: "#ffffff" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.82rem", fontWeight: 700, color: "#38bdf8" }}>
                   <Activity size={16} /> INFRASTRUCTURE HEALTH
                 </div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "0.65rem", fontSize: "0.76rem" }}>
-                  <span style={{ background: "#111827", border: "1px solid #1f2937", padding: "0.3rem 0.7rem", borderRadius: "999px" }}>
-                    ● MongoDB: <strong style={{ color: "#34d399" }}>{adminOverview?.systemHealth?.mongodb || "Connected"}</strong>
+                  <span style={{ background: "#141824", border: "1px solid #1f2937", padding: "0.3rem 0.7rem", borderRadius: "999px" }}>
+                    ● MongoDB: <strong style={{ color: "#38bdf8" }}>{adminOverview?.systemHealth?.mongodb || "Connected"}</strong>
                   </span>
-                  <span style={{ background: "#111827", border: "1px solid #1f2937", padding: "0.3rem 0.7rem", borderRadius: "999px" }}>
-                    ● Gmail OTP & E-Receipts: <strong style={{ color: "#34d399" }}>{adminOverview?.systemHealth?.gmailOtp || "Active"}</strong>
+                  <span style={{ background: "#141824", border: "1px solid #1f2937", padding: "0.3rem 0.7rem", borderRadius: "999px" }}>
+                    ● Gmail OTP & E-Receipts: <strong style={{ color: "#38bdf8" }}>{adminOverview?.systemHealth?.gmailOtp || "Active"}</strong>
                   </span>
-                  <span style={{ background: "#111827", border: "1px solid #1f2937", padding: "0.3rem 0.7rem", borderRadius: "999px" }}>
+                  <span style={{ background: "#141824", border: "1px solid #1f2937", padding: "0.3rem 0.7rem", borderRadius: "999px" }}>
                     ● Polar Billing: <strong style={{ color: "#94a3b8" }}>{adminOverview?.systemHealth?.polarBilling || "Sandbox"}</strong>
                   </span>
                 </div>
@@ -1873,8 +1873,8 @@ export default function App() {
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: "1rem" }}>
                 <div className="kpi-glass"><div style={{ color: "#64748b", fontSize: "0.8rem" }}>Total Tenants</div><div style={{ fontSize: "1.85rem", fontWeight: 800 }}>{adminOverview?.totalBusinesses ?? 0}</div></div>
                 <div className="kpi-glass"><div style={{ color: "#64748b", fontSize: "0.8rem" }}>Platform Users</div><div style={{ fontSize: "1.85rem", fontWeight: 800 }}>{adminOverview?.totalUsers ?? 0}</div></div>
-                <div className="kpi-glass"><div style={{ color: "#64748b", fontSize: "0.8rem" }}>Pro Subscriptions</div><div style={{ fontSize: "1.85rem", fontWeight: 800, color: "#059669" }}>{adminOverview?.proBusinesses ?? 0}</div></div>
-                <div className="kpi-glass"><div style={{ color: "#64748b", fontSize: "0.8rem" }}>Super Admins</div><div style={{ fontSize: "1.85rem", fontWeight: 800, color: "#818cf8" }}>{(platformUsers || []).filter((u) => u.role === "admin").length}</div></div>
+                <div className="kpi-glass"><div style={{ color: "#64748b", fontSize: "0.8rem" }}>Pro Subscriptions</div><div style={{ fontSize: "1.85rem", fontWeight: 800, color: "#0284c7" }}>{adminOverview?.proBusinesses ?? 0}</div></div>
+                <div className="kpi-glass"><div style={{ color: "#64748b", fontSize: "0.8rem" }}>Super Admins</div><div style={{ fontSize: "1.85rem", fontWeight: 800, color: "#a78bfa" }}>{(platformUsers || []).filter((u) => u.role === "admin").length}</div></div>
               </div>
 
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(360px, 1fr))", gap: "1.25rem" }}>
@@ -1967,8 +1967,8 @@ export default function App() {
                         <td>
                           <span style={{
                             padding: "0.22rem 0.65rem", borderRadius: "999px", fontSize: "0.74rem", fontWeight: 700, textTransform: "uppercase",
-                            background: u.role === "admin" ? "rgba(16, 185, 129, 0.14)" : "#f1f5f9",
-                            color: u.role === "admin" ? "#818cf8" : "#475569"
+                            background: u.role === "admin" ? "rgba(6, 182, 212, 0.14)" : "#f1f5f9",
+                            color: u.role === "admin" ? "#a78bfa" : "#475569"
                           }}>
                             {u.role}
                           </span>
@@ -2020,8 +2020,8 @@ export default function App() {
                         <td>
                           <span style={{
                             padding: "0.2rem 0.6rem", borderRadius: "999px", fontSize: "0.74rem", fontWeight: 800, textTransform: "uppercase",
-                            background: b.plan === "pro" ? "rgba(16, 185, 129, 0.14)" : "#f1f5f9",
-                            color: b.plan === "pro" ? "#059669" : "#64748b"
+                            background: b.plan === "pro" ? "rgba(6, 182, 212, 0.14)" : "#f1f5f9",
+                            color: b.plan === "pro" ? "#0284c7" : "#64748b"
                           }}>
                             {b.plan}
                           </span>
@@ -2092,8 +2092,8 @@ export default function App() {
         </main>
       </div>
 
-      {error && <div className="toast-box" style={{ background: "rgba(239, 68, 68, 0.14)", color: "#34d399", border: "1px solid #fecaca" }}><AlertCircle size={17} /> {error}</div>}
-      {message && <div className="toast-box" style={{ background: "rgba(16, 185, 129, 0.14)", color: "#94a3b8", border: "1px solid #94a3b8" }}><CheckCircle2 size={17} /> {message}</div>}
+      {error && <div className="toast-box" style={{ background: "rgba(239, 68, 68, 0.14)", color: "#38bdf8", border: "1px solid #fecaca" }}><AlertCircle size={17} /> {error}</div>}
+      {message && <div className="toast-box" style={{ background: "rgba(6, 182, 212, 0.14)", color: "#94a3b8", border: "1px solid #94a3b8" }}><CheckCircle2 size={17} /> {message}</div>}
     </div>
   );
 }
