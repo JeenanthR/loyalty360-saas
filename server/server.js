@@ -14,6 +14,15 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    res.status(500).json({ message: "Database connection failed", error: err.message });
+  }
+});
+
 app.get("/", (req, res) => {
   res.json({ success: true, message: "Welcome to Loyalty360 API" });
 });
@@ -49,11 +58,12 @@ app.use("/api/integrations", integrationRoutes);
 
 const PORT = process.env.PORT || 5000;
 
-const startServer = async () => {
-  await connectDB();
-  app.listen(PORT, () => {
-    console.log(`Loyalty360 server running on port ${PORT}`);
+if (!process.env.VERCEL) {
+  connectDB().then(() => {
+    app.listen(PORT, () => {
+      console.log(`Loyalty360 server running on port ${PORT}`);
+    });
   });
-};
+}
 
-startServer();
+export default app;
