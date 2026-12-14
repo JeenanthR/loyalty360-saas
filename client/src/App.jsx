@@ -756,8 +756,89 @@ export default function App() {
               <span style={{ color: "#fbbf24", fontStyle: "italic" }}>remembered.</span>
             </h1>
 
-            <div style={{ marginTop: "2rem" }}>
-              <GuillocheCardPreview storeName="Sample Flagship Café" points="1,250" holder="A. CUSTOMER" />
+            {/* Live Multi-Tenant Activity Stream + Role Matrix (No Card) */}
+            <div style={{ marginTop: "1.85rem", display: "flex", flexDirection: "column", gap: "0.75rem", maxWidth: "460px" }}>
+              <div style={{
+                background: "rgba(10, 14, 23, 0.92)",
+                border: "1px solid rgba(148, 163, 184, 0.16)",
+                borderRadius: "16px",
+                padding: "1rem 1.15rem",
+                boxShadow: "0 20px 45px -12px rgba(0, 0, 0, 0.65)"
+              }}>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "0.75rem" }}>
+                  <span className="mono" style={{ fontSize: "0.66rem", color: "#fbbf24", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase" }}>
+                    ● LIVE LEDGER TELEMETRY
+                  </span>
+                  <span className="mono" style={{ fontSize: "0.64rem", color: "#38bdf8" }}>
+                    MONGODB ATLAS SYNCED
+                  </span>
+                </div>
+
+                <div style={{ display: "flex", flexDirection: "column", gap: "0.55rem" }}>
+                  {[
+                    { badge: "POS TILL", color: "#fbbf24", title: "Bill Rs. 4,500 • Instant Point Accrual", meta: "+45 PTS credited & HTML E-Receipt sent" },
+                    { badge: "VIP CLAIM", color: "#38bdf8", title: "Reward Redeemed • Atomic Balance Lock", meta: "Zero double-spend verification passed" },
+                    { badge: "POLAR PRO", color: "#a78bfa", title: "Merchant SaaS Tier • Webhook Verified", meta: "Unlimited rewards & multi-cashier active" }
+                  ].map((row, idx) => (
+                    <div key={idx} style={{
+                      background: "#07090f",
+                      border: "1px solid rgba(148, 163, 184, 0.11)",
+                      borderRadius: "11px",
+                      padding: "0.62rem 0.8rem",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      gap: "0.6rem"
+                    }}>
+                      <div>
+                        <div style={{ fontSize: "0.79rem", fontWeight: 700, color: "#f8fafc" }}>{row.title}</div>
+                        <div style={{ fontSize: "0.7rem", color: "#94a3b8", marginTop: "0.1rem" }}>{row.meta}</div>
+                      </div>
+                      <span className="mono" style={{
+                        fontSize: "0.6rem", fontWeight: 800, color: row.color,
+                        background: `${row.color}18`, border: `1px solid ${row.color}44`,
+                        padding: "0.22rem 0.5rem", borderRadius: "7px", flexShrink: 0
+                      }}>
+                        {row.badge}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* 4-Portal Interactive Role Pills */}
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.55rem" }}>
+                {[
+                  { role: "business", label: "Business Owner", desc: "Store analytics & Polar Pro", accent: "#fbbf24" },
+                  { role: "cashier", label: "Cashier POS", desc: "Till billing & redemptions", accent: "#38bdf8" },
+                  { role: "customer", label: "VIP Customer", desc: "QR pass & tier rewards", accent: "#34d399" },
+                  { role: "admin", label: "Super Admin", desc: "Global tenants & audit feed", accent: "#a78bfa" }
+                ].map((p) => (
+                  <button
+                    key={p.role}
+                    type="button"
+                    onClick={() => {
+                      if (p.role !== "admin") {
+                        setIsRegister(true);
+                        setFormData({ ...formData, role: p.role });
+                      } else {
+                        setIsRegister(false);
+                      }
+                    }}
+                    style={{
+                      textAlign: "left",
+                      background: "rgba(13, 17, 26, 0.88)",
+                      border: "1px solid rgba(148, 163, 184, 0.14)",
+                      borderRadius: "12px",
+                      padding: "0.65rem 0.8rem",
+                      cursor: "pointer"
+                    }}
+                  >
+                    <div style={{ fontSize: "0.78rem", fontWeight: 700, color: p.accent }}>{p.label}</div>
+                    <div style={{ fontSize: "0.69rem", color: "#94a3b8", marginTop: "0.1rem" }}>{p.desc}</div>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
