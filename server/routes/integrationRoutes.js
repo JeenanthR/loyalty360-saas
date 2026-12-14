@@ -10,7 +10,14 @@ const router = express.Router();
 router.post("/polar/checkout", async (req, res) => {
   try {
     const { businessId, successUrl } = req.body;
-    const business = await Business.findById(businessId);
+    const lookupId = businessId || req.body?.ownerId || req.user?._id || req.user?.id;
+    let business = null;
+    if (lookupId && String(lookupId).match(/^[0-9a-fA-F]{24}$/)) {
+      business = await Business.findById(lookupId) || await Business.findOne({ ownerId: lookupId });
+    }
+    if (!business && req.user) {
+      business = await Business.findOne({ ownerId: req.user._id || req.user.id }) || await Business.findById(req.user.businessId);
+    }
     if (!business) return res.status(404).json({ success: false, message: "Business not found" });
 
     if (process.env.POLAR_ACCESS_TOKEN && process.env.POLAR_PRODUCT_ID) {
@@ -59,7 +66,14 @@ router.post("/polar/checkout", async (req, res) => {
 router.post("/polar/confirm", async (req, res) => {
   try {
     const { businessId } = req.body;
-    const business = await Business.findById(businessId);
+    const lookupId = businessId || req.body?.ownerId || req.user?._id || req.user?.id;
+    let business = null;
+    if (lookupId && String(lookupId).match(/^[0-9a-fA-F]{24}$/)) {
+      business = await Business.findById(lookupId) || await Business.findOne({ ownerId: lookupId });
+    }
+    if (!business && req.user) {
+      business = await Business.findOne({ ownerId: req.user._id || req.user.id }) || await Business.findById(req.user.businessId);
+    }
     if (!business) return res.status(404).json({ success: false, message: "Business not found" });
 
     business.plan = "pro";

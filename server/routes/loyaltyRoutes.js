@@ -55,7 +55,14 @@ router.post("/earn", async (req, res) => {
   try {
     const { customerId, businessId, amountSpent, note } = req.body;
 
-    const business = await Business.findById(businessId);
+    const lookupId = businessId || req.body?.ownerId || req.user?._id || req.user?.id;
+    let business = null;
+    if (lookupId && String(lookupId).match(/^[0-9a-fA-F]{24}$/)) {
+      business = await Business.findById(lookupId) || await Business.findOne({ ownerId: lookupId });
+    }
+    if (!business && req.user) {
+      business = await Business.findOne({ ownerId: req.user._id || req.user.id }) || await Business.findById(req.user.businessId);
+    }
     if (!business || !business.isActive) {
       return res.status(404).json({ success: false, message: "Business not found or inactive" });
     }
