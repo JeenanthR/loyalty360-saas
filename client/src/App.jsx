@@ -30,6 +30,8 @@ export default function App() {
   const [business, setBusiness] = useState(() => JSON.parse(localStorage.getItem("loyalty360_business") || "null"));
   const [isRegister, setIsRegister] = useState(false);
   const [authView, setAuthView] = useState("landing");
+  const [demoBill, setDemoBill] = useState(4500);
+  const [demoStoreIdx, setDemoStoreIdx] = useState(0);
   const [pendingOtpEmail, setPendingOtpEmail] = useState("");
   const [otpInput, setOtpInput] = useState("");
   const [authLoading, setAuthLoading] = useState(false);
@@ -530,34 +532,171 @@ export default function App() {
               </div>
             </div>
 
-            <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center" }}>
-              <GuillocheCardPreview storeName="Your Flagship Shop" points="1,250" holder="VIP WALLET PASS" />
-
+                        {/* Right Interactive Live Loyalty Ecosystem Stage */}
+            <div style={{ position: "relative", display: "flex", flexDirection: "column", gap: "1rem", maxWidth: "450px", width: "100%", justifySelf: "center" }}>
+              {/* 1. Interactive POS Till Simulator Bar */}
               <div style={{
-                width: "100%", maxWidth: "365px",
-                background: "rgba(15, 20, 32, 0.96)",
-                border: "1px solid rgba(251, 191, 36, 0.3)",
-                borderRadius: "16px",
-                padding: "1.1rem 1.35rem",
-                marginTop: "-1.35rem",
-                marginLeft: "2.2rem",
-                boxShadow: "0 24px 48px rgba(0, 0, 0, 0.65)",
-                display: "flex", alignItems: "center", justifyContent: "space-between",
-                position: "relative", zIndex: 3
+                background: "rgba(15, 20, 32, 0.92)",
+                backdropFilter: "blur(16px)",
+                border: "1px solid rgba(251, 191, 36, 0.32)",
+                borderRadius: "18px",
+                padding: "1rem 1.2rem",
+                boxShadow: "0 20px 45px rgba(0, 0, 0, 0.55)"
               }}>
-                <div style={{ display: "flex", alignItems: "center", gap: "0.85rem" }}>
-                  <div style={{ width: 38, height: 38, borderRadius: "11px", background: "rgba(245, 158, 11, 0.14)", border: "1px solid rgba(251, 191, 36, 0.32)", display: "grid", placeItems: "center", color: "#fbbf24" }}>
-                    <Gift size={18} />
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "0.65rem" }}>
+                  <span className="mono" style={{ fontSize: "0.68rem", color: "#fbbf24", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", display: "flex", alignItems: "center", gap: "0.4rem" }}>
+                    <Zap size={13} /> Interactive POS Till Preview
+                  </span>
+                  <span className="mono" style={{ fontSize: "0.68rem", color: "#38bdf8", fontWeight: 700 }}>
+                    1 PT / Rs. 100
+                  </span>
+                </div>
+
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "0.45rem" }}>
+                  {[1500, 4500, 12000, 25000].map((amt) => {
+                    const active = demoBill === amt;
+                    return (
+                      <button
+                        key={amt}
+                        type="button"
+                        onClick={() => setDemoBill(amt)}
+                        className="mono"
+                        style={{
+                          padding: "0.48rem 0.35rem",
+                          borderRadius: "10px",
+                          fontSize: "0.73rem",
+                          fontWeight: 700,
+                          cursor: "pointer",
+                          border: active ? "1px solid #fbbf24" : "1px solid rgba(148,163,184,0.18)",
+                          background: active ? "linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%)" : "#0a0e17",
+                          color: active ? "#090a0f" : "#cbd5e1",
+                          transition: "all 0.16s ease"
+                        }}
+                      >
+                        Rs.{(amt / 1000).toFixed(amt % 1000 === 0 ? 0 : 1)}k
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 2. Dynamic 3D VIP Wallet Pass (Reacts Live to Bill & Store) */}
+              {(() => {
+                const livePts = 1200 + Math.floor(demoBill / 100);
+                const liveTier = livePts >= 1450 ? "PLATINUM ELITE" : livePts >= 1320 ? "GOLD VIP" : "SILVER MEMBER";
+                const tierPct = Math.min(100, Math.round(((livePts - 1200) / 250) * 100));
+                const activeStoreName = availableStores[demoStoreIdx]?.businessName || "PizzaHut Flagship";
+                return (
+                  <div className="vip-card-3d" style={{ padding: "1.75rem" }}>
+                    <svg viewBox="0 0 200 200" style={{ position: "absolute", right: "-26px", top: "-22px", width: "180px", height: "180px", opacity: 0.24, pointerEvents: "none" }}>
+                      <circle cx="100" cy="100" r="82" stroke="#fcd34d" strokeWidth="1" fill="none" strokeDasharray="4 4" />
+                      <circle cx="100" cy="100" r="64" stroke="#fde68a" strokeWidth="1.2" fill="none" />
+                      <circle cx="100" cy="100" r="46" stroke="#fbbf24" strokeWidth="1" fill="none" strokeDasharray="2 3" />
+                      <circle cx="100" cy="100" r="26" stroke="#ffffff" strokeWidth="1.4" fill="none" />
+                    </svg>
+
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.5rem" }}>
+                      <div>
+                        <div style={{ fontSize: "0.64rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#fde68a", fontWeight: 700 }}>
+                          Live Multi-Tenant Pass
+                        </div>
+                        <div className="font-editorial" style={{ fontSize: "1.65rem", color: "#ffffff", marginTop: "0.1rem" }}>
+                          {activeStoreName}
+                        </div>
+                      </div>
+                      <span className="mono" style={{
+                        padding: "0.3rem 0.65rem", borderRadius: "999px", fontSize: "0.65rem", fontWeight: 800,
+                        background: "rgba(251, 191, 36, 0.18)", border: "1px solid rgba(251, 191, 36, 0.45)", color: "#fbbf24"
+                      }}>
+                        ★ {liveTier}
+                      </span>
+                    </div>
+
+                    <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginTop: "1.45rem" }}>
+                      <div>
+                        <div style={{ fontSize: "0.64rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "#fcd34d", fontWeight: 700 }}>
+                          Wallet Balance
+                        </div>
+                        <div style={{ display: "flex", alignItems: "baseline", gap: "0.5rem", marginTop: "0.15rem" }}>
+                          <span className="font-editorial" style={{ fontSize: "3.1rem", lineHeight: 1, color: "#ffffff" }}>
+                            {livePts.toLocaleString()}
+                          </span>
+                          <span className="mono" style={{ fontSize: "0.78rem", color: "#fbbf24", fontWeight: 800 }}>
+                            +{Math.floor(demoBill / 100)} PTS
+                          </span>
+                        </div>
+                      </div>
+
+                      <div style={{
+                        width: 46, height: 46, borderRadius: "12px", background: "rgba(255,255,255,0.08)",
+                        border: "1px solid rgba(251,191,36,0.35)", display: "grid", placeItems: "center", color: "#fbbf24"
+                      }}>
+                        <QrCode size={24} />
+                      </div>
+                    </div>
+
+                    {/* Tier Progress Bar */}
+                    <div style={{ marginTop: "1.2rem" }}>
+                      <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.68rem", color: "#cbd5e1", marginBottom: "0.35rem" }}>
+                        <span>Tier Velocity</span>
+                        <span className="mono" style={{ color: "#fbbf24", fontWeight: 700 }}>{tierPct}% to Platinum</span>
+                      </div>
+                      <div style={{ height: 6, borderRadius: "999px", background: "rgba(255,255,255,0.12)", overflow: "hidden" }}>
+                        <div style={{ width: `${tierPct}%`, height: "100%", background: "linear-gradient(90deg, #fbbf24, #38bdf8)", transition: "width 0.35s ease" }} />
+                      </div>
+                    </div>
+
+                    {availableStores.length > 1 && (
+                      <div style={{ display: "flex", gap: "0.4rem", marginTop: "1rem", paddingTop: "0.8rem", borderTop: "1px solid rgba(255,255,255,0.12)", flexWrap: "wrap" }}>
+                        {availableStores.slice(0, 3).map((st, idx) => (
+                          <button
+                            key={st._id}
+                            type="button"
+                            onClick={() => setDemoStoreIdx(idx)}
+                            style={{
+                              padding: "0.24rem 0.6rem", borderRadius: "999px", fontSize: "0.68rem", fontWeight: 700, cursor: "pointer",
+                              border: demoStoreIdx === idx ? "1px solid #fbbf24" : "1px solid rgba(255,255,255,0.16)",
+                              background: demoStoreIdx === idx ? "rgba(251,191,36,0.2)" : "transparent",
+                              color: demoStoreIdx === idx ? "#fbbf24" : "#cbd5e1"
+                            }}
+                          >
+                            {st.businessName}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
+
+              {/* 3. Live Automated E-Receipt & Reward Pulse Strip */}
+              <div style={{
+                background: "rgba(13, 17, 26, 0.94)",
+                border: "1px solid rgba(56, 189, 248, 0.28)",
+                borderRadius: "15px",
+                padding: "0.9rem 1.15rem",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: "0.75rem",
+                boxShadow: "0 16px 36px rgba(0, 0, 0, 0.5)"
+              }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+                  <div style={{ width: 34, height: 34, borderRadius: "10px", background: "rgba(56, 189, 248, 0.14)", border: "1px solid rgba(56, 189, 248, 0.35)", display: "grid", placeItems: "center", color: "#38bdf8", flexShrink: 0 }}>
+                    <Mail size={16} />
                   </div>
                   <div>
-                    <div className="font-editorial" style={{ fontSize: "1.25rem", color: "#ffffff" }}>Free artisan coffee</div>
-                    <div style={{ fontSize: "0.76rem", color: "#8fa3b8" }}>Instant catalog reward</div>
+                    <div style={{ fontSize: "0.82rem", fontWeight: 700, color: "#f8fafc" }}>
+                      Gmail E-Receipt • Rs. {demoBill.toLocaleString()} Bill
+                    </div>
+                    <div style={{ fontSize: "0.72rem", color: "#94a3b8" }}>
+                      Instant QR invoice + reward unlock synced
+                    </div>
                   </div>
                 </div>
-                <div style={{ textAlign: "right" }}>
-                  <div className="font-editorial" style={{ fontSize: "1.55rem", color: "#fbbf24", lineHeight: 1 }}>300</div>
-                  <div className="mono" style={{ fontSize: "0.64rem", color: "#fcd34d", letterSpacing: "0.08em" }}>POINTS</div>
-                </div>
+                <span className="mono" style={{ fontSize: "0.7rem", fontWeight: 800, color: "#38bdf8", background: "rgba(56, 189, 248, 0.12)", padding: "0.28rem 0.6rem", borderRadius: "8px", flexShrink: 0 }}>
+                  LIVE SYNC
+                </span>
               </div>
             </div>
           </main>
