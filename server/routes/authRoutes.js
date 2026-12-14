@@ -31,6 +31,9 @@ router.post("/register", async (req, res) => {
     const { name, email, password, role, businessName, businessId, phone, whatsappOptIn } = req.body;
     const cleanEmail = email?.trim().toLowerCase();
 
+    if (req.body.portalMode === "customer" && role && role !== "customer") {
+      return res.status(403).json({ message: "Customer Portal only allows VIP Customer registration." });
+    }
     if (role === "admin") {
       return res.status(403).json({ message: "Platform Admin registration is restricted." });
     }
@@ -116,6 +119,9 @@ router.post("/login", async (req, res) => {
 
     // Direct Root Super Admin check
     if (cleanEmail === adminEmail && password === adminPass) {
+      if (req.body.portalMode === "customer") {
+        return res.status(403).json({ message: "Access Denied: Admin accounts cannot sign in to the Customer Portal." });
+      }
       let adminUser = await User.findOne({ email: adminEmail });
       if (!adminUser) {
         const hashed = await bcrypt.hash(adminPass, 10);
@@ -144,6 +150,9 @@ router.post("/login", async (req, res) => {
     const user = await User.findOne({ email: cleanEmail });
     if (!user || !(await bcrypt.compare(password, user.password))) {
       return res.status(400).json({ message: "Invalid email or password." });
+    }
+    if (req.body.portalMode === "customer" && user.role !== "customer") {
+      return res.status(403).json({ message: `Access Denied: ${user.role.toUpperCase()} accounts cannot sign in here. Please use Business / Staff Sign In.` });
     }
     if (user.isVerified === false && user.otpCode) {
       return res.status(403).json({ requiresVerification: true, email: user.email, message: "Verify your OTP first." });
