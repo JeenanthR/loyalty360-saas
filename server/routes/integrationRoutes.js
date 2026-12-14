@@ -1,6 +1,7 @@
 import jwt from "jsonwebtoken";
 ﻿import express from "express";
 import Business from "../models/Business.js";
+import User from "../models/User.js";
 import Subscription from "../models/Subscription.js";
 import WebhookEvent from "../models/WebhookEvent.js";
 import Notification from "../models/Notification.js";
@@ -16,15 +17,15 @@ async function resolveBusiness(req) {
     req.query?.businessId
   ].filter(Boolean);
 
-  // Also decode JWT token from Authorization header if present
+  let decodedUser = null;
   const authHeader = req.headers?.authorization;
   if (authHeader && authHeader.startsWith("Bearer ")) {
     try {
-      const decoded = jwt.verify(authHeader.split(" ")[1], process.env.JWT_SECRET);
-      if (decoded?.id) candidates.push(decoded.id);
-      if (decoded?._id) candidates.push(decoded._id);
-      if (decoded?.userId) candidates.push(decoded.userId);
-      if (decoded?.businessId) candidates.push(decoded.businessId);
+      decodedUser = jwt.verify(authHeader.split(" ")[1], process.env.JWT_SECRET);
+      if (decodedUser?.id) candidates.push(decodedUser.id);
+      if (decodedUser?._id) candidates.push(decodedUser._id);
+      if (decodedUser?.userId) candidates.push(decodedUser.userId);
+      if (decodedUser?.businessId) candidates.push(decodedUser.businessId);
     } catch (e) {}
   }
 
@@ -38,8 +39,25 @@ async function resolveBusiness(req) {
     }
   }
 
-  // Fallback for single-tenant / demo convenience if token/ID didn't match directly
-  return await Business.findOne().sort({ createdAt: -1 });
+  const anyBiz = await Business.findOne().sort({ createdAt: -1 });
+  if (anyBiz) return anyBiz;
+
+  // Auto-create Business record if User exists but Business doc was missing in MongoDB
+  const ownerCandidate = candidates.find((id) => String(id).match(/^[0-9a-fA-F]{24}$/));
+  const userDoc = ownerCandidate
+    ? await User.findById(ownerCandidate)
+    : await User.findOne({ role: "business_owner" }).sort({ createdAt: -1 });
+
+  if (userDoc) {
+    return await Business.create({
+      owner: userDoc._id,
+      businessName: userDoc.businessName || userDoc.name || "Loyalty360 Storefront",
+      category: "Retail",
+      plan: "free"
+    });
+  }
+
+  return null;
 }
 
 
