@@ -65,7 +65,7 @@ router.post("/polar/checkout", async (req, res) => {
 // 2. POLAR SANDBOX: Confirm Checkout Return & Activate Pro Plan
 router.post("/polar/confirm", async (req, res) => {
   try {
-    const { businessId: business._id } = req.body;
+    const { businessId } = req.body;
     const lookupId = businessId || req.body?.ownerId || req.user?._id || req.user?.id;
     let business = null;
     if (lookupId && String(lookupId).match(/^[0-9a-fA-F]{24}$/)) {
