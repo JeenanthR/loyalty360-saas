@@ -511,7 +511,7 @@ export default function App() {
                 color: "#f8fafc"
               }}>
                 Replace the paper card with a{" "}
-                <span style={{ color: "#38bdf8", fontStyle: "italic" }}>ledger</span>{" "}
+                <span className="text-luxe-gradient" style={{ fontStyle: "italic", paddingRight: "0.08em" }}>ledger</span>{" "}
                 customers love.
               </h1>
 
