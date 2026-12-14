@@ -813,7 +813,6 @@ export default function App() {
               </div>
 
               {portalMode !== "customer" && (
-              {/* 4-Portal Interactive Role Pills */}
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.55rem" }}>
                 {[
                   { role: "business", label: "Business Owner", desc: "Store analytics & Polar Pro", accent: "#34d399" },
