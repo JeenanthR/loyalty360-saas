@@ -384,25 +384,25 @@ export default function App() {
     const ContourWaveBg = () => (
       <svg viewBox="0 0 1440 800" fill="none" xmlns="http://www.w3.org/2000/svg"
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: 0.34, pointerEvents: "none" }}>
-        <path d="M-100 180 C 260 90, 520 290, 880 190 C 1180 110, 1340 230, 1560 160" stroke="#10b981" strokeWidth="1.2" strokeOpacity="0.38" />
-        <path d="M-100 260 C 280 170, 540 370, 900 270 C 1200 190, 1360 310, 1560 240" stroke="#10b981" strokeWidth="1" strokeOpacity="0.28" />
-        <path d="M-100 350 C 240 260, 560 450, 920 350 C 1220 270, 1350 390, 1560 320" stroke="#34d399" strokeWidth="1" strokeOpacity="0.22" />
-        <path d="M-100 460 C 300 370, 580 560, 940 460 C 1240 380, 1370 500, 1560 430" stroke="#10b981" strokeWidth="1.2" strokeOpacity="0.3" />
-        <path d="M-100 580 C 260 490, 520 670, 880 570 C 1180 490, 1340 610, 1560 540" stroke="#059669" strokeWidth="1" strokeOpacity="0.25" />
+        <path d="M-100 180 C 260 90, 520 290, 880 190 C 1180 110, 1340 230, 1560 160" stroke="#f59e0b" strokeWidth="1.2" strokeOpacity="0.38" />
+        <path d="M-100 260 C 280 170, 540 370, 900 270 C 1200 190, 1360 310, 1560 240" stroke="#f59e0b" strokeWidth="1" strokeOpacity="0.28" />
+        <path d="M-100 350 C 240 260, 560 450, 920 350 C 1220 270, 1350 390, 1560 320" stroke="#fbbf24" strokeWidth="1" strokeOpacity="0.22" />
+        <path d="M-100 460 C 300 370, 580 560, 940 460 C 1240 380, 1370 500, 1560 430" stroke="#f59e0b" strokeWidth="1.2" strokeOpacity="0.3" />
+        <path d="M-100 580 C 260 490, 520 670, 880 570 C 1180 490, 1340 610, 1560 540" stroke="#38bdf8" strokeWidth="1" strokeOpacity="0.25" />
       </svg>
     );
 
     const GuillocheCardPreview = ({ storeName = "Your Flagship Shop", points = "1,250", holder = "A. VIP MEMBER" }) => (
       <div className="vip-card-3d" style={{ maxWidth: "410px", width: "100%", padding: "1.75rem" }}>
         <svg viewBox="0 0 200 200" style={{ position: "absolute", right: "-28px", top: "-24px", width: "185px", height: "185px", opacity: 0.24, pointerEvents: "none" }}>
-          <circle cx="100" cy="100" r="82" stroke="#6ee7b7" strokeWidth="1" fill="none" strokeDasharray="4 4" />
-          <circle cx="100" cy="100" r="64" stroke="#a7f3d0" strokeWidth="1.2" fill="none" />
-          <circle cx="100" cy="100" r="46" stroke="#34d399" strokeWidth="1" fill="none" strokeDasharray="2 3" />
+          <circle cx="100" cy="100" r="82" stroke="#fcd34d" strokeWidth="1" fill="none" strokeDasharray="4 4" />
+          <circle cx="100" cy="100" r="64" stroke="#fde68a" strokeWidth="1.2" fill="none" />
+          <circle cx="100" cy="100" r="46" stroke="#fbbf24" strokeWidth="1" fill="none" strokeDasharray="2 3" />
           <circle cx="100" cy="100" r="26" stroke="#ecfdf5" strokeWidth="1.4" fill="none" />
-          <circle cx="100" cy="100" r="6" fill="#6ee7b7" />
+          <circle cx="100" cy="100" r="6" fill="#fcd34d" />
         </svg>
 
-        <div style={{ fontSize: "0.66rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#a7f3d0", fontWeight: 700 }}>
+        <div style={{ fontSize: "0.66rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#fde68a", fontWeight: 700 }}>
           Loyalty Digital Card
         </div>
         <div className="font-editorial" style={{ fontSize: "1.6rem", color: "#ffffff", marginTop: "0.15rem" }}>
@@ -410,16 +410,16 @@ export default function App() {
         </div>
 
         <div style={{ marginTop: "1.75rem" }}>
-          <div style={{ fontSize: "0.65rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "#6ee7b7", fontWeight: 700 }}>
+          <div style={{ fontSize: "0.65rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "#fcd34d", fontWeight: 700 }}>
             Available Points
           </div>
           <div style={{ display: "flex", alignItems: "baseline", gap: "0.45rem", marginTop: "0.15rem" }}>
             <span className="font-editorial" style={{ fontSize: "3rem", lineHeight: 1, color: "#ffffff" }}>{points}</span>
-            <span className="mono" style={{ fontSize: "0.78rem", color: "#a7f3d0", fontWeight: 700 }}>PTS</span>
+            <span className="mono" style={{ fontSize: "0.78rem", color: "#fde68a", fontWeight: 700 }}>PTS</span>
           </div>
         </div>
 
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "1.6rem", paddingTop: "0.85rem", borderTop: "1px solid rgba(255,255,255,0.14)", fontSize: "0.72rem", color: "#d1fae5" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "1.6rem", paddingTop: "0.85rem", borderTop: "1px solid rgba(255,255,255,0.14)", fontSize: "0.72rem", color: "#fef3c7" }}>
           <span className="mono" style={{ letterSpacing: "0.08em" }}>{holder}</span>
           <span className="mono" style={{ opacity: 0.85 }}>•••• 0360 2026</span>
         </div>
@@ -430,7 +430,7 @@ export default function App() {
       return (
         <div style={{
           minHeight: "100vh",
-          background: "radial-gradient(circle at 75% 30%, rgba(16, 185, 129, 0.14) 0%, transparent 48%), #061018",
+          background: "radial-gradient(circle at 75% 30%, rgba(245, 158, 11, 0.14) 0%, transparent 48%), #07090e",
           color: "#f8fafc",
           position: "relative",
           overflow: "hidden",
@@ -447,13 +447,13 @@ export default function App() {
             <div style={{ display: "flex", alignItems: "center", gap: "0.65rem" }}>
               <div style={{
                 width: 34, height: 34, borderRadius: "50%",
-                border: "1.5px solid #34d399", background: "rgba(16, 185, 129, 0.14)",
-                display: "grid", placeItems: "center", color: "#34d399"
+                border: "1.5px solid #fbbf24", background: "rgba(245, 158, 11, 0.14)",
+                display: "grid", placeItems: "center", color: "#fbbf24"
               }}>
                 <Sparkles size={16} />
               </div>
               <span className="font-editorial" style={{ fontSize: "1.55rem", color: "#ffffff" }}>
-                Loyalty<sup style={{ fontSize: "0.7rem", color: "#34d399", fontFamily: "JetBrains Mono" }}>360</sup>
+                Loyalty<sup style={{ fontSize: "0.7rem", color: "#fbbf24", fontFamily: "JetBrains Mono" }}>360</sup>
               </span>
             </div>
 
@@ -490,7 +490,7 @@ export default function App() {
             gap: "3.5rem", alignItems: "center", position: "relative", zIndex: 2
           }}>
             <div>
-              <div className="mono" style={{ fontSize: "0.72rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#34d399", fontWeight: 700 }}>
+              <div className="mono" style={{ fontSize: "0.72rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#fbbf24", fontWeight: 700 }}>
                 Customer Loyalty for Growing Businesses
               </div>
 
@@ -502,7 +502,7 @@ export default function App() {
                 color: "#f8fafc"
               }}>
                 Replace the paper card with a{" "}
-                <span style={{ color: "#34d399", fontStyle: "italic" }}>ledger</span>{" "}
+                <span style={{ color: "#fbbf24", fontStyle: "italic" }}>ledger</span>{" "}
                 customers love.
               </h1>
 
@@ -535,8 +535,8 @@ export default function App() {
 
               <div style={{
                 width: "100%", maxWidth: "365px",
-                background: "rgba(9, 19, 29, 0.96)",
-                border: "1px solid rgba(52, 211, 153, 0.28)",
+                background: "rgba(15, 20, 32, 0.96)",
+                border: "1px solid rgba(251, 191, 36, 0.3)",
                 borderRadius: "16px",
                 padding: "1.1rem 1.35rem",
                 marginTop: "-1.35rem",
@@ -546,7 +546,7 @@ export default function App() {
                 position: "relative", zIndex: 3
               }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "0.85rem" }}>
-                  <div style={{ width: 38, height: 38, borderRadius: "11px", background: "rgba(16, 185, 129, 0.14)", border: "1px solid rgba(52, 211, 153, 0.3)", display: "grid", placeItems: "center", color: "#34d399" }}>
+                  <div style={{ width: 38, height: 38, borderRadius: "11px", background: "rgba(245, 158, 11, 0.14)", border: "1px solid rgba(251, 191, 36, 0.32)", display: "grid", placeItems: "center", color: "#fbbf24" }}>
                     <Gift size={18} />
                   </div>
                   <div>
@@ -555,8 +555,8 @@ export default function App() {
                   </div>
                 </div>
                 <div style={{ textAlign: "right" }}>
-                  <div className="font-editorial" style={{ fontSize: "1.55rem", color: "#34d399", lineHeight: 1 }}>300</div>
-                  <div className="mono" style={{ fontSize: "0.64rem", color: "#6ee7b7", letterSpacing: "0.08em" }}>POINTS</div>
+                  <div className="font-editorial" style={{ fontSize: "1.55rem", color: "#fbbf24", lineHeight: 1 }}>300</div>
+                  <div className="mono" style={{ fontSize: "0.64rem", color: "#fcd34d", letterSpacing: "0.08em" }}>POINTS</div>
                 </div>
               </div>
             </div>
@@ -570,11 +570,11 @@ export default function App() {
         minHeight: "100vh",
         display: "grid",
         gridTemplateColumns: "repeat(auto-fit, minmax(360px, 1fr))",
-        background: "#060e15",
+        background: "#07090e",
         color: "#f8fafc"
       }}>
         <div style={{
-          background: "radial-gradient(circle at 30% 40%, rgba(16, 185, 129, 0.16) 0%, transparent 55%), #08151f",
+          background: "radial-gradient(circle at 30% 40%, rgba(99, 102, 241, 0.16) 0%, transparent 55%), #0d111a",
           borderRight: "1px solid rgba(148, 163, 184, 0.12)",
           padding: "2.5rem clamp(1.5rem, 4vw, 3.5rem)",
           display: "flex",
@@ -590,11 +590,11 @@ export default function App() {
               onClick={() => { setAuthView("landing"); setPendingOtpEmail(""); }}
               style={{ display: "flex", alignItems: "center", gap: "0.6rem", cursor: "pointer" }}
             >
-              <div style={{ width: 32, height: 32, borderRadius: "50%", border: "1.5px solid #34d399", background: "rgba(16,185,129,0.14)", display: "grid", placeItems: "center", color: "#34d399" }}>
+              <div style={{ width: 32, height: 32, borderRadius: "50%", border: "1.5px solid #fbbf24", background: "rgba(16,185,129,0.14)", display: "grid", placeItems: "center", color: "#fbbf24" }}>
                 <Sparkles size={15} />
               </div>
               <span className="font-editorial" style={{ fontSize: "1.45rem", color: "#ffffff" }}>
-                Loyalty<sup style={{ fontSize: "0.68rem", color: "#34d399", fontFamily: "JetBrains Mono" }}>360</sup>
+                Loyalty<sup style={{ fontSize: "0.68rem", color: "#fbbf24", fontFamily: "JetBrains Mono" }}>360</sup>
               </span>
             </div>
 
@@ -608,12 +608,12 @@ export default function App() {
           </div>
 
           <div style={{ position: "relative", zIndex: 2, margin: "2.5rem 0" }}>
-            <div className="mono" style={{ fontSize: "0.7rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#34d399", fontWeight: 700 }}>
+            <div className="mono" style={{ fontSize: "0.7rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#fbbf24", fontWeight: 700 }}>
               For Shops, Cafés & Multi-Branch Retail
             </div>
             <h1 className="font-editorial" style={{ fontSize: "clamp(2.5rem, 4vw, 3.45rem)", lineHeight: 1.06, fontWeight: 400, marginTop: "0.75rem" }}>
               Every purchase,{" "}
-              <span style={{ color: "#34d399", fontStyle: "italic" }}>remembered.</span>
+              <span style={{ color: "#fbbf24", fontStyle: "italic" }}>remembered.</span>
             </h1>
 
             <div style={{ marginTop: "2rem" }}>
@@ -623,17 +623,17 @@ export default function App() {
 
           <div style={{ position: "relative", zIndex: 2, display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "1.1rem", paddingTop: "1.25rem", borderTop: "1px solid rgba(148,163,184,0.12)" }}>
             <div>
-              <div className="mono" style={{ fontSize: "0.7rem", color: "#34d399", fontWeight: 700 }}>01</div>
+              <div className="mono" style={{ fontSize: "0.7rem", color: "#fbbf24", fontWeight: 700 }}>01</div>
               <div style={{ fontSize: "0.84rem", fontWeight: 700, marginTop: "0.2rem" }}>Points at the till</div>
               <div style={{ fontSize: "0.74rem", color: "#8fa3b8", marginTop: "0.15rem" }}>Instant POS calculation on every bill.</div>
             </div>
             <div>
-              <div className="mono" style={{ fontSize: "0.7rem", color: "#34d399", fontWeight: 700 }}>02</div>
+              <div className="mono" style={{ fontSize: "0.7rem", color: "#fbbf24", fontWeight: 700 }}>02</div>
               <div style={{ fontSize: "0.84rem", fontWeight: 700, marginTop: "0.2rem" }}>Rewards on demand</div>
               <div style={{ fontSize: "0.74rem", color: "#8fa3b8", marginTop: "0.15rem" }}>Atomic balance validation at redemption.</div>
             </div>
             <div>
-              <div className="mono" style={{ fontSize: "0.7rem", color: "#34d399", fontWeight: 700 }}>03</div>
+              <div className="mono" style={{ fontSize: "0.7rem", color: "#fbbf24", fontWeight: 700 }}>03</div>
               <div style={{ fontSize: "0.84rem", fontWeight: 700, marginTop: "0.2rem" }}>Branded E-Receipts</div>
               <div style={{ fontSize: "0.74rem", color: "#8fa3b8", marginTop: "0.15rem" }}>Automated Gmail & QR ledger updates.</div>
             </div>
@@ -645,10 +645,10 @@ export default function App() {
           alignItems: "center",
           justifyContent: "center",
           padding: "2.5rem 1.75rem",
-          background: "#050b11"
+          background: "#080b12"
         }}>
           <div style={{ width: "100%", maxWidth: "415px" }}>
-            <div className="mono" style={{ fontSize: "0.7rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#34d399", fontWeight: 700 }}>
+            <div className="mono" style={{ fontSize: "0.7rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#fbbf24", fontWeight: 700 }}>
               {pendingOtpEmail ? "Security Verification" : isRegister ? "Workspace Onboarding" : "Workspace Sign In"}
             </div>
 
@@ -676,7 +676,7 @@ export default function App() {
                   {authLoading ? "Verifying..." : "Verify & Activate Account"} <Check size={17} />
                 </button>
                 <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.82rem" }}>
-                  <span onClick={async () => { const r = await apiRequest("/auth/resend-otp", "POST", { email: pendingOtpEmail }); setMessage(r.message); }} style={{ color: "#34d399", fontWeight: 700, cursor: "pointer" }}>Resend OTP</span>
+                  <span onClick={async () => { const r = await apiRequest("/auth/resend-otp", "POST", { email: pendingOtpEmail }); setMessage(r.message); }} style={{ color: "#fbbf24", fontWeight: 700, cursor: "pointer" }}>Resend OTP</span>
                   <span onClick={() => { setPendingOtpEmail(""); setOtpInput(""); }} style={{ color: "#8fa3b8", cursor: "pointer" }}>Change Email</span>
                 </div>
               </form>
@@ -747,12 +747,12 @@ export default function App() {
                 </div>
 
                 {isRegister && (
-                  <div style={{ background: "#08131d", border: "1px solid rgba(148,163,184,0.16)", borderRadius: "12px", padding: "0.75rem 0.9rem", fontSize: "0.75rem", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.35rem" }}>
-                    <span style={{ color: pwChecks.length ? "#34d399" : "#64748b", fontWeight: 600 }}>{pwChecks.length ? "✓" : "○"} 8+ Characters</span>
-                    <span style={{ color: pwChecks.upper ? "#34d399" : "#64748b", fontWeight: 600 }}>{pwChecks.upper ? "✓" : "○"} 1 Capital (A-Z)</span>
-                    <span style={{ color: pwChecks.lower ? "#34d399" : "#64748b", fontWeight: 600 }}>{pwChecks.lower ? "✓" : "○"} 1 Small (a-z)</span>
-                    <span style={{ color: pwChecks.number ? "#34d399" : "#64748b", fontWeight: 600 }}>{pwChecks.number ? "✓" : "○"} 1 Number (0-9)</span>
-                    <span style={{ color: pwChecks.special ? "#34d399" : "#64748b", fontWeight: 600, gridColumn: "span 2" }}>{pwChecks.special ? "✓" : "○"} 1 Symbol (@$!%*?&#)</span>
+                  <div style={{ background: "#0b0f19", border: "1px solid rgba(148,163,184,0.16)", borderRadius: "12px", padding: "0.75rem 0.9rem", fontSize: "0.75rem", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.35rem" }}>
+                    <span style={{ color: pwChecks.length ? "#fbbf24" : "#64748b", fontWeight: 600 }}>{pwChecks.length ? "✓" : "○"} 8+ Characters</span>
+                    <span style={{ color: pwChecks.upper ? "#fbbf24" : "#64748b", fontWeight: 600 }}>{pwChecks.upper ? "✓" : "○"} 1 Capital (A-Z)</span>
+                    <span style={{ color: pwChecks.lower ? "#fbbf24" : "#64748b", fontWeight: 600 }}>{pwChecks.lower ? "✓" : "○"} 1 Small (a-z)</span>
+                    <span style={{ color: pwChecks.number ? "#fbbf24" : "#64748b", fontWeight: 600 }}>{pwChecks.number ? "✓" : "○"} 1 Number (0-9)</span>
+                    <span style={{ color: pwChecks.special ? "#fbbf24" : "#64748b", fontWeight: 600, gridColumn: "span 2" }}>{pwChecks.special ? "✓" : "○"} 1 Symbol (@$!%*?&#)</span>
                   </div>
                 )}
 
@@ -774,7 +774,7 @@ export default function App() {
                     Shopping with us?{" "}
                     <span
                       onClick={() => { setIsRegister(true); setFormData({ ...formData, role: "customer" }); setError(""); }}
-                      style={{ color: "#34d399", fontWeight: 700, textDecoration: "underline", cursor: "pointer" }}
+                      style={{ color: "#fbbf24", fontWeight: 700, textDecoration: "underline", cursor: "pointer" }}
                     >
                       Open the customer wallet
                     </span>
@@ -786,7 +786,7 @@ export default function App() {
         </div>
 
         {error && <div className="toast-box" style={{ background: "rgba(127, 29, 29, 0.92)", color: "#fecaca", border: "1px solid #ef4444" }}><AlertCircle size={17} /> {error}</div>}
-        {message && <div className="toast-box" style={{ background: "rgba(6, 78, 59, 0.92)", color: "#a7f3d0", border: "1px solid #10b981" }}><CheckCircle2 size={17} /> {message}</div>}
+        {message && <div className="toast-box" style={{ background: "rgba(6, 78, 59, 0.92)", color: "#fde68a", border: "1px solid #10b981" }}><CheckCircle2 size={17} /> {message}</div>}
       </div>
     );
   }
@@ -839,13 +839,13 @@ export default function App() {
             <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", padding: "0 0.45rem 1.35rem", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
               <div style={{
                 width: 40, height: 40, borderRadius: "12px",
-                background: "linear-gradient(135deg, #10b981 0%, #4f46e5 100%)",
+                background: "linear-gradient(135deg, #fbbf24 0%, #6366f1 100%)",
                 display: "grid", placeItems: "center", fontWeight: 800, fontSize: "0.98rem",
                 boxShadow: "0 8px 18px rgba(16, 185, 129, 0.35)"
               }}>L3</div>
               <div>
                 <div style={{ fontWeight: 800, fontSize: "1.08rem", letterSpacing: "-0.02em" }}>Loyalty360</div>
-                <div style={{ fontSize: "0.68rem", color: "#34d399", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em" }}>{user.role} PORTAL</div>
+                <div style={{ fontSize: "0.68rem", color: "#fbbf24", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em" }}>{user.role} PORTAL</div>
               </div>
             </div>
 
@@ -919,8 +919,8 @@ export default function App() {
             <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
               <span style={{
                 padding: "0.28rem 0.72rem", borderRadius: "999px", fontSize: "0.72rem", fontWeight: 800,
-                background: "rgba(16, 185, 129, 0.14)",
-                color: "#059669", border: "1px solid #a7f3d0", textTransform: "uppercase", letterSpacing: "0.05em"
+                background: "rgba(245, 158, 11, 0.14)",
+                color: "#059669", border: "1px solid #fde68a", textTransform: "uppercase", letterSpacing: "0.05em"
               }}>
                 {user.role} Workspace
               </span>
@@ -960,7 +960,7 @@ export default function App() {
                   </div>
 
                   {business?.plan === "pro" ? (
-                    <span style={{ background: "#ecfdf5", color: "#059669", border: "1px solid #a7f3d0", padding: "0.52rem 0.9rem", borderRadius: "10px", fontWeight: 800, fontSize: "0.82rem" }}>
+                    <span style={{ background: "#ecfdf5", color: "#059669", border: "1px solid #fde68a", padding: "0.52rem 0.9rem", borderRadius: "10px", fontWeight: 800, fontSize: "0.82rem" }}>
                       ★ PRO SAAS ACTIVE
                     </span>
                   ) : (
@@ -1009,7 +1009,7 @@ export default function App() {
                             <XAxis dataKey="day" fontSize={12} />
                             <YAxis fontSize={12} />
                             <Tooltip />
-                            <Area type="monotone" dataKey="points" stroke="#059669" fill="#d1fae5" strokeWidth={2.5} />
+                            <Area type="monotone" dataKey="points" stroke="#38bdf8" fill="#fef3c7" strokeWidth={2.5} />
                           </AreaChart>
                         </ResponsiveContainer>
                       </div>
@@ -1036,7 +1036,7 @@ export default function App() {
                     ) : (
                       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "0.85rem" }}>
                         {rewards.map((r) => (
-                          <div key={r._id} style={{ border: "1px solid #e2e8f0", borderRadius: "14px", padding: "1rem", background: "#08131d" }}>
+                          <div key={r._id} style={{ border: "1px solid #e2e8f0", borderRadius: "14px", padding: "1rem", background: "#0b0f19" }}>
                             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                               <Gift size={17} color="#059669" />
                               <span style={{ background: "#ecfdf5", color: "#059669", fontWeight: 800, fontSize: "0.74rem", padding: "0.2rem 0.6rem", borderRadius: "999px" }}>{r.pointsRequired} PTS</span>
@@ -1080,7 +1080,7 @@ export default function App() {
                     {rewards.length === 0 ? (
                       <p style={{ color: "#64748b" }}>No rewards created yet.</p>
                     ) : rewards.map((r) => (
-                      <div key={r._id} style={{ border: "1px solid #e2e8f0", borderRadius: "16px", padding: "1.2rem", background: "#08131d" }}>
+                      <div key={r._id} style={{ border: "1px solid #e2e8f0", borderRadius: "16px", padding: "1.2rem", background: "#0b0f19" }}>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                           <Gift size={20} color="#059669" />
                           <span style={{ background: "#ecfdf5", color: "#059669", fontWeight: 800, fontSize: "0.78rem", padding: "0.25rem 0.65rem", borderRadius: "999px" }}>{r.pointsRequired} PTS</span>
@@ -1270,7 +1270,7 @@ export default function App() {
           {user.role === "customer" && (
             activeTab === "vouchers" ? (
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: "1.4rem", alignItems: "start" }}>
-                <div className="bento" style={{ background: "linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%)", borderColor: "#a7f3d0" }}>
+                <div className="bento" style={{ background: "linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%)", borderColor: "#fde68a" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "#059669", fontWeight: 800, fontSize: "0.82rem" }}>
                     <Ticket size={16} /> INSTANT REWARD VOUCHER GENERATOR
                   </div>
@@ -1335,11 +1335,11 @@ export default function App() {
               <div className="vip-card-3d">
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                   <div>
-                    <span style={{ fontSize: "0.74rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "#6ee7b7", fontWeight: 800 }}>
+                    <span style={{ fontSize: "0.74rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "#fcd34d", fontWeight: 800 }}>
                       LOYALTY360 • {currentTier.toUpperCase()} TIER
                     </span>
                     <div style={{ fontSize: "2.85rem", fontWeight: 800, lineHeight: 1.1, marginTop: "0.65rem" }}>
-                      {customerPoints} <span style={{ fontSize: "1rem", fontWeight: 600, color: "#a7f3d0" }}>PTS</span>
+                      {customerPoints} <span style={{ fontSize: "1rem", fontWeight: 600, color: "#fde68a" }}>PTS</span>
                     </div>
                   </div>
                   <div style={{ background: "#0b1722", padding: "0.45rem", borderRadius: "12px" }}>
@@ -1358,7 +1358,7 @@ export default function App() {
                     <span>{customerPoints} / {nextTierTarget} PTS</span>
                   </div>
                   <div style={{ height: "7px", background: "rgba(255,255,255,0.14)", borderRadius: "999px", overflow: "hidden" }}>
-                    <div style={{ width: `${tierProgress}%`, height: "100%", background: "linear-gradient(90deg, #34d399, #fbbf24)" }} />
+                    <div style={{ width: `${tierProgress}%`, height: "100%", background: "linear-gradient(90deg, #fbbf24, #fbbf24)" }} />
                   </div>
                 </div>
 
@@ -1424,7 +1424,7 @@ export default function App() {
                 <div className="bento" style={{ background: "#070b14", color: "#ffffff", borderColor: "#1e293b" }}>
                   <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "0.75rem" }}>
                     <div>
-                      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "#34d399", fontWeight: 800, fontSize: "0.85rem" }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "#fbbf24", fontWeight: 800, fontSize: "0.85rem" }}>
                         <Activity size={16} /> LIVE SECURITY & FRAUD AUDIT MONITOR
                       </div>
                       <p style={{ color: "#94a3b8", fontSize: "0.82rem", marginTop: "0.25rem" }}>
@@ -1576,15 +1576,15 @@ export default function App() {
               ) : (
 <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
               <div className="bento" style={{ padding: "0.95rem 1.25rem", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "0.75rem", background: "#070b14", color: "#ffffff" }}>
-                <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.82rem", fontWeight: 700, color: "#34d399" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.82rem", fontWeight: 700, color: "#fbbf24" }}>
                   <Activity size={16} /> INFRASTRUCTURE HEALTH
                 </div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "0.65rem", fontSize: "0.76rem" }}>
                   <span style={{ background: "#111827", border: "1px solid #1f2937", padding: "0.3rem 0.7rem", borderRadius: "999px" }}>
-                    ● MongoDB: <strong style={{ color: "#34d399" }}>{adminOverview?.systemHealth?.mongodb || "Connected"}</strong>
+                    ● MongoDB: <strong style={{ color: "#fbbf24" }}>{adminOverview?.systemHealth?.mongodb || "Connected"}</strong>
                   </span>
                   <span style={{ background: "#111827", border: "1px solid #1f2937", padding: "0.3rem 0.7rem", borderRadius: "999px" }}>
-                    ● Gmail OTP & E-Receipts: <strong style={{ color: "#34d399" }}>{adminOverview?.systemHealth?.gmailOtp || "Active"}</strong>
+                    ● Gmail OTP & E-Receipts: <strong style={{ color: "#fbbf24" }}>{adminOverview?.systemHealth?.gmailOtp || "Active"}</strong>
                   </span>
                   <span style={{ background: "#111827", border: "1px solid #1f2937", padding: "0.3rem 0.7rem", borderRadius: "999px" }}>
                     ● Polar Billing: <strong style={{ color: "#38bdf8" }}>{adminOverview?.systemHealth?.polarBilling || "Sandbox"}</strong>
@@ -1600,7 +1600,7 @@ export default function App() {
               </div>
 
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(360px, 1fr))", gap: "1.25rem" }}>
-                <div className="bento" style={{ background: "linear-gradient(135deg, #0d1d2b 0%, #09221d 100%)", borderColor: "rgba(52, 211, 153, 0.3)" }}>
+                <div className="bento" style={{ background: "linear-gradient(135deg, #0d1d2b 0%, #09221d 100%)", borderColor: "rgba(251, 191, 36, 0.32)" }}>
                   <h3 style={{ fontSize: "1rem", fontWeight: 800 }}>Promote Registered Gmail to Super Admin</h3>
                   <p style={{ fontSize: "0.8rem", color: "#64748b", marginTop: "0.2rem", marginBottom: "0.85rem" }}>
                     Grant full platform control to another verified Gmail account.
@@ -1815,7 +1815,7 @@ export default function App() {
       </div>
 
       {error && <div className="toast-box" style={{ background: "rgba(239, 68, 68, 0.14)", color: "#991b1b", border: "1px solid #fecaca" }}><AlertCircle size={17} /> {error}</div>}
-      {message && <div className="toast-box" style={{ background: "#ecfdf5", color: "#065f46", border: "1px solid #a7f3d0" }}><CheckCircle2 size={17} /> {message}</div>}
+      {message && <div className="toast-box" style={{ background: "#ecfdf5", color: "#065f46", border: "1px solid #fde68a" }}><CheckCircle2 size={17} /> {message}</div>}
     </div>
   );
 }
