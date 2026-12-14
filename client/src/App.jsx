@@ -532,171 +532,137 @@ export default function App() {
               </div>
             </div>
 
-                        {/* Right Interactive Live Loyalty Ecosystem Stage */}
-            <div style={{ position: "relative", display: "flex", flexDirection: "column", gap: "1rem", maxWidth: "450px", width: "100%", justifySelf: "center" }}>
-              {/* 1. Interactive POS Till Simulator Bar */}
+                        {/* Right 3D Floating Mobile Wallet + Overlapping Metallic VIP Card Stage */}
+            <div style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "470px", padding: "1rem" }}>
+              {/* Ambient Gold & Sapphire Backlight Glow */}
               <div style={{
-                background: "rgba(15, 20, 32, 0.92)",
-                backdropFilter: "blur(16px)",
-                border: "1px solid rgba(251, 191, 36, 0.32)",
-                borderRadius: "18px",
-                padding: "1rem 1.2rem",
-                boxShadow: "0 20px 45px rgba(0, 0, 0, 0.55)"
-              }}>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "0.65rem" }}>
-                  <span className="mono" style={{ fontSize: "0.68rem", color: "#fbbf24", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", display: "flex", alignItems: "center", gap: "0.4rem" }}>
-                    <Zap size={13} /> Interactive POS Till Preview
-                  </span>
-                  <span className="mono" style={{ fontSize: "0.68rem", color: "#38bdf8", fontWeight: 700 }}>
-                    1 PT / Rs. 100
-                  </span>
-                </div>
+                position: "absolute", width: "330px", height: "330px", borderRadius: "50%",
+                background: "radial-gradient(circle, rgba(251, 191, 36, 0.22) 0%, rgba(99, 102, 241, 0.14) 50%, transparent 72%)",
+                filter: "blur(24px)", pointerEvents: "none"
+              }} />
 
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "0.45rem" }}>
-                  {[1500, 4500, 12000, 25000].map((amt) => {
-                    const active = demoBill === amt;
+              {/* Sleek Titanium Smartphone Frame (Live Customer App Preview) */}
+              <div style={{
+                width: "295px",
+                background: "linear-gradient(180deg, #111623 0%, #090c14 100%)",
+                borderRadius: "42px",
+                padding: "12px",
+                border: "2px solid rgba(251, 191, 36, 0.35)",
+                boxShadow: "0 35px 70px -15px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.2)",
+                position: "relative",
+                zIndex: 2
+              }}>
+                {/* Inner OLED Screen */}
+                <div style={{
+                  background: "#07090f",
+                  borderRadius: "32px",
+                  padding: "1rem 1rem 1.25rem",
+                  border: "1px solid rgba(255,255,255,0.06)",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "0.85rem"
+                }}>
+                  {/* Dynamic Island Notch */}
+                  <div style={{ width: "86px", height: "20px", background: "#000000", borderRadius: "999px", margin: "0 auto", border: "1px solid rgba(255,255,255,0.08)", display: "flex", alignItems: "center", justifyContent: "flex-end", paddingRight: "8px" }}>
+                    <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#10b981" }} />
+                  </div>
+
+                  {/* App Header */}
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "0.2rem" }}>
+                    <div>
+                      <div className="mono" style={{ fontSize: "0.58rem", color: "#94a3b8", letterSpacing: "0.1em" }}>MEMBER WALLET</div>
+                      <div className="font-editorial" style={{ fontSize: "1.25rem", color: "#f8fafc" }}>
+                        {availableStores[demoStoreIdx]?.businessName || "PizzaHut Flagship"}
+                      </div>
+                    </div>
+                    <div style={{ width: 32, height: 32, borderRadius: "10px", background: "rgba(251,191,36,0.14)", border: "1px solid rgba(251,191,36,0.35)", display: "grid", placeItems: "center", color: "#fbbf24" }}>
+                      <QrCode size={16} />
+                    </div>
+                  </div>
+
+                  {/* Embedded Mini Gold Pass inside Phone */}
+                  {(() => {
+                    const livePts = 1200 + Math.floor(demoBill / 100);
+                    const tierPct = Math.min(100, Math.round(((livePts - 1200) / 250) * 100));
                     return (
-                      <button
-                        key={amt}
-                        type="button"
-                        onClick={() => setDemoBill(amt)}
-                        className="mono"
-                        style={{
-                          padding: "0.48rem 0.35rem",
-                          borderRadius: "10px",
-                          fontSize: "0.73rem",
-                          fontWeight: 700,
-                          cursor: "pointer",
-                          border: active ? "1px solid #fbbf24" : "1px solid rgba(148,163,184,0.18)",
-                          background: active ? "linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%)" : "#0a0e17",
-                          color: active ? "#090a0f" : "#cbd5e1",
-                          transition: "all 0.16s ease"
-                        }}
-                      >
-                        Rs.{(amt / 1000).toFixed(amt % 1000 === 0 ? 0 : 1)}k
-                      </button>
+                      <div className="vip-card-3d" style={{ padding: "1.1rem", borderRadius: "18px" }}>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                          <span className="mono" style={{ fontSize: "0.58rem", color: "#fde68a", letterSpacing: "0.1em" }}>★ GOLD VIP PASS</span>
+                          <span className="mono" style={{ fontSize: "0.58rem", color: "#cbd5e1" }}>•••• 0360</span>
+                        </div>
+                        <div style={{ marginTop: "0.75rem", display: "flex", alignItems: "baseline", gap: "0.35rem" }}>
+                          <span className="font-editorial" style={{ fontSize: "2.35rem", lineHeight: 1, color: "#ffffff" }}>{livePts.toLocaleString()}</span>
+                          <span className="mono" style={{ fontSize: "0.68rem", color: "#fbbf24", fontWeight: 700 }}>PTS</span>
+                        </div>
+                        <div style={{ marginTop: "0.75rem", height: 4, borderRadius: "999px", background: "rgba(255,255,255,0.14)", overflow: "hidden" }}>
+                          <div style={{ width: `${tierPct}%`, height: "100%", background: "linear-gradient(90deg, #fbbf24, #38bdf8)", transition: "width 0.35s ease" }} />
+                        </div>
+                      </div>
                     );
-                  })}
+                  })()}
+
+                  {/* Interactive Tap-to-Scan Action Inside Phone */}
+                  <button
+                    type="button"
+                    onClick={() => setDemoBill((prev) => (prev >= 25000 ? 1500 : prev + 3000))}
+                    className="btn btn-emerald"
+                    style={{ width: "100%", padding: "0.65rem", borderRadius: "12px", fontSize: "0.76rem" }}
+                  >
+                    <Zap size={14} /> Tap to Simulate POS Scan (+{Math.floor(demoBill / 100)} pts)
+                  </button>
+
+                  {/* Recent Reward Activity Rows inside Phone */}
+                  <div style={{ display: "flex", flexDirection: "column", gap: "0.45rem" }}>
+                    <div style={{ background: "#0e1320", border: "1px solid rgba(148,163,184,0.1)", borderRadius: "11px", padding: "0.55rem 0.7rem", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                        <Gift size={14} color="#fbbf24" />
+                        <span style={{ fontSize: "0.72rem", fontWeight: 600, color: "#e2e8f0" }}>Free Artisan Latte</span>
+                      </div>
+                      <span className="mono" style={{ fontSize: "0.66rem", color: "#fbbf24", fontWeight: 700 }}>300 PTS</span>
+                    </div>
+                    <div style={{ background: "#0e1320", border: "1px solid rgba(148,163,184,0.1)", borderRadius: "11px", padding: "0.55rem 0.7rem", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                        <Crown size={14} color="#38bdf8" />
+                        <span style={{ fontSize: "0.72rem", fontWeight: 600, color: "#e2e8f0" }}>VIP Priority Voucher</span>
+                      </div>
+                      <span className="mono" style={{ fontSize: "0.66rem", color: "#38bdf8", fontWeight: 700 }}>UNLOCKED</span>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              {/* 2. Dynamic 3D VIP Wallet Pass (Reacts Live to Bill & Store) */}
-              {(() => {
-                const livePts = 1200 + Math.floor(demoBill / 100);
-                const liveTier = livePts >= 1450 ? "PLATINUM ELITE" : livePts >= 1320 ? "GOLD VIP" : "SILVER MEMBER";
-                const tierPct = Math.min(100, Math.round(((livePts - 1200) / 250) * 100));
-                const activeStoreName = availableStores[demoStoreIdx]?.businessName || "PizzaHut Flagship";
-                return (
-                  <div className="vip-card-3d" style={{ padding: "1.75rem" }}>
-                    <svg viewBox="0 0 200 200" style={{ position: "absolute", right: "-26px", top: "-22px", width: "180px", height: "180px", opacity: 0.24, pointerEvents: "none" }}>
-                      <circle cx="100" cy="100" r="82" stroke="#fcd34d" strokeWidth="1" fill="none" strokeDasharray="4 4" />
-                      <circle cx="100" cy="100" r="64" stroke="#fde68a" strokeWidth="1.2" fill="none" />
-                      <circle cx="100" cy="100" r="46" stroke="#fbbf24" strokeWidth="1" fill="none" strokeDasharray="2 3" />
-                      <circle cx="100" cy="100" r="26" stroke="#ffffff" strokeWidth="1.4" fill="none" />
-                    </svg>
-
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.5rem" }}>
-                      <div>
-                        <div style={{ fontSize: "0.64rem", letterSpacing: "0.14em", textTransform: "uppercase", color: "#fde68a", fontWeight: 700 }}>
-                          Live Multi-Tenant Pass
-                        </div>
-                        <div className="font-editorial" style={{ fontSize: "1.65rem", color: "#ffffff", marginTop: "0.1rem" }}>
-                          {activeStoreName}
-                        </div>
-                      </div>
-                      <span className="mono" style={{
-                        padding: "0.3rem 0.65rem", borderRadius: "999px", fontSize: "0.65rem", fontWeight: 800,
-                        background: "rgba(251, 191, 36, 0.18)", border: "1px solid rgba(251, 191, 36, 0.45)", color: "#fbbf24"
-                      }}>
-                        ★ {liveTier}
-                      </span>
-                    </div>
-
-                    <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginTop: "1.45rem" }}>
-                      <div>
-                        <div style={{ fontSize: "0.64rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "#fcd34d", fontWeight: 700 }}>
-                          Wallet Balance
-                        </div>
-                        <div style={{ display: "flex", alignItems: "baseline", gap: "0.5rem", marginTop: "0.15rem" }}>
-                          <span className="font-editorial" style={{ fontSize: "3.1rem", lineHeight: 1, color: "#ffffff" }}>
-                            {livePts.toLocaleString()}
-                          </span>
-                          <span className="mono" style={{ fontSize: "0.78rem", color: "#fbbf24", fontWeight: 800 }}>
-                            +{Math.floor(demoBill / 100)} PTS
-                          </span>
-                        </div>
-                      </div>
-
-                      <div style={{
-                        width: 46, height: 46, borderRadius: "12px", background: "rgba(255,255,255,0.08)",
-                        border: "1px solid rgba(251,191,36,0.35)", display: "grid", placeItems: "center", color: "#fbbf24"
-                      }}>
-                        <QrCode size={24} />
-                      </div>
-                    </div>
-
-                    {/* Tier Progress Bar */}
-                    <div style={{ marginTop: "1.2rem" }}>
-                      <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.68rem", color: "#cbd5e1", marginBottom: "0.35rem" }}>
-                        <span>Tier Velocity</span>
-                        <span className="mono" style={{ color: "#fbbf24", fontWeight: 700 }}>{tierPct}% to Platinum</span>
-                      </div>
-                      <div style={{ height: 6, borderRadius: "999px", background: "rgba(255,255,255,0.12)", overflow: "hidden" }}>
-                        <div style={{ width: `${tierPct}%`, height: "100%", background: "linear-gradient(90deg, #fbbf24, #38bdf8)", transition: "width 0.35s ease" }} />
-                      </div>
-                    </div>
-
-                    {availableStores.length > 1 && (
-                      <div style={{ display: "flex", gap: "0.4rem", marginTop: "1rem", paddingTop: "0.8rem", borderTop: "1px solid rgba(255,255,255,0.12)", flexWrap: "wrap" }}>
-                        {availableStores.slice(0, 3).map((st, idx) => (
-                          <button
-                            key={st._id}
-                            type="button"
-                            onClick={() => setDemoStoreIdx(idx)}
-                            style={{
-                              padding: "0.24rem 0.6rem", borderRadius: "999px", fontSize: "0.68rem", fontWeight: 700, cursor: "pointer",
-                              border: demoStoreIdx === idx ? "1px solid #fbbf24" : "1px solid rgba(255,255,255,0.16)",
-                              background: demoStoreIdx === idx ? "rgba(251,191,36,0.2)" : "transparent",
-                              color: demoStoreIdx === idx ? "#fbbf24" : "#cbd5e1"
-                            }}
-                          >
-                            {st.businessName}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                );
-              })()}
-
-              {/* 3. Live Automated E-Receipt & Reward Pulse Strip */}
+              {/* Floating Top-Left Orbiting Pill: Live POS Credit */}
               <div style={{
-                background: "rgba(13, 17, 26, 0.94)",
-                border: "1px solid rgba(56, 189, 248, 0.28)",
-                borderRadius: "15px",
-                padding: "0.9rem 1.15rem",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: "0.75rem",
-                boxShadow: "0 16px 36px rgba(0, 0, 0, 0.5)"
+                position: "absolute", top: "24px", left: "-6px", zIndex: 3,
+                background: "rgba(13, 17, 26, 0.94)", backdropFilter: "blur(12px)",
+                border: "1px solid rgba(251, 191, 36, 0.4)", borderRadius: "14px",
+                padding: "0.65rem 0.9rem", boxShadow: "0 18px 36px rgba(0,0,0,0.6)",
+                display: "flex", alignItems: "center", gap: "0.55rem"
               }}>
-                <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-                  <div style={{ width: 34, height: 34, borderRadius: "10px", background: "rgba(56, 189, 248, 0.14)", border: "1px solid rgba(56, 189, 248, 0.35)", display: "grid", placeItems: "center", color: "#38bdf8", flexShrink: 0 }}>
-                    <Mail size={16} />
-                  </div>
-                  <div>
-                    <div style={{ fontSize: "0.82rem", fontWeight: 700, color: "#f8fafc" }}>
-                      Gmail E-Receipt • Rs. {demoBill.toLocaleString()} Bill
-                    </div>
-                    <div style={{ fontSize: "0.72rem", color: "#94a3b8" }}>
-                      Instant QR invoice + reward unlock synced
-                    </div>
-                  </div>
+                <div style={{ width: 28, height: 28, borderRadius: "8px", background: "rgba(251,191,36,0.16)", display: "grid", placeItems: "center", color: "#fbbf24" }}>
+                  <Sparkles size={14} />
                 </div>
-                <span className="mono" style={{ fontSize: "0.7rem", fontWeight: 800, color: "#38bdf8", background: "rgba(56, 189, 248, 0.12)", padding: "0.28rem 0.6rem", borderRadius: "8px", flexShrink: 0 }}>
-                  LIVE SYNC
-                </span>
+                <div>
+                  <div className="mono" style={{ fontSize: "0.68rem", fontWeight: 800, color: "#fbbf24" }}>+{Math.floor(demoBill / 100)} PTS EARNED</div>
+                  <div style={{ fontSize: "0.66rem", color: "#94a3b8" }}>Bill Rs. {demoBill.toLocaleString()}</div>
+                </div>
+              </div>
+
+              {/* Floating Bottom-Right Orbiting Pill: Gmail E-Receipt */}
+              <div style={{
+                position: "absolute", bottom: "28px", right: "-6px", zIndex: 3,
+                background: "rgba(13, 17, 26, 0.94)", backdropFilter: "blur(12px)",
+                border: "1px solid rgba(56, 189, 248, 0.4)", borderRadius: "14px",
+                padding: "0.65rem 0.9rem", boxShadow: "0 18px 36px rgba(0,0,0,0.6)",
+                display: "flex", alignItems: "center", gap: "0.55rem"
+              }}>
+                <div style={{ width: 28, height: 28, borderRadius: "8px", background: "rgba(56,189,248,0.16)", display: "grid", placeItems: "center", color: "#38bdf8" }}>
+                  <Mail size={14} />
+                </div>
+                <div>
+                  <div style={{ fontSize: "0.7rem", fontWeight: 700, color: "#f8fafc" }}>E-Receipt Sent</div>
+                  <div className="mono" style={{ fontSize: "0.62rem", color: "#38bdf8" }}>QR LEDGER SYNCED</div>
+                </div>
               </div>
             </div>
           </main>
