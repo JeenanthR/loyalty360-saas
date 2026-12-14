@@ -149,7 +149,8 @@ export default function App() {
     if (isRegister && !isPasswordValid) return setError("Please satisfy all 5 password security rules.");
     setAuthLoading(true);
     try {
-      const data = await apiRequest(isRegister ? "/auth/register" : "/auth/login", "POST", formData);
+      const payload = portalMode === "customer" ? { ...formData, role: "customer" } : formData;
+      const data = await apiRequest(isRegister ? "/auth/register" : "/auth/login", "POST", payload);
       if (data.requiresVerification) {
         setPendingOtpEmail(data.email);
         setMessage(data.message);
@@ -179,6 +180,10 @@ export default function App() {
   };
 
   const completeLogin = (data) => {
+    if (portalMode === "customer" && data?.user?.role !== "customer") {
+      setError("Access Denied: Only Customer VIP accounts can sign in here. Please use Business / Staff Sign In.");
+      return;
+    }
     localStorage.setItem("loyalty360_token", data.token);
     localStorage.setItem("loyalty360_user", JSON.stringify(data.user));
     if (data.business) {
@@ -807,6 +812,7 @@ export default function App() {
                 </div>
               </div>
 
+              {portalMode !== "customer" && (
               {/* 4-Portal Interactive Role Pills */}
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.55rem" }}>
                 {[
@@ -840,6 +846,8 @@ export default function App() {
                   </button>
                 ))}
               </div>
+
+              )}
             </div>
           </div>
 
