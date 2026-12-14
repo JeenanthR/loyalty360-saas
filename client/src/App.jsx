@@ -149,7 +149,7 @@ export default function App() {
     if (isRegister && !isPasswordValid) return setError("Please satisfy all 5 password security rules.");
     setAuthLoading(true);
     try {
-      const payload = portalMode === "customer" ? { ...formData, role: "customer" } : formData;
+      const payload = portalMode === "customer" ? { ...formData, role: "customer", portalMode: "customer" } : { ...formData, portalMode: "general" };
       const data = await apiRequest(isRegister ? "/auth/register" : "/auth/login", "POST", payload);
       if (data.requiresVerification) {
         setPendingOtpEmail(data.email);
@@ -989,6 +989,24 @@ export default function App() {
                     <span style={{ color: pwChecks.lower ? "#34d399" : "#64748b", fontWeight: 600 }}>{pwChecks.lower ? "✓" : "○"} 1 Small (a-z)</span>
                     <span style={{ color: pwChecks.number ? "#34d399" : "#64748b", fontWeight: 600 }}>{pwChecks.number ? "✓" : "○"} 1 Number (0-9)</span>
                     <span style={{ color: pwChecks.special ? "#34d399" : "#64748b", fontWeight: 600, gridColumn: "span 2" }}>{pwChecks.special ? "✓" : "○"} 1 Symbol (@$!%*?&#)</span>
+                  </div>
+                )}
+
+                {error && (
+                  <div style={{
+                    background: "rgba(244, 63, 94, 0.16)",
+                    border: "1px solid rgba(244, 63, 94, 0.55)",
+                    color: "#fecdd3",
+                    padding: "0.75rem 0.9rem",
+                    borderRadius: "11px",
+                    fontSize: "0.8rem",
+                    fontWeight: 700,
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "0.5rem"
+                  }}>
+                    <AlertCircle size={16} style={{ flexShrink: 0 }} />
+                    <span>{error}</span>
                   </div>
                 )}
 
