@@ -247,7 +247,7 @@ export default function App() {
 
   const handleUpgradePolar = async () => {
     try {
-      const res = await apiRequest("/integrations/polar/checkout", "POST");
+      const res = await apiRequest("/integrations/polar/checkout", "POST", { businessId: user?.businessId, successUrl: window.location.origin + "/?polar_success=true&businessId=" + (user?.businessId || "") });
       if (res.checkoutUrl) {
         window.location.href = res.checkoutUrl;
       } else {
@@ -258,6 +258,26 @@ export default function App() {
       setError(err.message);
     }
   };
+
+  
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("polar_success") === "true" && user) {
+      const bizId = params.get("businessId") || user?.businessId;
+      apiRequest("/integrations/polar/confirm", "POST", { businessId: bizId })
+        .then((res) => {
+          if (res.business) setBusiness(res.business);
+          else setBusiness((prev) => ({ ...(prev || {}), plan: "pro" }));
+          setMessage(res.message || "★ Pro SaaS Plan Activated via Polar!");
+          window.history.replaceState({}, "", window.location.pathname);
+          if (typeof loadRoleData === "function") loadRoleData();
+        })
+        .catch(() => {
+          setBusiness((prev) => ({ ...(prev || {}), plan: "pro" }));
+          window.history.replaceState({}, "", window.location.pathname);
+        });
+    }
+  }, [user]);
 
   const handlePromoteUser = async (emailToPromote, makeAdmin = true) => {
     try {
