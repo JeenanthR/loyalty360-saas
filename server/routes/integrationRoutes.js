@@ -13,10 +13,10 @@ router.post("/polar/checkout", async (req, res) => {
     const lookupId = businessId || req.body?.ownerId || req.user?._id || req.user?.id;
     let business = null;
     if (lookupId && String(lookupId).match(/^[0-9a-fA-F]{24}$/)) {
-      business = await Business.findById(lookupId) || await Business.findOne({ ownerId: lookupId });
+      business = await Business.findById(lookupId) || await Business.findOne({ owner: lookupId });
     }
     if (!business && req.user) {
-      business = await Business.findOne({ ownerId: req.user._id || req.user.id }) || await Business.findById(req.user.businessId);
+      business = await Business.findOne({ owner: req.user._id || req.user.id }) || await Business.findById(req.user.businessId);
     }
     if (!business) return res.status(404).json({ success: false, message: "Business not found" });
 
@@ -29,8 +29,8 @@ router.post("/polar/checkout", async (req, res) => {
         },
         body: JSON.stringify({
           products: [process.env.POLAR_PRODUCT_ID],
-          success_url: successUrl || `http://localhost:5173/?polar_success=true&businessId=${businessId}`,
-          metadata: { businessId: businessId.toString() }
+          success_url: successUrl || `https://loyalty360-saas.vercel.app/?polar_success=true&businessId=${business._id}`,
+          metadata: { businessId: business._id.toString() }
         })
       });
 
@@ -65,14 +65,14 @@ router.post("/polar/checkout", async (req, res) => {
 // 2. POLAR SANDBOX: Confirm Checkout Return & Activate Pro Plan
 router.post("/polar/confirm", async (req, res) => {
   try {
-    const { businessId } = req.body;
+    const { businessId: business._id } = req.body;
     const lookupId = businessId || req.body?.ownerId || req.user?._id || req.user?.id;
     let business = null;
     if (lookupId && String(lookupId).match(/^[0-9a-fA-F]{24}$/)) {
-      business = await Business.findById(lookupId) || await Business.findOne({ ownerId: lookupId });
+      business = await Business.findById(lookupId) || await Business.findOne({ owner: lookupId });
     }
     if (!business && req.user) {
-      business = await Business.findOne({ ownerId: req.user._id || req.user.id }) || await Business.findById(req.user.businessId);
+      business = await Business.findOne({ owner: req.user._id || req.user.id }) || await Business.findById(req.user.businessId);
     }
     if (!business) return res.status(404).json({ success: false, message: "Business not found" });
 
@@ -80,7 +80,7 @@ router.post("/polar/confirm", async (req, res) => {
     await business.save();
 
     const sub = await Subscription.findOneAndUpdate(
-      { businessId },
+      { businessId: business._id },
       {
         plan: "pro",
         status: "active",
