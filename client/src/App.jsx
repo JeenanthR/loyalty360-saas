@@ -401,7 +401,7 @@ export default function App() {
           <circle cx="100" cy="100" r="82" stroke="#d1e8e2" strokeWidth="1" fill="none" strokeDasharray="4 4" />
           <circle cx="100" cy="100" r="64" stroke="#d1e8e2" strokeWidth="1.2" fill="none" />
           <circle cx="100" cy="100" r="46" stroke="#ffcb9a" strokeWidth="1" fill="none" strokeDasharray="2 3" />
-          <circle cx="100" cy="100" r="26" stroke="#ecfdf5" strokeWidth="1.4" fill="none" />
+          <circle cx="100" cy="100" r="26" stroke="rgba(17, 100, 102, 0.35)" strokeWidth="1.4" fill="none" />
           <circle cx="100" cy="100" r="6" fill="#d1e8e2" />
         </svg>
 
@@ -1036,7 +1036,7 @@ export default function App() {
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       {globalBanner?.active && globalBanner?.message && (
-        <div style={{ background: "linear-gradient(90deg, #059669, #047857)", color: "#ffffff", padding: "0.55rem 1.5rem", fontSize: "0.84rem", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem" }}>
+        <div style={{ background: "linear-gradient(90deg, #059669, #ffcb9a)", color: "#ffffff", padding: "0.55rem 1.5rem", fontSize: "0.84rem", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", gap: "0.5rem" }}>
           <Megaphone size={15} /> {globalBanner.message}
         </div>
       )}
@@ -1154,7 +1154,7 @@ export default function App() {
               <span style={{
                 display: "inline-flex", alignItems: "center", gap: "0.4rem",
                 fontSize: "0.75rem", fontWeight: 700, color: "#059669",
-                background: "#ecfdf5", padding: "0.32rem 0.75rem", borderRadius: "999px"
+                background: "rgba(17, 100, 102, 0.35)", padding: "0.32rem 0.75rem", borderRadius: "999px"
               }}>
                 <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#10b981" }} /> Cloud Synced
               </span>
@@ -1181,7 +1181,7 @@ export default function App() {
                   </div>
 
                   {business?.plan === "pro" ? (
-                    <span style={{ background: "#ecfdf5", color: "#059669", border: "1px solid #d1e8e2", padding: "0.52rem 0.9rem", borderRadius: "10px", fontWeight: 800, fontSize: "0.82rem" }}>
+                    <span style={{ background: "rgba(17, 100, 102, 0.35)", color: "#059669", border: "1px solid #d1e8e2", padding: "0.52rem 0.9rem", borderRadius: "10px", fontWeight: 800, fontSize: "0.82rem" }}>
                       ★ PRO SAAS ACTIVE
                     </span>
                   ) : (
@@ -1207,7 +1207,7 @@ export default function App() {
                     </div>
                     <div className="kpi-glass">
                       <div style={{ color: "#64748b", fontSize: "0.8rem", fontWeight: 600 }}>Points Redeemed</div>
-                      <div style={{ fontSize: "1.9rem", fontWeight: 800, marginTop: "0.35rem", color: "#4f46e5" }}>{analytics?.totalPointsRedeemed ?? 0}</div>
+                      <div style={{ fontSize: "1.9rem", fontWeight: 800, marginTop: "0.35rem", color: "#d9b08c" }}>{analytics?.totalPointsRedeemed ?? 0}</div>
                       <div style={{ color: "#64748b", fontSize: "0.76rem", marginTop: "0.25rem" }}>Rewards claimed in-store</div>
                     </div>
                     <div className="kpi-glass">
@@ -1260,7 +1260,7 @@ export default function App() {
                           <div key={r._id} style={{ border: "1px solid #e2e8f0", borderRadius: "14px", padding: "1rem", background: "#27302c" }}>
                             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                               <Gift size={17} color="#059669" />
-                              <span style={{ background: "#ecfdf5", color: "#059669", fontWeight: 800, fontSize: "0.74rem", padding: "0.2rem 0.6rem", borderRadius: "999px" }}>{r.pointsRequired} PTS</span>
+                              <span style={{ background: "rgba(17, 100, 102, 0.35)", color: "#059669", fontWeight: 800, fontSize: "0.74rem", padding: "0.2rem 0.6rem", borderRadius: "999px" }}>{r.pointsRequired} PTS</span>
                             </div>
                             <div style={{ fontWeight: 800, fontSize: "0.95rem", marginTop: "0.55rem" }}>{r.title || r.name || r.rewardTitle || "Store Reward"}</div>
                             <div style={{ fontSize: "0.78rem", color: "#64748b", marginTop: "0.2rem" }}>{r.description || "Redeemable in-store"}</div>
@@ -1282,7 +1282,7 @@ export default function App() {
                         ) : transactions.map((tx) => (
                           <tr key={tx._id}>
                             <td>{tx.customer?.email || "Member"}</td>
-                            <td><span style={{ padding: "0.22rem 0.65rem", borderRadius: "999px", fontSize: "0.74rem", fontWeight: 700, background: tx.type === "earn" ? "#ecfdf5" : "#eef2ff", color: tx.type === "earn" ? "#059669" : "#4f46e5" }}>{tx.type.toUpperCase()}</span></td>
+                            <td><span style={{ padding: "0.22rem 0.65rem", borderRadius: "999px", fontSize: "0.74rem", fontWeight: 700, background: tx.type === "earn" ? "rgba(17, 100, 102, 0.35)" : "rgba(17, 100, 102, 0.35)", color: tx.type === "earn" ? "#059669" : "#d9b08c" }}>{tx.type.toUpperCase()}</span></td>
                             <td className="mono" style={{ fontWeight: 700 }}>{tx.type === "earn" ? `+${tx.points}` : `-${tx.points}`}</td>
                             <td>{tx.amountSpent ? `Rs. ${tx.amountSpent}` : "-"}</td>
                             <td style={{ color: "#64748b" }}>{new Date(tx.createdAt).toLocaleDateString()}</td>
@@ -1304,7 +1304,7 @@ export default function App() {
                       <div key={r._id} style={{ border: "1px solid #e2e8f0", borderRadius: "16px", padding: "1.2rem", background: "#27302c" }}>
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                           <Gift size={20} color="#059669" />
-                          <span style={{ background: "#ecfdf5", color: "#059669", fontWeight: 800, fontSize: "0.78rem", padding: "0.25rem 0.65rem", borderRadius: "999px" }}>{r.pointsRequired} PTS</span>
+                          <span style={{ background: "rgba(17, 100, 102, 0.35)", color: "#059669", fontWeight: 800, fontSize: "0.78rem", padding: "0.25rem 0.65rem", borderRadius: "999px" }}>{r.pointsRequired} PTS</span>
                         </div>
                         <div style={{ fontWeight: 800, fontSize: "1.02rem", marginTop: "0.75rem" }}>{r.title || r.name || r.rewardTitle || "Store Reward"}</div>
                         <div style={{ fontSize: "0.82rem", color: "#64748b", marginTop: "0.25rem" }}>{r.description || "Redeemable in-store at POS"}</div>
@@ -1373,15 +1373,15 @@ export default function App() {
                         <td>
                           <span style={{
                             padding: "0.2rem 0.6rem", borderRadius: "999px", fontSize: "0.72rem", fontWeight: 800,
-                            background: tx.type === "earn" ? "#ecfdf5" : "#eef2ff",
-                            color: tx.type === "earn" ? "#059669" : "#4f46e5"
+                            background: tx.type === "earn" ? "rgba(17, 100, 102, 0.35)" : "rgba(17, 100, 102, 0.35)",
+                            color: tx.type === "earn" ? "#059669" : "#d9b08c"
                           }}>
                             {(tx.type || "EARN").toUpperCase()}
                           </span>
                         </td>
                         <td className="mono" style={{ fontSize: "0.8rem" }}>{tx.customer?.email || tx.customerEmail || "Member"}</td>
                         <td className="mono">Rs. {Number(tx.amountSpent || tx.amount || 0).toLocaleString()}</td>
-                        <td className="mono" style={{ fontWeight: 800, color: tx.type === "earn" ? "#059669" : "#dc2626" }}>
+                        <td className="mono" style={{ fontWeight: 800, color: tx.type === "earn" ? "#059669" : "#ffcb9a" }}>
                           {tx.type === "earn" ? `+${tx.points}` : `-${tx.points}`} pts
                         </td>
                         <td style={{ color: "#64748b", fontSize: "0.8rem" }}>
@@ -1491,7 +1491,7 @@ export default function App() {
           {user.role === "customer" && (
             activeTab === "vouchers" ? (
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: "1.4rem", alignItems: "start" }}>
-                <div className="bento" style={{ background: "linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%)", borderColor: "#d1e8e2" }}>
+                <div className="bento" style={{ background: "linear-gradient(135deg, #2c3531 0%, #116466 100%)", borderColor: "#d1e8e2" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", color: "#059669", fontWeight: 800, fontSize: "0.82rem" }}>
                     <Ticket size={16} /> INSTANT REWARD VOUCHER GENERATOR
                   </div>
@@ -1512,8 +1512,8 @@ export default function App() {
                   {generatedVoucher && (
                     <div style={{ background: "#0b1722", border: "2px dashed #059669", borderRadius: "14px", padding: "1rem", marginTop: "1rem", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                       <div>
-                        <div style={{ fontSize: "0.72rem", color: "#047857", fontWeight: 800 }}>ACTIVE VOUCHER CODE • SHOW AT POS</div>
-                        <div className="mono" style={{ fontSize: "1.35rem", fontWeight: 800, color: "#065f46", marginTop: "0.15rem" }}>{generatedVoucher}</div>
+                        <div style={{ fontSize: "0.72rem", color: "#ffcb9a", fontWeight: 800 }}>ACTIVE VOUCHER CODE • SHOW AT POS</div>
+                        <div className="mono" style={{ fontSize: "1.35rem", fontWeight: 800, color: "#d1e8e2", marginTop: "0.15rem" }}>{generatedVoucher}</div>
                       </div>
                       <button
                         type="button"
@@ -1607,10 +1607,10 @@ export default function App() {
                 </div>
 
                 {generatedVoucher && (
-                  <div style={{ background: "#ecfdf5", border: "1px dashed #059669", borderRadius: "12px", padding: "0.85rem", marginBottom: "1rem", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <div style={{ background: "rgba(17, 100, 102, 0.35)", border: "1px dashed #059669", borderRadius: "12px", padding: "0.85rem", marginBottom: "1rem", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                     <div>
-                      <div style={{ fontSize: "0.72rem", color: "#047857", fontWeight: 700 }}>SHOW AT CASHIER COUNTER</div>
-                      <div className="mono" style={{ fontSize: "1.15rem", fontWeight: 800, color: "#065f46" }}>{generatedVoucher}</div>
+                      <div style={{ fontSize: "0.72rem", color: "#ffcb9a", fontWeight: 700 }}>SHOW AT CASHIER COUNTER</div>
+                      <div className="mono" style={{ fontSize: "1.15rem", fontWeight: 800, color: "#d1e8e2" }}>{generatedVoucher}</div>
                     </div>
                     <Copy size={16} style={{ cursor: "pointer", color: "#059669" }} onClick={() => { navigator.clipboard.writeText(generatedVoucher); setMessage("Voucher code copied!"); }} />
                   </div>
@@ -1680,7 +1680,7 @@ export default function App() {
                   </div>
                   <div className="kpi-glass">
                     <div style={{ color: "#64748b", fontSize: "0.8rem" }}>Suspended Tenants</div>
-                    <div style={{ fontSize: "1.45rem", fontWeight: 800, color: (adminOverview?.businesses || []).filter(b => !b.isActive).length > 0 ? "#dc2626" : "#059669", marginTop: "0.2rem" }}>
+                    <div style={{ fontSize: "1.45rem", fontWeight: 800, color: (adminOverview?.businesses || []).filter(b => !b.isActive).length > 0 ? "#ffcb9a" : "#059669", marginTop: "0.2rem" }}>
                       {(adminOverview?.businesses || []).filter(b => !b.isActive).length}
                     </div>
                     <div style={{ fontSize: "0.74rem", color: "#64748b", marginTop: "0.2rem" }}>Zero fraud flags detected</div>
@@ -1708,8 +1708,8 @@ export default function App() {
                             <td>
                               <span style={{
                                 padding: "0.22rem 0.6rem", borderRadius: "999px", fontSize: "0.72rem", fontWeight: 800,
-                                background: isPending ? "#d1e8e2" : isHighPriv ? "#eef2ff" : "#ecfdf5",
-                                color: isPending ? "#b45309" : isHighPriv ? "#4f46e5" : "#059669"
+                                background: isPending ? "#d1e8e2" : isHighPriv ? "rgba(17, 100, 102, 0.35)" : "rgba(17, 100, 102, 0.35)",
+                                color: isPending ? "#b45309" : isHighPriv ? "#d9b08c" : "#059669"
                               }}>
                                 {isPending ? "WARN" : isHighPriv ? "PRIVILEGED" : "CLEAR"}
                               </span>
@@ -1730,8 +1730,8 @@ export default function App() {
                           <td>
                             <span style={{
                               padding: "0.22rem 0.6rem", borderRadius: "999px", fontSize: "0.72rem", fontWeight: 800,
-                              background: b.isActive ? "#ecfdf5" : "#fee2e2",
-                              color: b.isActive ? "#059669" : "#dc2626"
+                              background: b.isActive ? "rgba(17, 100, 102, 0.35)" : "#fee2e2",
+                              color: b.isActive ? "#059669" : "#ffcb9a"
                             }}>
                               {b.isActive ? "ACTIVE" : "LOCKED"}
                             </span>
@@ -1777,8 +1777,8 @@ export default function App() {
                             <td>
                               <span style={{
                                 padding: "0.2rem 0.6rem", borderRadius: "999px", fontSize: "0.72rem", fontWeight: 800,
-                                background: isFlagged ? "#fee2e2" : "#ecfdf5",
-                                color: isFlagged ? "#dc2626" : "#059669"
+                                background: isFlagged ? "#fee2e2" : "rgba(17, 100, 102, 0.35)",
+                                color: isFlagged ? "#ffcb9a" : "#059669"
                               }}>
                                 {isFlagged ? "FLAGGED (≥500)" : "NORMAL"}
                               </span>
@@ -1817,7 +1817,7 @@ export default function App() {
                 <div className="kpi-glass"><div style={{ color: "#64748b", fontSize: "0.8rem" }}>Total Tenants</div><div style={{ fontSize: "1.85rem", fontWeight: 800 }}>{adminOverview?.totalBusinesses ?? 0}</div></div>
                 <div className="kpi-glass"><div style={{ color: "#64748b", fontSize: "0.8rem" }}>Platform Users</div><div style={{ fontSize: "1.85rem", fontWeight: 800 }}>{adminOverview?.totalUsers ?? 0}</div></div>
                 <div className="kpi-glass"><div style={{ color: "#64748b", fontSize: "0.8rem" }}>Pro Subscriptions</div><div style={{ fontSize: "1.85rem", fontWeight: 800, color: "#059669" }}>{adminOverview?.proBusinesses ?? 0}</div></div>
-                <div className="kpi-glass"><div style={{ color: "#64748b", fontSize: "0.8rem" }}>Super Admins</div><div style={{ fontSize: "1.85rem", fontWeight: 800, color: "#4f46e5" }}>{(platformUsers || []).filter((u) => u.role === "admin").length}</div></div>
+                <div className="kpi-glass"><div style={{ color: "#64748b", fontSize: "0.8rem" }}>Super Admins</div><div style={{ fontSize: "1.85rem", fontWeight: 800, color: "#d9b08c" }}>{(platformUsers || []).filter((u) => u.role === "admin").length}</div></div>
               </div>
 
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(360px, 1fr))", gap: "1.25rem" }}>
@@ -1910,8 +1910,8 @@ export default function App() {
                         <td>
                           <span style={{
                             padding: "0.22rem 0.65rem", borderRadius: "999px", fontSize: "0.74rem", fontWeight: 700, textTransform: "uppercase",
-                            background: u.role === "admin" ? "#eef2ff" : "#f1f5f9",
-                            color: u.role === "admin" ? "#4f46e5" : "#475569"
+                            background: u.role === "admin" ? "rgba(17, 100, 102, 0.35)" : "#f1f5f9",
+                            color: u.role === "admin" ? "#d9b08c" : "#475569"
                           }}>
                             {u.role}
                           </span>
@@ -1963,7 +1963,7 @@ export default function App() {
                         <td>
                           <span style={{
                             padding: "0.2rem 0.6rem", borderRadius: "999px", fontSize: "0.74rem", fontWeight: 800, textTransform: "uppercase",
-                            background: b.plan === "pro" ? "#ecfdf5" : "#f1f5f9",
+                            background: b.plan === "pro" ? "rgba(17, 100, 102, 0.35)" : "#f1f5f9",
                             color: b.plan === "pro" ? "#059669" : "#64748b"
                           }}>
                             {b.plan}
@@ -2035,8 +2035,8 @@ export default function App() {
         </main>
       </div>
 
-      {error && <div className="toast-box" style={{ background: "rgba(239, 68, 68, 0.14)", color: "#991b1b", border: "1px solid #fecaca" }}><AlertCircle size={17} /> {error}</div>}
-      {message && <div className="toast-box" style={{ background: "#ecfdf5", color: "#065f46", border: "1px solid #d1e8e2" }}><CheckCircle2 size={17} /> {message}</div>}
+      {error && <div className="toast-box" style={{ background: "rgba(239, 68, 68, 0.14)", color: "#ffcb9a", border: "1px solid #fecaca" }}><AlertCircle size={17} /> {error}</div>}
+      {message && <div className="toast-box" style={{ background: "rgba(17, 100, 102, 0.35)", color: "#d1e8e2", border: "1px solid #d1e8e2" }}><CheckCircle2 size={17} /> {message}</div>}
     </div>
   );
 }
