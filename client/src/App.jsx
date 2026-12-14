@@ -15,7 +15,7 @@ export default function App() {
   const [availableStores, setAvailableStores] = useState([]);
 
   useEffect(() => {
-    fetch((import.meta.env.VITE_API_URL || "http://localhost:5000/api") + "/auth/stores")
+    fetch((import.meta.env.VITE_API_URL || "https://loyalty360-saas-server.vercel.app/api") + "/auth/stores")
       .then((r) => r.json())
       .then((list) => {
         if (Array.isArray(list)) {
@@ -64,7 +64,7 @@ export default function App() {
   const [generatedVoucher, setGeneratedVoucher] = useState(null);
 
   useEffect(() => {
-    fetch((import.meta.env.VITE_API_URL || "http://localhost:5000/api") + "/auth/stores")
+    fetch((import.meta.env.VITE_API_URL || "https://loyalty360-saas-server.vercel.app/api") + "/auth/stores")
       .then((r) => r.json())
       .then((list) => {
         if (Array.isArray(list)) {
