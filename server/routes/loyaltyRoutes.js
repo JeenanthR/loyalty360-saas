@@ -161,8 +161,10 @@ router.post("/earn", async (req, res) => {
 
     const resolvedCustId = customerUser._id;
     const resolvedBizId = business._id;
-    const rate = Number(business.pointsPerCurrency || 0.01);
-    const pointsEarned = Math.max(1, Math.floor(Number(amountSpent) * rate));
+    const pointsEarned = Math.floor(Number(amountSpent) / 1000);
+    if (pointsEarned < 1) {
+      return res.status(400).json({ success: false, message: "Minimum bill amount is Rs. 1,000 to earn 1 point." });
+    }
 
     let account = await CustomerAccount.findOne({ customer: resolvedCustId, business: resolvedBizId });
     if (!account) {
@@ -211,6 +213,7 @@ router.post("/earn", async (req, res) => {
       success: true,
       message: `+${pointsEarned} points added & E-Receipt emailed to ${customerUser.email}!`,
       pointsEarned,
+      amountSpent: Number(amountSpent),
       pointsBalance: account.pointsBalance,
       transaction
     });

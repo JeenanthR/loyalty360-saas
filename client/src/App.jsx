@@ -68,7 +68,7 @@ export default function App() {
   // Forms & Interactive POS / Customer states
   const [rewardForm, setRewardForm] = useState({ title: "", pointsRequired: 100, description: "" });
   const [custRegForm, setCustRegForm] = useState({ name: "", email: "", phone: "" });
-  const [posForm, setPosForm] = useState({ customerEmail: "", amountSpent: 1500, rewardId: "" });
+  const [posForm, setPosForm] = useState({ customerEmail: "", amountSpent: 1000, rewardId: "" });
   const [posMode, setPosMode] = useState("earn");
   const [lastPosReceipt, setLastPosReceipt] = useState(null);
   const [generatedVoucher, setGeneratedVoucher] = useState(null);
@@ -247,7 +247,7 @@ export default function App() {
     e.preventDefault();
     try {
       if (posMode === "earn") {
-        const pts = Math.floor(Number(posForm.amountSpent) / 100);
+        const pts = Math.floor(Number(posForm.amountSpent) / 1000);
         const res = await apiRequest("/loyalty/earn", "POST", {
           customerEmail: posForm.customerEmail,
           amountSpent: Number(posForm.amountSpent),
@@ -260,7 +260,7 @@ export default function App() {
           type: "EARN",
           amountSpent: Number(posForm.amountSpent),
           points: pts,
-          newBalance: res.account?.pointsBalance ?? pts,
+          newBalance: res.pointsBalance ?? res.account?.pointsBalance ?? pts,
           time: new Date().toLocaleTimeString()
         });
         setMessage(res.message || "Points issued & E-Receipt emailed!");
@@ -582,7 +582,7 @@ export default function App() {
                     id: 0,
                     tag: "01 • POS ENGINE",
                     title: "Cashier Till Sync",
-                    metric: "1 PT / Rs. 100",
+                    metric: "1 PT / Rs. 1,000",
                     endpoint: "POST /api/loyalty/earn",
                     detail: "Atomic bill calculation & instant tenant ledger write in < 45ms.",
                     color: "#38bdf8"
@@ -1401,7 +1401,7 @@ export default function App() {
                             <td>{tx.customer?.email || "Member"}</td>
                             <td><span style={{ padding: "0.22rem 0.65rem", borderRadius: "999px", fontSize: "0.74rem", fontWeight: 700, background: tx.type === "earn" ? "rgba(6, 182, 212, 0.14)" : "rgba(6, 182, 212, 0.14)", color: tx.type === "earn" ? "#0284c7" : "#a78bfa" }}>{tx.type.toUpperCase()}</span></td>
                             <td className="mono" style={{ fontWeight: 700 }}>{tx.type === "earn" ? `+${tx.points}` : `-${tx.points}`}</td>
-                            <td>{tx.amountSpent ? `Rs. ${tx.amountSpent}` : "-"}</td>
+                            <td className="mono" style={{ fontWeight: 600 }}>{tx.amountSpent ? `Rs. ${Number(tx.amountSpent).toLocaleString()}` : "-"}</td>
                             <td style={{ color: "#64748b" }}>{new Date(tx.createdAt).toLocaleDateString()}</td>
                           </tr>
                         ))}
@@ -1530,7 +1530,7 @@ export default function App() {
                     <>
                       <input type="number" placeholder="Bill Amount (LKR)" value={posForm.amountSpent} onChange={(e) => setPosForm({ ...posForm, amountSpent: e.target.value })} required />
                       <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-                        {[500, 1000, 2500, 5000, 10000].map((amt) => (
+                        {[1000, 2000, 3000, 5000, 10000].map((amt) => (
                           <button key={amt} type="button" onClick={() => setPosForm({ ...posForm, amountSpent: amt })} className="btn btn-outline" style={{ padding: "0.4rem 0.75rem", fontSize: "0.78rem" }}>
                             Rs. {amt.toLocaleString()}
                           </button>
@@ -1547,7 +1547,7 @@ export default function App() {
                   )}
 
                   <button type="submit" className="btn btn-emerald" style={{ padding: "0.92rem", fontSize: "0.94rem" }}>
-                    <Mail size={16} /> {posMode === "earn" ? `Issue ${Math.floor(posForm.amountSpent / 100)} Points & Email Receipt` : "Confirm Redemption & Email Receipt"}
+                    <Mail size={16} /> {posMode === "earn" ? `Issue ${Math.floor((posForm.amountSpent || 0) / 1000)} Point${Math.floor((posForm.amountSpent || 0) / 1000) === 1 ? "" : "s"} & Email Receipt` : "Confirm Redemption & Email Receipt"}
                   </button>
                 </form>
               </div>
@@ -1583,11 +1583,11 @@ export default function App() {
                       </div>
                     )}
                     <div style={{ display: "flex", justifyContent: "space-between", borderTop: "1px dashed #94a3b8", paddingTop: "0.55rem", marginTop: "0.3rem", fontSize: "0.92rem" }}>
-                      <span>POINTS DELTA:</span>
+                      <span>POINTS EARNED (Rs. 1,000 = 1 PT):</span>
                       <strong style={{ color: "#0284c7" }}>
                         {lastPosReceipt
                           ? (lastPosReceipt.type === "EARN" ? `+${lastPosReceipt.points} PTS` : `-${lastPosReceipt.points} PTS`)
-                          : `+${Math.floor((posForm.amountSpent || 0) / 100)} PTS`}
+                          : `+${Math.floor((posForm.amountSpent || 0) / 1000)} PTS`}
                       </strong>
                     </div>
                     {lastPosReceipt && (

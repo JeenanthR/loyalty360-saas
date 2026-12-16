@@ -25,7 +25,7 @@ export const sendLoyaltyReceiptEmail = async ({
 
     const isEarn = type === "earn";
     const subject = isEarn
-      ? `+${points} Loyalty Points Earned at ${businessName}!`
+      ? `+${points} Point${points > 1 ? 's' : ''} Earned (Bill: Rs. ${Number(amountSpent).toLocaleString()}) at ${businessName}!`
       : `Reward Redeemed: ${rewardTitle} at ${businessName}`;
 
     const receiptId = "L360-" + Math.floor(100000 + Math.random() * 900000);
@@ -52,8 +52,9 @@ export const sendLoyaltyReceiptEmail = async ({
               ${isEarn ? "Points Credited" : "Reward Claimed"}
             </div>
             <div style="font-size: 32px; font-weight: 800; color: ${isEarn ? "#059669" : "#4f46e5"}; margin: 4px 0;">
-              ${isEarn ? `+${points} PTS` : `-${points} PTS`}
+              ${isEarn ? `+${points} PT${points > 1 ? "S" : ""}` : `-${points} PTS`}
             </div>
+            ${isEarn ? `<div style="font-size: 15px; font-weight: 700; color: #065f46; margin-top: 4px;">Bill Amount: Rs. ${Number(amountSpent).toLocaleString()} (Rs. 1,000 = 1 PT)</div>` : ""}
             ${!isEarn && rewardTitle ? `<div style="font-size: 14px; font-weight: 700; color: #1e1b4b;">${rewardTitle}</div>` : ""}
           </div>
 
