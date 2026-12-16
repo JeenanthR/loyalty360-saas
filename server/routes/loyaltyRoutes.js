@@ -307,16 +307,20 @@ router.post("/earn", async (req, res) => {
       tier
     });
 
-    await sendLoyaltyNotification({
+    const waNotif = await sendLoyaltyNotification({
       businessId: resolvedBizId,
       customerId: resolvedCustId,
       type: "purchase",
+      billAmount: Number(amountSpent || 0),
+      pointsDelta: `+${pointsEarned} PTS`,
+      newBalance: account.pointsBalance,
       message: `Hi ${customerUser.name}! You earned ${pointsEarned} pts at ${business.businessName}. New balance: ${account.pointsBalance} pts.`
     });
 
     res.status(200).json({
       success: true,
-      message: `+${pointsEarned} points added & E-Receipt emailed to ${customerUser.email}!`,
+      message: `+${pointsEarned} points added & E-Receipt sent to ${customerUser.email} (WhatsApp: ${waNotif?.status || "skipped"})!`,
+      whatsappStatus: waNotif?.status || "skipped",
       pointsEarned,
       amountSpent: Number(amountSpent),
       pointsBalance: account.pointsBalance,
@@ -398,10 +402,13 @@ router.post("/redeem", async (req, res) => {
       tier
     });
 
-    await sendLoyaltyNotification({
+    const waNotif = await sendLoyaltyNotification({
       businessId: business._id,
       customerId: customerUser._id,
       type: "redemption",
+      billAmount: 0,
+      pointsDelta: `-${reward.pointsRequired} PTS (${reward.title || reward.name})`,
+      newBalance: account.pointsBalance,
       message: `Reward redeemed: "${reward.title || reward.name}" (-${reward.pointsRequired} pts). Remaining balance: ${account.pointsBalance} pts.`
     });
 
