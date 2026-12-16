@@ -30,7 +30,17 @@ router.get("/store-customers", async (req, res) => {
       business = await Business.findById(lookupId) || await Business.findOne({ owner: lookupId });
     }
     if (!business && staffUser) {
-      business = await Business.findOne({ owner: staffUser._id }) || await Business.findById(staffUser.businessId);
+      business = await Business.findOne({ owner: staffUser._id }) || (staffUser.businessId ? await Business.findById(staffUser.businessId) : null);
+    }
+    if (!business && req.query.businessName) {
+      business = await Business.findOne({ businessName: req.query.businessName.trim() });
+    }
+    if (!business) {
+      business = await Business.findOne({ isActive: true }).sort({ createdAt: -1 });
+      if (business && staffUser && !staffUser.businessId) {
+        staffUser.businessId = business._id;
+        await staffUser.save();
+      }
     }
     if (!business) {
       return res.status(404).json({ success: false, message: "Store not found", customers: [] });
