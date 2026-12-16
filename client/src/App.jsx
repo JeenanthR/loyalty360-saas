@@ -50,6 +50,20 @@ export default function App() {
     fetchStoresList();
   }, [authView, isRegister, formData.role]);
 
+
+  useEffect(() => {
+    if (!user || user.role !== "cashier") return;
+    const bId = typeof user.businessId === "object" ? (user.businessId?._id || "") : (user.businessId || "");
+    const bName = business?.businessName || "";
+    apiRequest(`/loyalty/store-customers?businessId=${bId}&businessName=${encodeURIComponent(bName)}`)
+      .then((res) => {
+        if (res?.customers && Array.isArray(res.customers)) {
+          setStoreCustomers(res.customers);
+        }
+      })
+      .catch(() => {});
+  }, [user, business]);
+
   // Dashboard states
   const [analytics, setAnalytics] = useState(null);
   const [rewards, setRewards] = useState([]);
