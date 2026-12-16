@@ -14,21 +14,7 @@ export default function App() {
   const [user, setUser] = useState(() => JSON.parse(localStorage.getItem("loyalty360_user") || "null"));
   const [availableStores, setAvailableStores] = useState([]);
 
-  const fetchStoresList = async () => {
-    try {
-      const list = await apiRequest("/auth/stores");
-      if (Array.isArray(list)) {
-        setAvailableStores(list);
-        if (list.length > 0) {
-          setFormData((prev) => ({ ...prev, businessId: prev.businessId || list[0]._id }));
-        }
-      }
-    } catch {}
-  };
 
-  useEffect(() => {
-    fetchStoresList();
-  }, [authView, isRegister, formData.role]);
   const [business, setBusiness] = useState(() => JSON.parse(localStorage.getItem("loyalty360_business") || "null"));
   const [isRegister, setIsRegister] = useState(false);
   const [authView, setAuthView] = useState("landing");
@@ -47,6 +33,22 @@ export default function App() {
     name: "", email: "", password: "", role: "business",
     businessName: "", businessId: "", phone: "", whatsappOptIn: true
   });
+
+  const fetchStoresList = async () => {
+    try {
+      const list = await apiRequest("/auth/stores");
+      if (Array.isArray(list)) {
+        setAvailableStores(list);
+        if (list.length > 0) {
+          setFormData((prev) => ({ ...prev, businessId: prev.businessId || list[0]._id }));
+        }
+      }
+    } catch {}
+  };
+
+  useEffect(() => {
+    fetchStoresList();
+  }, [authView, isRegister, formData.role]);
 
   // Dashboard states
   const [analytics, setAnalytics] = useState(null);
