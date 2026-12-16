@@ -307,7 +307,7 @@ router.post("/earn", async (req, res) => {
       tier
     });
 
-    const waNotif = await sendLoyaltyNotification({
+    const waNotif = const waNotif = await sendLoyaltyNotification({ billAmount: Number(amountSpent || 0), pointsDelta: `+${pointsEarned} PTS`, newBalance: account.pointsBalance,
       businessId: resolvedBizId,
       customerId: resolvedCustId,
       type: "purchase",

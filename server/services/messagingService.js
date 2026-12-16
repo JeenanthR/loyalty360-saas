@@ -56,8 +56,7 @@ export const sendLoyaltyNotification = async ({ businessId, customerId, type, me
         body: JSON.stringify({
           messaging_product: "whatsapp",
           to: digitsOnly,
-          type: "text",
-          text: { body: receiptText }
+          type: "template", template: { name: "hello_world", language: { code: "en_US" } }
         })
       });
 
