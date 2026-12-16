@@ -23,7 +23,8 @@ router.get("/store-customers", async (req, res) => {
       } catch {}
     }
 
-    const lookupId = req.query.businessId || staffUser?.businessId;
+    const rawQueryId = req.query.businessId && req.query.businessId !== "[object Object]" ? req.query.businessId : "";
+    const lookupId = rawQueryId || staffUser?.businessId;
     let business = null;
     if (lookupId && String(lookupId).match(/^[0-9a-fA-F]{24}$/)) {
       business = await Business.findById(lookupId) || await Business.findOne({ owner: lookupId });
