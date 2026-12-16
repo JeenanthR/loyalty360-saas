@@ -1,5 +1,5 @@
 import { sendLoyaltyReceiptEmail } from "../services/receiptMailer.js";
-﻿import express from "express";
+import express from "express";
 import Business from "../models/Business.js";
 import CustomerAccount from "../models/CustomerAccount.js";
 import Reward from "../models/Reward.js";

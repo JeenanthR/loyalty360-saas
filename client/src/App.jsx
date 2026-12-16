@@ -206,8 +206,16 @@ export default function App() {
 
   const handleCreateReward = async (e) => {
     e.preventDefault();
+    setError("");
     try {
-      await apiRequest("/loyalty/rewards", "POST", { ...rewardForm, businessId: user.businessId });
+      const res = await apiRequest("/loyalty/rewards", "POST", {
+        ...rewardForm,
+        businessId: user?.businessId || business?._id,
+        ownerId: user?.id || user?._id
+      });
+      if (res?.reward) {
+        setRewards((prev) => [res.reward, ...prev]);
+      }
       setRewardForm({ title: "", pointsRequired: 100, description: "" });
       setMessage("New reward published to catalog!");
       loadRoleData();
