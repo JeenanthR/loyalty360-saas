@@ -8,6 +8,73 @@ import { sendLoyaltyNotification } from "../services/messagingService.js";
 
 const router = express.Router();
 
+// 1b. Business Owner pre-registers a Customer for their store
+router.post("/register-customer", async (req, res) => {
+  try {
+    const { businessId, ownerId, name, email, phone } = req.body;
+    const cleanEmail = email?.trim().toLowerCase();
+    if (!name || !cleanEmail) {
+      return res.status(400).json({ success: false, message: "Customer name and email are required." });
+    }
+
+    let resolvedBizId = businessId;
+    if (!resolvedBizId && ownerId) {
+      const biz = await Business.findOne({ owner: ownerId });
+      if (biz) resolvedBizId = biz._id;
+    }
+    const business = resolvedBizId ? await Business.findById(resolvedBizId) : null;
+    if (!business) {
+      return res.status(404).json({ success: false, message: "Store business not found." });
+    }
+
+    const { default: User } = await import("../models/User.js");
+    const { default: bcrypt } = await import("bcryptjs");
+
+    let customerUser = await User.findOne({ email: cleanEmail });
+    if (customerUser && customerUser.role !== "customer") {
+      return res.status(400).json({ success: false, message: "This email belongs to a staff/business account." });
+    }
+
+    if (!customerUser) {
+      const tempPass = await bcrypt.hash("Pending@" + Math.random().toString(36).slice(2, 10), 10);
+      customerUser = await User.create({
+        name: name.trim(),
+        email: cleanEmail,
+        password: tempPass,
+        role: "customer",
+        businessId: business._id,
+        phone: phone || "",
+        whatsappOptIn: true,
+        isVerified: false,
+        otpCode: null
+      });
+    } else if (!customerUser.businessId) {
+      customerUser.businessId = business._id;
+      if (phone) customerUser.phone = phone;
+      await customerUser.save();
+    }
+
+    let account = await CustomerAccount.findOne({ customer: customerUser._id, business: business._id });
+    if (!account) {
+      account = await CustomerAccount.create({
+        customer: customerUser._id,
+        business: business._id,
+        pointsBalance: 0,
+        totalEarned: 0
+      });
+    }
+
+    res.status(201).json({
+      success: true,
+      message: `Customer ${customerUser.name} (${cleanEmail}) registered to ${business.businessName}! They can now activate their account via Gmail OTP.`,
+      customer: { id: customerUser._id, name: customerUser.name, email: customerUser.email, isVerified: customerUser.isVerified }
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+});
+
+
 // 1. Get all active businesses
 router.get("/businesses", async (req, res) => {
   try {

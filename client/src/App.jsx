@@ -67,6 +67,7 @@ export default function App() {
 
   // Forms & Interactive POS / Customer states
   const [rewardForm, setRewardForm] = useState({ title: "", pointsRequired: 100, description: "" });
+  const [custRegForm, setCustRegForm] = useState({ name: "", email: "", phone: "" });
   const [posForm, setPosForm] = useState({ customerEmail: "", amountSpent: 1500, rewardId: "" });
   const [posMode, setPosMode] = useState("earn");
   const [lastPosReceipt, setLastPosReceipt] = useState(null);
@@ -202,6 +203,24 @@ export default function App() {
     localStorage.clear();
     setUser(null);
     setBusiness(null);
+  };
+
+
+  const handleRegisterStoreCustomer = async (e) => {
+    e.preventDefault();
+    setError("");
+    try {
+      const res = await apiRequest("/loyalty/register-customer", "POST", {
+        ...custRegForm,
+        businessId: user?.businessId || business?._id,
+        ownerId: user?.id || user?._id
+      });
+      setCustRegForm({ name: "", email: "", phone: "" });
+      setMessage(res.message || "Customer registered! Ask them to activate via Customer Portal OTP.");
+      loadRoleData();
+    } catch (err) {
+      setError(err.message);
+    }
   };
 
   const handleCreateReward = async (e) => {
@@ -931,7 +950,7 @@ export default function App() {
                     </div>
                     {portalMode === "customer" ? (
                       <div style={{ background: "rgba(6, 182, 212, 0.14)", border: "1px solid rgba(56, 189, 248, 0.35)", borderRadius: "10px", padding: "0.65rem 0.85rem", fontSize: "0.78rem", color: "#38bdf8", fontWeight: 700 }}>
-                        ✓ Registering as VIP Customer Member
+                        ✓ Activate Pre-Registered Store Membership (Gmail OTP)
                       </div>
                     ) : (
                       <div>
@@ -1324,6 +1343,19 @@ export default function App() {
                         <input type="number" placeholder="Points Required" value={rewardForm.pointsRequired} onChange={(e) => setRewardForm({ ...rewardForm, pointsRequired: Number(e.target.value) })} required />
                         <input type="text" placeholder="Short description" value={rewardForm.description} onChange={(e) => setRewardForm({ ...rewardForm, description: e.target.value })} />
                         <button type="submit" className="btn btn-primary"><Plus size={16} /> Publish to Store Catalog</button>
+                      </form>
+                    </div>
+
+                    <div className="bento">
+                      <h3 style={{ fontSize: "1rem", fontWeight: 800, marginBottom: "0.35rem" }}>Register Store Customer</h3>
+                      <p style={{ fontSize: "0.75rem", color: "#94a3b8", marginBottom: "0.85rem" }}>
+                        Pre-enroll customer email so they can activate their VIP wallet with Gmail OTP.
+                      </p>
+                      <form onSubmit={handleRegisterStoreCustomer} style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+                        <input type="text" placeholder="Customer Full Name" value={custRegForm.name} onChange={(e) => setCustRegForm({ ...custRegForm, name: e.target.value })} required />
+                        <input type="email" placeholder="Customer Gmail (e.g. alex@gmail.com)" value={custRegForm.email} onChange={(e) => setCustRegForm({ ...custRegForm, email: e.target.value })} required />
+                        <input type="text" placeholder="WhatsApp Number (+9477...)" value={custRegForm.phone} onChange={(e) => setCustRegForm({ ...custRegForm, phone: e.target.value })} />
+                        <button type="submit" className="btn btn-emerald"><Users size={16} /> Register Customer to Store</button>
                       </form>
                     </div>
                   </div>

@@ -42,7 +42,15 @@ router.post("/register", async (req, res) => {
     if (!isStrongPw(password)) return res.status(400).json({ message: "Password needs 8+ chars, Uppercase, Lowercase, Number & Symbol." });
 
     const existing = await User.findOne({ email: cleanEmail });
-    if (existing && existing.isVerified) return res.status(400).json({ message: "Email already registered." });
+    if (existing && existing.isVerified) return res.status(400).json({ message: "Email already activated. Please sign in directly." });
+
+    if ((role || "customer") === "customer") {
+      if (!existing || existing.role !== "customer") {
+        return res.status(403).json({
+          message: "Email not pre-registered by a Business Owner. Ask your store owner to register your email first, then activate here."
+        });
+      }
+    }
     const cleanBizId = String(businessId || "").trim();
     if (role === "cashier") {
       if (!cleanBizId || !mongoose.Types.ObjectId.isValid(cleanBizId)) {
@@ -154,7 +162,10 @@ router.post("/login", async (req, res) => {
     if (req.body.portalMode === "customer" && user.role !== "customer") {
       return res.status(403).json({ message: `Access Denied: ${user.role.toUpperCase()} accounts cannot sign in here. Please use Business / Staff Sign In.` });
     }
-    if (user.isVerified === false && user.otpCode) {
+    if (user.isVerified === false) {
+      if (user.role === "customer" && !user.otpCode) {
+        return res.status(403).json({ message: "Account registered by store, but not activated yet. Click 'Activate Account' to set your password and verify via Gmail OTP." });
+      }
       return res.status(403).json({ requiresVerification: true, email: user.email, message: "Verify your OTP first." });
     }
 
