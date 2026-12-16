@@ -1670,7 +1670,7 @@ export default function App() {
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                   <div>
                     <span style={{ fontSize: "0.74rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "#94a3b8", fontWeight: 800 }}>
-                      LOYALTY360 • {currentTier.toUpperCase()} TIER
+                      {(customerWallet?.enrolledBusiness?.businessName || customerWallet?.accounts?.[0]?.business?.businessName || "LOYALTY360").toUpperCase()} • {currentTier.toUpperCase()} TIER
                     </span>
                     <div style={{ fontSize: "2.85rem", fontWeight: 800, lineHeight: 1.1, marginTop: "0.65rem" }}>
                       {customerPoints} <span style={{ fontSize: "1rem", fontWeight: 600, color: "#94a3b8" }}>PTS</span>

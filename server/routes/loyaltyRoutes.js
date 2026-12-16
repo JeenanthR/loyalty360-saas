@@ -223,6 +223,67 @@ router.post("/redeem", async (req, res) => {
   }
 });
 
+// 6a. Get Logged-in Customer Wallet, Enrolled Store & Store Rewards
+router.get("/customer/me", async (req, res) => {
+  try {
+    const jwt = (await import("jsonwebtoken")).default;
+    const { default: User } = await import("../models/User.js");
+
+    let customerId = req.query.customerId || null;
+    const authHeader = req.headers.authorization || "";
+    if (!customerId && authHeader.startsWith("Bearer ")) {
+      try {
+        const decoded = jwt.verify(authHeader.slice(7), process.env.JWT_SECRET);
+        customerId = decoded.id;
+      } catch {}
+    }
+
+    if (!customerId) {
+      return res.status(401).json({ success: false, message: "Unauthorized customer session" });
+    }
+
+    const user = await User.findById(customerId).populate("businessId", "businessName category");
+    if (!user) {
+      return res.status(404).json({ success: false, message: "Customer not found" });
+    }
+
+    if (user.businessId) {
+      const bizId = user.businessId._id || user.businessId;
+      const existingAcc = await CustomerAccount.findOne({ customer: user._id, business: bizId });
+      if (!existingAcc) {
+        await CustomerAccount.create({ customer: user._id, business: bizId, pointsBalance: 0, totalEarned: 0 });
+      }
+    }
+
+    const accounts = await CustomerAccount.find({ customer: user._id }).populate("business", "businessName category");
+    const bizIds = [
+      ...new Set([
+        ...(user.businessId ? [String(user.businessId._id || user.businessId)] : []),
+        ...accounts.map((a) => String(a.business?._id || a.business)).filter(Boolean)
+      ])
+    ];
+
+    const rewards = bizIds.length > 0
+      ? await Reward.find({ $or: [{ business: { $in: bizIds } }, { businessId: { $in: bizIds } }], isActive: { $ne: false } }).populate("business", "businessName")
+      : [];
+
+    const transactions = await Transaction.find({ customer: user._id })
+      .populate("business", "businessName")
+      .populate("reward", "title")
+      .sort({ createdAt: -1 });
+
+    res.json({
+      success: true,
+      enrolledBusiness: user.businessId || accounts[0]?.business || null,
+      accounts,
+      rewards,
+      transactions
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+});
+
 // 6. Get Customer Points Balance & Transaction History
 router.get("/customer/:customerId", async (req, res) => {
   try {
