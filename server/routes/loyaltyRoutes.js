@@ -8,7 +8,7 @@ import { sendLoyaltyNotification } from "../services/messagingService.js";
 
 const router = express.Router();
 
-// 0. Get All Enrolled Customers for Logged-in Cashier / Business Store (Top Priority Route)
+// 0. Get All Enrolled & Registered Customers for Logged-in Cashier / Business Store
 router.get("/store-customers", async (req, res) => {
   try {
     const jwt = (await import("jsonwebtoken")).default;
@@ -50,16 +50,23 @@ router.get("/store-customers", async (req, res) => {
           name: a.customer.name || a.customer.email.split("@")[0],
           email: a.customer.email,
           phone: a.customer.phone || "",
-          pointsBalance: a.pointsBalance || 0
+          pointsBalance: a.pointsBalance || 0,
+          enrolled: true
         });
       }
     }
 
-    // Source 2: Customers directly registered under this businessId in User collection
-    const directUsers = await User.find({ role: "customer", businessId: business._id })
-      .select("name email phone isVerified");
+    // Source 2: Customers directly registered under this businessId OR general signed-in customers not bound to another tenant
+    const storeOrOpenUsers = await User.find({
+      role: "customer",
+      $or: [
+        { businessId: business._id },
+        { businessId: null },
+        { businessId: { $exists: false } }
+      ]
+    }).select("name email phone isVerified businessId").sort({ createdAt: -1 });
 
-    for (const u of directUsers) {
+    for (const u of storeOrOpenUsers) {
       const key = u.email.toLowerCase();
       if (!customerMap.has(key)) {
         customerMap.set(key, {
@@ -67,7 +74,8 @@ router.get("/store-customers", async (req, res) => {
           name: u.name || u.email.split("@")[0],
           email: u.email,
           phone: u.phone || "",
-          pointsBalance: 0
+          pointsBalance: 0,
+          enrolled: String(u.businessId || "") === String(business._id)
         });
       }
     }
@@ -85,7 +93,8 @@ router.get("/store-customers", async (req, res) => {
             name: t.customer.name || t.customer.email.split("@")[0],
             email: t.customer.email,
             phone: t.customer.phone || "",
-            pointsBalance: 0
+            pointsBalance: 0,
+            enrolled: true
           });
         }
       }
