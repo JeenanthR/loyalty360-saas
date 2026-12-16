@@ -120,27 +120,55 @@ router.get("/rewards/:businessId", async (req, res) => {
 // 4. Earn Loyalty Points (Customer makes a purchase)
 router.post("/earn", async (req, res) => {
   try {
-    const { customerId, businessId, amountSpent, note } = req.body;
+    const jwt = (await import("jsonwebtoken")).default;
+    const { default: User } = await import("../models/User.js");
+    const { sendLoyaltyReceiptEmail } = await import("../services/receiptMailer.js");
 
-    const lookupId = businessId || req.body?.ownerId || req.user?._id || req.user?.id;
+    let { customerId, customerEmail, businessId, cashierId, amountSpent, note } = req.body;
+
+    // Resolve staff user from Bearer token if available
+    let staffUser = req.user || null;
+    const authHeader = req.headers.authorization || "";
+    if (!staffUser && authHeader.startsWith("Bearer ")) {
+      try {
+        const decoded = jwt.verify(authHeader.slice(7), process.env.JWT_SECRET);
+        staffUser = await User.findById(decoded.id);
+      } catch {}
+    }
+    if (!staffUser && cashierId) {
+      staffUser = await User.findById(cashierId);
+    }
+
+    const lookupId = businessId || staffUser?.businessId || req.body?.ownerId;
     let business = null;
     if (lookupId && String(lookupId).match(/^[0-9a-fA-F]{24}$/)) {
       business = await Business.findById(lookupId) || await Business.findOne({ owner: lookupId });
     }
-    if (!business && req.user) {
-      business = await Business.findOne({ owner: req.user._id || req.user.id }) || await Business.findById(req.user.businessId);
+    if (!business && staffUser) {
+      business = await Business.findOne({ owner: staffUser._id }) || await Business.findById(staffUser.businessId);
     }
     if (!business || !business.isActive) {
       return res.status(404).json({ success: false, message: "Business not found or inactive" });
     }
 
-    const pointsEarned = Math.floor(amountSpent * business.pointsPerCurrency);
+    let customerUser = customerId ? await User.findById(customerId) : null;
+    if (!customerUser && customerEmail) {
+      customerUser = await User.findOne({ email: customerEmail.trim().toLowerCase() });
+    }
+    if (!customerUser) {
+      return res.status(404).json({ success: false, message: "Customer email not registered. Please ask Business Owner to register this customer first." });
+    }
 
-    let account = await CustomerAccount.findOne({ customer: customerId, business: businessId });
+    const resolvedCustId = customerUser._id;
+    const resolvedBizId = business._id;
+    const rate = Number(business.pointsPerCurrency || 0.01);
+    const pointsEarned = Math.max(1, Math.floor(Number(amountSpent) * rate));
+
+    let account = await CustomerAccount.findOne({ customer: resolvedCustId, business: resolvedBizId });
     if (!account) {
       account = await CustomerAccount.create({
-        customer: customerId,
-        business: businessId,
+        customer: resolvedCustId,
+        business: resolvedBizId,
         pointsBalance: pointsEarned,
         totalEarned: pointsEarned
       });
@@ -151,24 +179,38 @@ router.post("/earn", async (req, res) => {
     }
 
     const transaction = await Transaction.create({
-      customer: customerId,
-      business: businessId,
+      customer: resolvedCustId,
+      business: resolvedBizId,
       type: "earn",
       points: pointsEarned,
-      amountSpent,
+      amountSpent: Number(amountSpent),
       note: note || "Purchase points earned"
     });
 
+    const tier = account.pointsBalance >= 5000 ? "Platinum" : account.pointsBalance >= 1500 ? "Gold" : account.pointsBalance >= 500 ? "Silver" : "Bronze";
+
+    await sendLoyaltyReceiptEmail({
+      to: customerUser.email,
+      customerName: customerUser.name,
+      businessName: business.businessName,
+      type: "earn",
+      points: pointsEarned,
+      amountSpent: Number(amountSpent),
+      newBalance: account.pointsBalance,
+      tier
+    });
+
     await sendLoyaltyNotification({
-      businessId,
-      customerId,
+      businessId: resolvedBizId,
+      customerId: resolvedCustId,
       type: "purchase",
-      message: `Hi! You earned ${pointsEarned} pts at ${business.businessName}. New balance: ${account.pointsBalance} pts.`
+      message: `Hi ${customerUser.name}! You earned ${pointsEarned} pts at ${business.businessName}. New balance: ${account.pointsBalance} pts.`
     });
 
     res.status(200).json({
       success: true,
-      message: `${pointsEarned} points added!`,
+      message: `+${pointsEarned} points added & E-Receipt emailed to ${customerUser.email}!`,
+      pointsEarned,
       pointsBalance: account.pointsBalance,
       transaction
     });
@@ -180,41 +222,84 @@ router.post("/earn", async (req, res) => {
 // 5. Redeem a Reward
 router.post("/redeem", async (req, res) => {
   try {
-    const { customerId, businessId, rewardId } = req.body;
+    const jwt = (await import("jsonwebtoken")).default;
+    const { default: User } = await import("../models/User.js");
+    const { sendLoyaltyReceiptEmail } = await import("../services/receiptMailer.js");
+
+    let { customerId, customerEmail, businessId, cashierId, rewardId } = req.body;
+
+    let staffUser = req.user || null;
+    const authHeader = req.headers.authorization || "";
+    if (!staffUser && authHeader.startsWith("Bearer ")) {
+      try {
+        const decoded = jwt.verify(authHeader.slice(7), process.env.JWT_SECRET);
+        staffUser = await User.findById(decoded.id);
+      } catch {}
+    }
+    if (!staffUser && cashierId) {
+      staffUser = await User.findById(cashierId);
+    }
 
     const reward = await Reward.findById(rewardId);
-    if (!reward || !reward.isActive) {
+    if (!reward || reward.isActive === false) {
       return res.status(404).json({ success: false, message: "Reward not available" });
     }
 
-    const account = await CustomerAccount.findOne({ customer: customerId, business: businessId });
+    const lookupId = businessId || staffUser?.businessId || reward.business || reward.businessId;
+    const business = lookupId ? await Business.findById(lookupId) : null;
+    if (!business) {
+      return res.status(404).json({ success: false, message: "Business not found" });
+    }
+
+    let customerUser = customerId ? await User.findById(customerId) : null;
+    if (!customerUser && customerEmail) {
+      customerUser = await User.findOne({ email: customerEmail.trim().toLowerCase() });
+    }
+    if (!customerUser) {
+      return res.status(404).json({ success: false, message: "Customer not found" });
+    }
+
+    const account = await CustomerAccount.findOne({ customer: customerUser._id, business: business._id });
     if (!account || account.pointsBalance < reward.pointsRequired) {
       return res.status(400).json({ success: false, message: "Insufficient loyalty points" });
     }
 
     account.pointsBalance -= reward.pointsRequired;
-    account.totalRedeemed += reward.pointsRequired;
+    account.totalRedeemed = (account.totalRedeemed || 0) + reward.pointsRequired;
     await account.save();
 
     const transaction = await Transaction.create({
-      customer: customerId,
-      business: businessId,
+      customer: customerUser._id,
+      business: business._id,
       type: "redeem",
       points: reward.pointsRequired,
       reward: reward._id,
-      note: `Redeemed: ${reward.title}`
+      note: `Redeemed: ${reward.title || reward.name}`
+    });
+
+    const tier = account.pointsBalance >= 5000 ? "Platinum" : account.pointsBalance >= 1500 ? "Gold" : account.pointsBalance >= 500 ? "Silver" : "Bronze";
+
+    await sendLoyaltyReceiptEmail({
+      to: customerUser.email,
+      customerName: customerUser.name,
+      businessName: business.businessName,
+      type: "redeem",
+      points: reward.pointsRequired,
+      rewardTitle: reward.title || reward.name,
+      newBalance: account.pointsBalance,
+      tier
     });
 
     await sendLoyaltyNotification({
-      businessId,
-      customerId,
+      businessId: business._id,
+      customerId: customerUser._id,
       type: "redemption",
-      message: `Reward redeemed: "${reward.title}" (-${reward.pointsRequired} pts). Remaining balance: ${account.pointsBalance} pts.`
+      message: `Reward redeemed: "${reward.title || reward.name}" (-${reward.pointsRequired} pts). Remaining balance: ${account.pointsBalance} pts.`
     });
 
     res.status(200).json({
       success: true,
-      message: `Redeemed "${reward.title}" successfully!`,
+      message: `Redeemed "${reward.title || reward.name}" successfully!`,
       pointsBalance: account.pointsBalance,
       transaction
     });

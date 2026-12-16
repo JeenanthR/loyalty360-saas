@@ -250,7 +250,9 @@ export default function App() {
         const pts = Math.floor(Number(posForm.amountSpent) / 100);
         const res = await apiRequest("/loyalty/earn", "POST", {
           customerEmail: posForm.customerEmail,
-          amountSpent: Number(posForm.amountSpent)
+          amountSpent: Number(posForm.amountSpent),
+          businessId: user?.businessId || business?._id,
+          cashierId: user?.id || user?._id
         });
         setLastPosReceipt({
           receiptNo: "L360-" + Math.floor(100000 + Math.random() * 900000),
@@ -266,7 +268,9 @@ export default function App() {
         const selectedReward = rewards.find((r) => r._id === posForm.rewardId);
         const res = await apiRequest("/loyalty/redeem", "POST", {
           customerEmail: posForm.customerEmail,
-          rewardId: posForm.rewardId
+          rewardId: posForm.rewardId,
+          businessId: user?.businessId || business?._id,
+          cashierId: user?.id || user?._id
         });
         setLastPosReceipt({
           receiptNo: "L360-" + Math.floor(100000 + Math.random() * 900000),
