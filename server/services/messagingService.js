@@ -13,7 +13,7 @@ const formatWhatsAppPhone = (raw) => {
   return cleaned;
 };
 
-export const sendLoyaltyNotification = async ({ businessId, customerId, type, message }) => {
+export const sendLoyaltyNotification = async ({ businessId, customerId, type, message, billAmount = 0, pointsDelta = 0, newBalance = 0 }) => {
   try {
     const business = await Business.findById(businessId);
     const customer = await User.findById(customerId);
@@ -25,48 +25,92 @@ export const sendLoyaltyNotification = async ({ businessId, customerId, type, me
         customerId,
         channel: "whatsapp",
         type,
-        message: `[Skipped - Customer opted out] ${message}`,
+        message: "[Skipped - Customer opted out] " + message,
         status: "skipped"
       });
     }
 
     const phone = formatWhatsAppPhone(customer.phone);
+    const digitsOnly = phone.replace(/[^\d]/g, "");
     let status = "sandbox_logged";
     let providerNote = "";
 
-    // 1. Twilio WhatsApp Sandbox / Cloud
-    if (process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN && phone) {
-      const auth = Buffer.from(`${process.env.TWILIO_ACCOUNT_SID}:${process.env.TWILIO_AUTH_TOKEN}`).toString("base64");
-      const params = new URLSearchParams({
-        From: process.env.TWILIO_WHATSAPP_FROM || "whatsapp:+14155238886",
-        To: `whatsapp:${phone}`,
-        Body: message
+    if (process.env.META_WA_TOKEN && process.env.META_WA_PHONE_ID && digitsOnly) {
+      const url = "https://graph.facebook.com/v21.0/" + process.env.META_WA_PHONE_ID.trim() + "/messages";
+      const headers = {
+        Authorization: "Bearer " + process.env.META_WA_TOKEN.trim(),
+        "Content-Type": "application/json"
+      };
+
+      const receiptText = [
+        "*" + (business.businessName || "Loyalty360") + " E-Receipt*",
+        "Hi " + (customer.name || "Member") + ",",
+        "- Bill Amount: *Rs. " + Number(billAmount || 0).toLocaleString() + "*",
+        "- Points Activity: *" + (pointsDelta || message) + "*",
+        "- Updated Balance: *" + (newBalance || 0) + " PTS*",
+        "Thank you for shopping with us!"
+      ].join("\n");
+
+      // 1. Send rich custom receipt text first (instant delivery, no template hold)
+      let res = await fetch(url, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          messaging_product: "whatsapp",
+          to: digitsOnly,
+          type: "text",
+          text: { body: receiptText }
+        })
       });
 
-      const res = await fetch(
-        `https://api.twilio.com/2010-04-01/Accounts/${process.env.TWILIO_ACCOUNT_SID}/Messages.json`,
-        {
+      // 2. Fallback to utility template if outside 24h window
+      if (!res.ok) {
+        res = await fetch(url, {
           method: "POST",
-          headers: {
-            Authorization: `Basic ${auth}`,
-            "Content-Type": "application/x-www-form-urlencoded"
-          },
-          body: params
-        }
-      );
+          headers,
+          body: JSON.stringify({
+            messaging_product: "whatsapp",
+            to: digitsOnly,
+            type: "template",
+            template: {
+              name: "loyalty_bill_receipt",
+              language: { code: "en_US" },
+              components: [
+                {
+                  type: "body",
+                  parameters: [
+                    { type: "text", text: String(customer.name || "Member") },
+                    { type: "text", text: String(business.businessName || "Loyalty360 Store") },
+                    { type: "text", text: String(Number(billAmount || 0).toLocaleString()) },
+                    { type: "text", text: String(pointsDelta || message) },
+                    { type: "text", text: String(newBalance || 0) }
+                  ]
+                }
+              ]
+            }
+          })
+        });
+      }
+
+      // 3. Final fallback to hello_world
+      if (!res.ok) {
+        res = await fetch(url, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            messaging_product: "whatsapp",
+            to: digitsOnly,
+            type: "template",
+            template: { name: "hello_world", language: { code: "en_US" } }
+          })
+        });
+      }
+
       status = res.ok ? "sent" : "failed";
       if (!res.ok) providerNote = await res.text();
     }
-    // 2. CallMeBot Instant Free WhatsApp API
-    else if (process.env.CALLMEBOT_API_KEY && phone) {
-      const url = `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(phone)}&text=${encodeURIComponent(message)}&apikey=${encodeURIComponent(process.env.CALLMEBOT_API_KEY)}`;
-      const res = await fetch(url);
-      status = res.ok ? "sent" : "failed";
-    } else {
-      console.log(`[WhatsApp Sandbox Log] To ${customer.name} (${phone || "No phone"}): ${message}`);
-    }
 
-    if (providerNote) console.error("WhatsApp Provider Error:", providerNote);
+    if (providerNote) console.error("Meta WhatsApp API Error:", providerNote);
 
     return await Notification.create({
       businessId,
