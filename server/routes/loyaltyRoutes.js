@@ -67,7 +67,7 @@ router.get("/store-customers", async (req, res) => {
     }
 
     // Source 2: All signed-in customers on the platform (prioritizing current store)
-    const allCustomerUsers = await User.find({ role: "customer" })
+    const allCustomerUsers = await User.find({ role: { $in: ["customer", "user"] } })
       .select("name email phone isVerified businessId")
       .sort({ createdAt: -1 });
 

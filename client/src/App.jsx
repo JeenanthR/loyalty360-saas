@@ -119,7 +119,7 @@ export default function App() {
         const [rew, txs, custRes] = await Promise.all([
           apiRequest(`/loyalty/rewards/${user.businessId}`),
           apiRequest("/loyalty/transactions"),
-          apiRequest(`/loyalty/store-customers?businessName=${encodeURIComponent(business?.businessName || "")}`).catch(() => ({ customers: [] }))
+          apiRequest(`/loyalty/store-customers?businessId=${typeof user.businessId === "object" ? (user.businessId?._id || "") : (user.businessId || "")}&businessName=${encodeURIComponent(business?.businessName || "")}`).catch(() => ({ customers: [] }))
         ]);
         setRewards(Array.isArray(rew) ? rew : (rew?.rewards || []));
         setTransactions(Array.isArray(txs) ? txs : (txs?.transactions || []));
