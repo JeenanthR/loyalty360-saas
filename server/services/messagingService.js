@@ -17,17 +17,9 @@ export const sendLoyaltyNotification = async ({ businessId, customerId, type, me
   try {
     const business = await Business.findById(businessId);
     const customer = await User.findById(customerId);
-    if (!business || !customer) return null;
-
-    if (customer.whatsappOptIn === false) {
-      return await Notification.create({
-        businessId,
-        customerId,
-        channel: "whatsapp",
-        type,
-        message: "[Skipped - Customer opted out] " + message,
-        status: "skipped"
-      });
+    if (!business || !customer) {
+      console.error("WA Skip: Missing business or customer", { businessId, customerId });
+      return null;
     }
 
     const phone = formatWhatsAppPhone(customer.phone);
@@ -35,10 +27,17 @@ export const sendLoyaltyNotification = async ({ businessId, customerId, type, me
     let status = "sandbox_logged";
     let providerNote = "";
 
-    if (process.env.META_WA_TOKEN && process.env.META_WA_PHONE_ID && digitsOnly) {
-      const url = "https://graph.facebook.com/v21.0/" + process.env.META_WA_PHONE_ID.trim() + "/messages";
+    const waToken = (process.env.META_WA_TOKEN || "").trim();
+    const waPhoneId = (process.env.META_WA_PHONE_ID || "").trim();
+
+    if (!waToken || !waPhoneId) {
+      console.error("WA Skip: META_WA_TOKEN or META_WA_PHONE_ID missing in Vercel Env!");
+    } else if (!digitsOnly) {
+      console.error("WA Skip: Customer has no phone number", customer.email);
+    } else {
+      const url = "https://graph.facebook.com/v21.0/" + waPhoneId + "/messages";
       const headers = {
-        Authorization: "Bearer " + process.env.META_WA_TOKEN.trim(),
+        Authorization: "Bearer " + waToken,
         "Content-Type": "application/json"
       };
 
@@ -51,7 +50,6 @@ export const sendLoyaltyNotification = async ({ businessId, customerId, type, me
         "Thank you for shopping with us!"
       ].join("\n");
 
-      // 1. Send rich custom receipt text first (instant delivery, no template hold)
       let res = await fetch(url, {
         method: "POST",
         headers,
@@ -63,8 +61,9 @@ export const sendLoyaltyNotification = async ({ businessId, customerId, type, me
         })
       });
 
-      // 2. Fallback to hello_world template
       if (!res.ok) {
+        providerNote = await res.text();
+        console.error("Meta WA Text Error:", providerNote);
         res = await fetch(url, {
           method: "POST",
           headers,
@@ -81,7 +80,7 @@ export const sendLoyaltyNotification = async ({ businessId, customerId, type, me
       if (!res.ok) providerNote = await res.text();
     }
 
-    if (providerNote) console.error("Meta WhatsApp API Error:", providerNote);
+    if (providerNote) console.error("Meta WhatsApp API Final Error:", providerNote);
 
     return await Notification.create({
       businessId,
