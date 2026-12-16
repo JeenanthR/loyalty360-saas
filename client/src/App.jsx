@@ -14,19 +14,21 @@ export default function App() {
   const [user, setUser] = useState(() => JSON.parse(localStorage.getItem("loyalty360_user") || "null"));
   const [availableStores, setAvailableStores] = useState([]);
 
-  useEffect(() => {
-    fetch((import.meta.env.VITE_API_URL || "https://loyalty360-saas-server.vercel.app/api") + "/auth/stores")
-      .then((r) => r.json())
-      .then((list) => {
-        if (Array.isArray(list)) {
-          setAvailableStores(list);
-          if (list.length > 0) {
-            setFormData((prev) => ({ ...prev, businessId: prev.businessId || list[0]._id }));
-          }
+  const fetchStoresList = async () => {
+    try {
+      const list = await apiRequest("/auth/stores");
+      if (Array.isArray(list)) {
+        setAvailableStores(list);
+        if (list.length > 0) {
+          setFormData((prev) => ({ ...prev, businessId: prev.businessId || list[0]._id }));
         }
-      })
-      .catch(() => {});
-  }, []);
+      }
+    } catch {}
+  };
+
+  useEffect(() => {
+    fetchStoresList();
+  }, [authView, isRegister, formData.role]);
   const [business, setBusiness] = useState(() => JSON.parse(localStorage.getItem("loyalty360_business") || "null"));
   const [isRegister, setIsRegister] = useState(false);
   const [authView, setAuthView] = useState("landing");
@@ -939,6 +941,18 @@ export default function App() {
                     )}
                     {formData.role === "cashier" && (
                       <div style={{ display: "grid", gap: "0.65rem" }}>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                          <label style={{ fontSize: "0.76rem", fontWeight: 600, color: "#cbd5e1" }}>
+                            Assigned Store ({availableStores.length} active)
+                          </label>
+                          <button
+                            type="button"
+                            onClick={fetchStoresList}
+                            style={{ background: "none", border: "none", color: "#38bdf8", fontSize: "0.72rem", fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: "0.25rem" }}
+                          >
+                            <RefreshCw size={12} /> Refresh Stores
+                          </button>
+                        </div>
                         <select
                           value={formData.businessId}
                           onChange={(e) => setFormData({ ...formData, businessId: e.target.value })}
