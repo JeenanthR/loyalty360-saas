@@ -63,36 +63,7 @@ export const sendLoyaltyNotification = async ({ businessId, customerId, type, me
         })
       });
 
-      // 2. Fallback to utility template if outside 24h window
-      if (!res.ok) {
-        res = await fetch(url, {
-          method: "POST",
-          headers,
-          body: JSON.stringify({
-            messaging_product: "whatsapp",
-            to: digitsOnly,
-            type: "template",
-            template: {
-              name: "loyalty_bill_receipt",
-              language: { code: "en_US" },
-              components: [
-                {
-                  type: "body",
-                  parameters: [
-                    { type: "text", text: String(customer.name || "Member") },
-                    { type: "text", text: String(business.businessName || "Loyalty360 Store") },
-                    { type: "text", text: String(Number(billAmount || 0).toLocaleString()) },
-                    { type: "text", text: String(pointsDelta || message) },
-                    { type: "text", text: String(newBalance || 0) }
-                  ]
-                }
-              ]
-            }
-          })
-        });
-      }
-
-      // 3. Final fallback to hello_world
+      // 2. Fallback to hello_world template
       if (!res.ok) {
         res = await fetch(url, {
           method: "POST",
