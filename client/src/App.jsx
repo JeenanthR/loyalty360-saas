@@ -69,6 +69,7 @@ export default function App() {
   const [rewardForm, setRewardForm] = useState({ title: "", pointsRequired: 100, description: "" });
   const [custRegForm, setCustRegForm] = useState({ name: "", email: "", phone: "" });
   const [posForm, setPosForm] = useState({ customerEmail: "", amountSpent: 1000, rewardId: "" });
+  const [storeCustomers, setStoreCustomers] = useState([]);
   const [posMode, setPosMode] = useState("earn");
   const [lastPosReceipt, setLastPosReceipt] = useState(null);
   const [generatedVoucher, setGeneratedVoucher] = useState(null);
@@ -115,12 +116,18 @@ export default function App() {
         setRewards(Array.isArray(rew) ? rew : (rew?.rewards || []));
         setTransactions(Array.isArray(txs) ? txs : (txs?.transactions || []));
       } else if (user.role === "cashier") {
-        const [rew, txs] = await Promise.all([
+        const [rew, txs, custRes] = await Promise.all([
           apiRequest(`/loyalty/rewards/${user.businessId}`),
-          apiRequest("/loyalty/transactions")
+          apiRequest("/loyalty/transactions"),
+          apiRequest(`/loyalty/store-customers?businessId=${user.businessId || ""}`).catch(() => ({ customers: [] }))
         ]);
         setRewards(Array.isArray(rew) ? rew : (rew?.rewards || []));
         setTransactions(Array.isArray(txs) ? txs : (txs?.transactions || []));
+        const custList = custRes?.customers || [];
+        setStoreCustomers(custList);
+        if (custList.length > 0 && !posForm.customerEmail) {
+          setPosForm((prev) => ({ ...prev, customerEmail: custList[0].email }));
+        }
       } else if (user.role === "customer") {
         const wallet = await apiRequest("/loyalty/customer/me");
         setCustomerWallet(wallet);
@@ -283,7 +290,7 @@ export default function App() {
         });
         setMessage(res.message || "Reward redeemed & E-Receipt emailed!");
       }
-      setPosForm({ ...posForm, customerEmail: "" });
+      setPosForm((prev) => ({ ...prev }));
       loadRoleData();
     } catch (err) {
       setError(err.message);
@@ -1524,7 +1531,24 @@ export default function App() {
                 </div>
 
                 <form onSubmit={handlePosSubmit} style={{ display: "flex", flexDirection: "column", gap: "0.95rem" }}>
-                  <input type="email" placeholder="Customer Registered Email" value={posForm.customerEmail} onChange={(e) => setPosForm({ ...posForm, customerEmail: e.target.value })} required />
+                  <div>
+                    <label style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "#475569", marginBottom: "0.35rem", textTransform: "uppercase", letterSpacing: "0.04em" }}>
+                      Select Enrolled Store Customer ({storeCustomers.length})
+                    </label>
+                    <select
+                      value={posForm.customerEmail}
+                      onChange={(e) => setPosForm({ ...posForm, customerEmail: e.target.value })}
+                      required
+                      style={{ width: "100%", padding: "0.78rem 0.9rem", borderRadius: "12px", border: "1px solid #cbd5e1", background: "#ffffff", color: "#0f172a", fontWeight: 600, fontSize: "0.9rem" }}
+                    >
+                      <option value="">-- Select Registered Store Member --</option>
+                      {storeCustomers.map((c) => (
+                        <option key={c._id} value={c.email}>
+                          {c.name} — {c.email} ({c.pointsBalance} PTS)
+                        </option>
+                      ))}
+                    </select>
+                  </div>
 
                   {posMode === "earn" ? (
                     <>

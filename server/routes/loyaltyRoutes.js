@@ -311,6 +311,53 @@ router.post("/redeem", async (req, res) => {
   }
 });
 
+// 6b. Get Enrolled Customers for Logged-in Cashier / Business Store
+router.get("/store-customers", async (req, res) => {
+  try {
+    const jwt = (await import("jsonwebtoken")).default;
+    const { default: User } = await import("../models/User.js");
+
+    let staffUser = req.user || null;
+    const authHeader = req.headers.authorization || "";
+    if (!staffUser && authHeader.startsWith("Bearer ")) {
+      try {
+        const decoded = jwt.verify(authHeader.slice(7), process.env.JWT_SECRET);
+        staffUser = await User.findById(decoded.id);
+      } catch {}
+    }
+
+    const lookupId = req.query.businessId || staffUser?.businessId;
+    let business = null;
+    if (lookupId && String(lookupId).match(/^[0-9a-fA-F]{24}$/)) {
+      business = await Business.findById(lookupId) || await Business.findOne({ owner: lookupId });
+    }
+    if (!business && staffUser) {
+      business = await Business.findOne({ owner: staffUser._id }) || await Business.findById(staffUser.businessId);
+    }
+    if (!business) {
+      return res.status(404).json({ success: false, message: "Store not found", customers: [] });
+    }
+
+    const accounts = await CustomerAccount.find({ business: business._id })
+      .populate("customer", "name email phone isVerified")
+      .sort({ updatedAt: -1 });
+
+    const customers = accounts
+      .filter((a) => a.customer)
+      .map((a) => ({
+        _id: a.customer._id,
+        name: a.customer.name || a.customer.email.split("@")[0],
+        email: a.customer.email,
+        phone: a.customer.phone || "",
+        pointsBalance: a.pointsBalance || 0
+      }));
+
+    res.status(200).json({ success: true, businessName: business.businessName, customers });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message, customers: [] });
+  }
+});
+
 // 6a. Get Logged-in Customer Wallet, Enrolled Store & Store Rewards
 router.get("/customer/me", async (req, res) => {
   try {
