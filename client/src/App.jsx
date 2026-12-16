@@ -119,11 +119,25 @@ export default function App() {
         const [rew, txs, custRes] = await Promise.all([
           apiRequest(`/loyalty/rewards/${user.businessId}`),
           apiRequest("/loyalty/transactions"),
-          apiRequest(`/loyalty/store-customers?businessId=${typeof user.businessId === "object" ? (user.businessId?._id || "") : (user.businessId || "")}&businessName=${encodeURIComponent(business?.businessName || "")}`).catch(() => ({ customers: [] }))
+          apiRequest(`/loyalty/store-customers?businessName=${encodeURIComponent(business?.businessName || "")}`).catch(() => ({ customers: [] }))
         ]);
         setRewards(Array.isArray(rew) ? rew : (rew?.rewards || []));
         setTransactions(Array.isArray(txs) ? txs : (txs?.transactions || []));
-        const custList = custRes?.customers || [];
+        const apiCusts = custRes?.customers || [];
+        const txList = Array.isArray(txs) ? txs : (txs?.transactions || []);
+        const mergedMap = new Map(apiCusts.map((c) => [c.email.toLowerCase(), c]));
+        for (const t of txList) {
+          const em = t.customer?.email || t.customerEmail;
+          if (em && !mergedMap.has(em.toLowerCase())) {
+            mergedMap.set(em.toLowerCase(), {
+              _id: t.customer?._id || t._id,
+              name: t.customer?.name || em.split("@")[0],
+              email: em,
+              pointsBalance: 0
+            });
+          }
+        }
+        const custList = Array.from(mergedMap.values());
         setStoreCustomers(custList);
         if (custList.length > 0 && !posForm.customerEmail) {
           setPosForm((prev) => ({ ...prev, customerEmail: custList[0].email }));

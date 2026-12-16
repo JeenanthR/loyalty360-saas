@@ -66,17 +66,12 @@ router.get("/store-customers", async (req, res) => {
       }
     }
 
-    // Source 2: Customers directly registered under this businessId OR general signed-in customers not bound to another tenant
-    const storeOrOpenUsers = await User.find({
-      role: "customer",
-      $or: [
-        { businessId: business._id },
-        { businessId: null },
-        { businessId: { $exists: false } }
-      ]
-    }).select("name email phone isVerified businessId").sort({ createdAt: -1 });
+    // Source 2: All signed-in customers on the platform (prioritizing current store)
+    const allCustomerUsers = await User.find({ role: "customer" })
+      .select("name email phone isVerified businessId")
+      .sort({ createdAt: -1 });
 
-    for (const u of storeOrOpenUsers) {
+    for (const u of allCustomerUsers) {
       const key = u.email.toLowerCase();
       if (!customerMap.has(key)) {
         customerMap.set(key, {
