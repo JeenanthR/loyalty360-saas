@@ -81,7 +81,7 @@ export const sendLoyaltyNotification = async ({ businessId, customerId, type, me
 
     if (providerNote) console.error("Meta WhatsApp API Final Error:", providerNote);
 
-    return await Notification.create({
+    const doc = await Notification.create({
       businessId,
       customerId,
       channel: "whatsapp",
@@ -89,6 +89,7 @@ export const sendLoyaltyNotification = async ({ businessId, customerId, type, me
       message,
       status
     });
+    return { ...doc.toObject(), providerNote };
   } catch (error) {
     console.error("Messaging Error:", error.message);
     return null;

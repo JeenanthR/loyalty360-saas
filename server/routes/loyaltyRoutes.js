@@ -319,7 +319,7 @@ router.post("/earn", async (req, res) => {
 
     res.status(200).json({
       success: true,
-      message: `+${pointsEarned} points added & E-Receipt sent to ${customerUser.email} (WhatsApp: ${waNotif?.status || "skipped"})!`,
+      message: `+${pointsEarned} points added & E-Receipt sent to ${customerUser.email} (WhatsApp: ${waNotif?.status || "skipped"}${waNotif?.providerNote ? " - " + waNotif.providerNote.slice(0, 120) : ""})!`,
       whatsappStatus: waNotif?.status || "skipped",
       pointsEarned,
       amountSpent: Number(amountSpent),
